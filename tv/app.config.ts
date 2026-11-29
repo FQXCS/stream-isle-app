@@ -31,13 +31,13 @@ export default {
     name: 'Stream Isle TV',
     slug: 'stream-isle-tv',
     // 版本名两端同步策略（TV 设计 §4.2）：bump 时一次 commit 同改两端 app.config
-    version: '1.1.3',
+    version: '1.2.0',
     orientation: 'landscape', // TV 恒横屏（替代手机的 fullSensor 体系）
     userInterfaceStyle: 'dark', // TV 强制深色
     android: {
       package: 'com.streamisle.mobile.tv',
       // 独立 versionCode 序列，起点 100（TV-m0 §4.4 定案；TV 设计 §15 开放问题 1）
-      versionCode: 100,
+      versionCode: 101,
       permissions: ['INTERNET', 'ACCESS_NETWORK_STATE'],
     },
     // IS_TV_BUILD 构建期判定来源（TV 设计 §5）
