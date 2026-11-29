@@ -1,0 +1,123 @@
+package expo.modules.remotehost
+
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.util.Log
+import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.View
+
+/**
+ * 触摸/按键注入器（遥控设计 §6.1 / D4/D5）：手机镜像遥控的 TV 侧输入执行器。
+ * - tap：归一化坐标 × decorView 像素宽高 → MotionEvent DOWN/UP 成对 → decorView.dispatchTouchEvent（TvPressable onPress 直达）。
+ * - swipe：dir → KEYCODE_DPAD_UP/DOWN/LEFT/RIGHT → KeyEvent DOWN/UP → decorView.dispatchKeyEvent，
+ *   并补齐原生焦点搜索（见下 REMOTE-S5 口径）。
+ * - back：KEYCODE_BACK DOWN/UP → dispatchKeyEvent（与物理遥控返回同路径 BackHandler）。
+ * 注入自身窗口不需要 INJECT_EVENTS 权限（D4，该权限仅约束注入他应用）。
+ * 全部注入经主线程 Handler 串行收口：多客户端读线程并发 post，主线程依次执行，
+ * last-write-wins 天然不崩（Review Focus 4）。坐标基准 = decorView 实时像素尺寸（与 welcome tvW/tvH 同源）。
+ *
+ * REMOTE-S5 焦点导航口径：直达 decorView.dispatchKeyEvent 跳过 ViewRootImpl.processKeyEvent 的
+ * performFocusNavigation（DPAD 焦点移动实际由 ViewRootImpl 在 ACTION_DOWN 未消费时经 focusSearch+requestFocus 完成，
+ * 非 decorView 自身）。故 swipe 在 DOWN 未消费时用公开焦点搜索 API（findFocus/focusSearch/requestFocus）补齐焦点移动，
+ * 与 adb input 经 InputDispatcher 的原生路径等效；onHWKeyEvent（TvKeyLayer seek）仍由 dispatchKeyEvent 传播触达。
+ * @param decorView 注入目标视图（start 时主线程取 activity.window.decorView）
+ */
+class InputInjector(private val decorView: View) {
+  /** 主线程 Handler：注入串行收口（读线程并发 post，主线程依次执行） */
+  private val mainHandler = Handler(Looper.getMainLooper())
+
+  /**
+   * 点按注入：归一化坐标 (x,y)∈[0,1] × decorView 宽高 → MotionEvent DOWN/UP 成对 dispatchTouchEvent。
+   * @param x 归一化横坐标（越界钳制到 [0,1]）
+   * @param y 归一化纵坐标（越界钳制到 [0,1]）
+   */
+  fun tap(x: Float, y: Float) {
+    val nx = x.coerceIn(0f, 1f)
+    val ny = y.coerceIn(0f, 1f)
+    mainHandler.post {
+      val width = decorView.width
+      val height = decorView.height
+      if (width <= 0 || height <= 0) {
+        Log.w(RemoteConstants.LOG_TAG, "tap 注入跳过：decorView 尺寸非法 ${width}x$height")
+        return@post
+      }
+      val xPx = nx * width
+      val yPx = ny * height
+      val downTime = SystemClock.uptimeMillis()
+      // metaState=0（无修饰键）；DOWN/UP 同 downTime 成对，UP 取当前时刻
+      val down = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, xPx, yPx, 0)
+      val up = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, xPx, yPx, 0)
+      try {
+        decorView.dispatchTouchEvent(down)
+        decorView.dispatchTouchEvent(up)
+      } finally {
+        down.recycle()
+        up.recycle()
+      }
+      Log.i(RemoteConstants.LOG_TAG, "tap 注入：归一化($nx,$ny) → 像素($xPx,$yPx)")
+    }
+  }
+
+  /**
+   * 滑动注入：dir → D-pad 方向键 KeyEvent DOWN/UP → dispatchKeyEvent + 原生焦点搜索补齐（REMOTE-S5）。
+   * @param dir 方向（up/down/left/right，RemoteConstants.SWIPE_DIR_*）；未知方向忽略并告警
+   */
+  fun swipe(dir: String) {
+    val keyCode = when (dir) {
+      RemoteConstants.SWIPE_DIR_UP -> KeyEvent.KEYCODE_DPAD_UP
+      RemoteConstants.SWIPE_DIR_DOWN -> KeyEvent.KEYCODE_DPAD_DOWN
+      RemoteConstants.SWIPE_DIR_LEFT -> KeyEvent.KEYCODE_DPAD_LEFT
+      RemoteConstants.SWIPE_DIR_RIGHT -> KeyEvent.KEYCODE_DPAD_RIGHT
+      else -> {
+        Log.w(RemoteConstants.LOG_TAG, "swipe 注入忽略：未知方向 $dir")
+        return
+      }
+    }
+    mainHandler.post { dispatchKey(keyCode, focusDirectionOf(keyCode), "swipe($dir)") }
+  }
+
+  /** 返回注入：KEYCODE_BACK DOWN/UP → dispatchKeyEvent（与物理遥控返回同路径 BackHandler 层级，无焦点导航） */
+  fun back() {
+    mainHandler.post { dispatchKey(KeyEvent.KEYCODE_BACK, null, "back") }
+  }
+
+  /**
+   * 主线程派发一对 KeyEvent（DOWN/UP 同 downTime 成对）。
+   * DOWN 经 decorView.dispatchKeyEvent 传播（触达 fork ReactRootView.onHWKeyEvent 与子视图消费）；
+   * 若为方向键且 DOWN 未被消费，补齐 ViewRootImpl.performFocusNavigation 的焦点移动（REMOTE-S5）；
+   * UP 触发 onHWKeyEvent（TvKeyLayer 松手提交）与聚焦项 click。
+   * @param keyCode Android 键码
+   * @param focusDirection 焦点搜索方向（View.FOCUS_*；null 表示非导航键，如 back）
+   * @param label 日志标识（swipe/back）
+   */
+  private fun dispatchKey(keyCode: Int, focusDirection: Int?, label: String) {
+    val downTime = SystemClock.uptimeMillis()
+    // repeat=0（非长按连发）；DOWN/UP 同 downTime 成对
+    val down = KeyEvent(downTime, downTime, KeyEvent.ACTION_DOWN, keyCode, 0)
+    val up = KeyEvent(downTime, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, keyCode, 0)
+    val handled = decorView.dispatchKeyEvent(down)
+    // 焦点导航仅在 ACTION_DOWN 未消费时发生（ViewRootImpl.processKeyEvent 口径）；直达注入须自行补齐
+    if (focusDirection != null && !handled) {
+      val focused = decorView.findFocus()
+      val next = focused?.focusSearch(focusDirection)
+      if (next != null && next !== focused) {
+        next.requestFocus(focusDirection)
+      }
+    }
+    decorView.dispatchKeyEvent(up)
+    Log.i(RemoteConstants.LOG_TAG, "key 注入：$label（keyCode=$keyCode）")
+  }
+
+  /** D-pad 方向键 → 焦点搜索方向（View.FOCUS_*）；非方向键返回 null */
+  private fun focusDirectionOf(keyCode: Int): Int? {
+    return when (keyCode) {
+      KeyEvent.KEYCODE_DPAD_UP -> View.FOCUS_UP
+      KeyEvent.KEYCODE_DPAD_DOWN -> View.FOCUS_DOWN
+      KeyEvent.KEYCODE_DPAD_LEFT -> View.FOCUS_LEFT
+      KeyEvent.KEYCODE_DPAD_RIGHT -> View.FOCUS_RIGHT
+      else -> null
+    }
+  }
+}

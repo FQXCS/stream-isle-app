@@ -23,6 +23,7 @@ import { Check } from 'phosphor-react-native/src/icons/Check';
 import { CheckSquare } from 'phosphor-react-native/src/icons/CheckSquare';
 import { CircleIcon } from 'phosphor-react-native/src/icons/Circle';
 import { ClockCounterClockwise } from 'phosphor-react-native/src/icons/ClockCounterClockwise';
+import { DeviceMobile } from 'phosphor-react-native/src/icons/DeviceMobile';
 import { DotsSixVertical } from 'phosphor-react-native/src/icons/DotsSixVertical';
 import { DotsThree } from 'phosphor-react-native/src/icons/DotsThree';
 import { DownloadSimple } from 'phosphor-react-native/src/icons/DownloadSimple';
@@ -46,6 +47,7 @@ import { Image } from 'phosphor-react-native/src/icons/Image';
 import { ImageSquare } from 'phosphor-react-native/src/icons/ImageSquare';
 import { Images } from 'phosphor-react-native/src/icons/Images';
 import { Info } from 'phosphor-react-native/src/icons/Info';
+import { LinkBreak } from 'phosphor-react-native/src/icons/LinkBreak';
 import { ListPlus } from 'phosphor-react-native/src/icons/ListPlus';
 import { LockSimple } from 'phosphor-react-native/src/icons/LockSimple';
 import { LockSimpleOpen } from 'phosphor-react-native/src/icons/LockSimpleOpen';
@@ -58,6 +60,7 @@ import { PencilSimple } from 'phosphor-react-native/src/icons/PencilSimple';
 import { PictureInPicture } from 'phosphor-react-native/src/icons/PictureInPicture';
 import { Play } from 'phosphor-react-native/src/icons/Play';
 import { Plus } from 'phosphor-react-native/src/icons/Plus';
+import { QrCode } from 'phosphor-react-native/src/icons/QrCode';
 import { Queue } from 'phosphor-react-native/src/icons/Queue';
 import { Radio } from 'phosphor-react-native/src/icons/Radio';
 import { RadioButton } from 'phosphor-react-native/src/icons/RadioButton';
@@ -157,6 +160,11 @@ export type AppIconName =
   | 'audio'
   | 'subtitle'
   | 'file'
+  | 'deviceMobile'
+  /** 镜像遥控：扫码配对 */
+  | 'qrCode'
+  /** 镜像遥控：断开连接 */
+  | 'linkBreak'
   // 库类型占位
   | 'movie'
   | 'tv'
@@ -343,6 +351,9 @@ const GLYPH_MAP: Record<AppIconName, GlyphSpec> = {
   audio: { Glyph: MusicNotes },
   subtitle: { Glyph: Subtitles },
   file: { Glyph: FileText },
+  deviceMobile: { Glyph: DeviceMobile },
+  qrCode: { Glyph: QrCode },
+  linkBreak: { Glyph: LinkBreak },
   movie: { Glyph: FilmSlate },
   tv: { Glyph: Television },
   audiobook: { Glyph: Headphones },

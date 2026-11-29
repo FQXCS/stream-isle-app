@@ -5,4 +5,6 @@
 export const TV_ROUTES = {
   /** 壳路由（侧栏 + 内容区单路由，tab 切换不压栈，TV-m1-S3） */
   SHELL: 'Shell',
+  /** 手机遥控配对页（设置行导航进入，stack push，BACK 回退；遥控设计 §7.1） */
+  REMOTE: 'Remote',
 } as const;

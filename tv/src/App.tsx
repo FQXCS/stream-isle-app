@@ -1,6 +1,7 @@
 /**
  * TV App 根组件（TV-m1 §4.1）：启动时序对齐手机（MMKV/tokenVault 就绪 → persist rehydrate
- * → TLS 白名单回同步 → 活跃 Token 预热），随后强制登录 gate（TV-m1-S1，刻意区别于手机 M9 免登录）：
+ * → TLS 白名单回同步 → 活跃 Token 预热 → 遥控服务启动，独立于登录态不阻塞 gate），
+ * 随后强制登录 gate（TV-m1-S1，刻意区别于手机 M9 免登录）：
  * 有活跃账号 → TvNavigator（壳）；无 → TvOnboardingRoot（登录引导，非手机游客空态）。
  * rehydrate 期间空屏不闪登录页（验收 #2）。401 守卫挂根（gate 切换不丢订阅，TV-m1 §4.7）。
  * TV 无下载/音频引擎/手势包装（TV 设计 §1.2 范围外）。
@@ -18,6 +19,7 @@ import { ToastHost } from '@/component/Toast';
 import { useTvTheme } from '@tv/component/useTvTheme';
 import { TvNavigator } from '@tv/navigation/TvNavigator';
 import { TvOnboardingRoot } from '@tv/page/onboarding/TvOnboardingRoot';
+import { initRemoteHost } from '@tv/util/remoteHost';
 import { useUnauthorizedGuard } from '@tv/util/useUnauthorizedGuard';
 
 /** 等待 zustand persist rehydrate 完成（同步存储下通常已即时完成） */
@@ -55,6 +57,11 @@ export default function App() {
       if (cancelled) {
         return;
       }
+      // 4) 遥控服务启动（独立于登录态，退出登录回 onboarding 仍可用；不阻塞 gate，
+      //    失败仅告警——配对页经 initRemoteHost 幂等重试可见错误态；dev reload 重调即接管）
+      void initRemoteHost().catch((err) => {
+        console.warn('遥控服务启动失败：', err);
+      });
       setBootstrapped(true);
     })();
     return () => {

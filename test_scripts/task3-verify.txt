@@ -1,0 +1,163 @@
+--------- beginning of main
+11-28 14:58:20.789 W/ReactNativeJS( 5737): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/service/adapterProvider.ts -> ../mobile/src/store/accountStore.ts
+11-28 14:58:20.789 W/ReactNativeJS( 5737): 
+11-28 14:58:20.789 W/ReactNativeJS( 5737): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 14:58:20.792 W/ReactNativeJS( 5737): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/store/accountStore.ts
+11-28 14:58:20.792 W/ReactNativeJS( 5737): 
+11-28 14:58:20.792 W/ReactNativeJS( 5737): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 14:58:21.431 I/ReactNativeJS( 5737): Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-28 14:58:21.646 I/RemoteHost( 5737): 截屏管线就绪（1280x720 q65，待活跃客户端启动）
+11-28 14:58:21.647 I/RemoteHost( 5737): 遥控服务已启动：端口=19655，窗口=1920x1080
+11-28 14:58:21.655 I/ReactNativeJS( 5737): [RemoteHost Task3] 服务已启动
+11-28 14:58:21.780 W/ReactNativeJS( 5737): [Reanimated] Dependencies should only be used on the web and are always ignored on native. Check DevTools to see the offending code.
+11-28 14:58:21.969 I/ReactNativeJS( 5737): [TV-debug] proxy render
+11-28 14:58:22.118 I/ReactNativeJS( 5737): [TV-debug] proxy render
+11-28 14:58:22.204 I/ReactNativeJS( 5737): [TV-debug] proxy render
+11-28 14:58:22.455 I/ReactNativeJS( 5737): [TV-debug] proxy render
+11-28 14:58:22.648 I/ReactNativeJS( 5737): [TV-debug] proxy render
+11-28 14:58:54.570 I/RemoteHost( 5737): 新连接：439cf59e-4cec-46fa-9bad-266d88713efc（在线 1）
+11-28 14:58:54.573 I/RemoteHost( 5737): 客户端认证成功：测试手机（439cf59e-4cec-46fa-9bad-266d88713efc）
+11-28 14:58:54.575 I/RemoteHost( 5737): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 14:59:06.585 I/RemoteHost( 5737): 客户端断开：测试手机（439cf59e-4cec-46fa-9bad-266d88713efc），原因=对端关闭
+11-28 15:01:31.613 W/ReactNativeJS( 5919): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/service/adapterProvider.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:01:31.613 W/ReactNativeJS( 5919): 
+11-28 15:01:31.613 W/ReactNativeJS( 5919): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:01:31.615 W/ReactNativeJS( 5919): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:01:31.615 W/ReactNativeJS( 5919): 
+11-28 15:01:31.615 W/ReactNativeJS( 5919): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:01:32.293 I/ReactNativeJS( 5919): Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-28 15:01:32.521 I/RemoteHost( 5919): 截屏管线就绪（1280x720 q65，待活跃客户端启动）
+11-28 15:01:32.522 I/RemoteHost( 5919): 遥控服务已启动：端口=19655，窗口=1920x1080
+11-28 15:01:32.525 I/ReactNativeJS( 5919): [RemoteHost Task3] 服务已启动
+11-28 15:01:32.645 W/ReactNativeJS( 5919): [Reanimated] Dependencies should only be used on the web and are always ignored on native. Check DevTools to see the offending code.
+11-28 15:01:32.828 I/ReactNativeJS( 5919): [TV-debug] proxy render
+11-28 15:01:32.998 I/ReactNativeJS( 5919): [TV-debug] proxy render
+11-28 15:01:33.018 I/RemoteHost( 5919): 新连接：5b00e79d-be22-48da-bd10-aacd4f4be4e0（在线 1）
+11-28 15:01:33.020 I/RemoteHost( 5919): 客户端认证成功：测试手机（5b00e79d-be22-48da-bd10-aacd4f4be4e0）
+11-28 15:01:33.028 I/RemoteHost( 5919): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:01:33.100 I/ReactNativeJS( 5919): [TV-debug] proxy render
+11-28 15:01:33.289 I/ReactNativeJS( 5919): [TV-debug] proxy render
+11-28 15:01:33.456 I/ReactNativeJS( 5919): [TV-debug] proxy render
+11-28 15:01:45.042 I/ReactNativeJS( 5919): [RemoteHost Task3] setPlaybackActive=true
+11-28 15:01:51.048 I/RemoteHost( 5919): 客户端 测试手机 活跃态=false（截屏门控 D13）
+11-28 15:01:51.051 I/ReactNativeJS( 5919): [RemoteHost Task3] setPlaybackActive=false
+11-28 15:01:54.058 I/RemoteHost( 5919): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:01:57.075 I/RemoteHost( 5919): 客户端断开：测试手机（5b00e79d-be22-48da-bd10-aacd4f4be4e0），原因=对端 bye：截屏验证结束
+11-28 15:02:26.762 W/ReactNativeJS( 6033): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/service/adapterProvider.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:02:26.762 W/ReactNativeJS( 6033): 
+11-28 15:02:26.762 W/ReactNativeJS( 6033): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:02:26.765 W/ReactNativeJS( 6033): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:02:26.765 W/ReactNativeJS( 6033): 
+11-28 15:02:26.765 W/ReactNativeJS( 6033): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:02:27.412 I/ReactNativeJS( 6033): Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-28 15:02:27.618 I/RemoteHost( 6033): 截屏管线就绪（1280x720 q65，待活跃客户端启动）
+11-28 15:02:27.619 I/RemoteHost( 6033): 遥控服务已启动：端口=19655，窗口=1920x1080
+11-28 15:02:27.620 I/ReactNativeJS( 6033): [RemoteHost Task3] 服务已启动
+11-28 15:02:27.734 W/ReactNativeJS( 6033): [Reanimated] Dependencies should only be used on the web and are always ignored on native. Check DevTools to see the offending code.
+11-28 15:02:27.768 I/RemoteHost( 6033): 新连接：0e0248e5-68a9-4075-8f69-252b0dc5f448（在线 1）
+11-28 15:02:27.771 I/RemoteHost( 6033): 客户端认证成功：测试手机（0e0248e5-68a9-4075-8f69-252b0dc5f448）
+11-28 15:02:27.779 I/RemoteHost( 6033): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:02:27.951 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:02:28.085 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:02:28.166 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:02:28.369 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:02:28.564 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:02:39.805 I/ReactNativeJS( 6033): [RemoteHost Task3] setPlaybackActive=true
+11-28 15:02:45.810 I/RemoteHost( 6033): 客户端 测试手机 活跃态=false（截屏门控 D13）
+11-28 15:02:45.812 I/ReactNativeJS( 6033): [RemoteHost Task3] setPlaybackActive=false
+11-28 15:02:48.822 I/RemoteHost( 6033): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:02:51.838 I/RemoteHost( 6033): 客户端断开：测试手机（0e0248e5-68a9-4075-8f69-252b0dc5f448），原因=对端 bye：截屏验证结束
+11-28 15:03:04.525 I/RemoteHost( 6033): 新连接：1b3e9579-4e8e-4cfb-8bea-773d885bbabc（在线 1）
+11-28 15:03:04.527 I/RemoteHost( 6033): 客户端认证成功：测试手机（1b3e9579-4e8e-4cfb-8bea-773d885bbabc）
+11-28 15:03:07.635 I/RemoteHost( 6033): 客户端断开：测试手机（1b3e9579-4e8e-4cfb-8bea-773d885bbabc），原因=对端 bye：验证结束
+11-28 15:03:07.724 I/RemoteHost( 6033): 新连接：3b7ec5b3-a0e9-4888-af49-efbb5d54a298（在线 1）
+11-28 15:03:07.725 W/RemoteHost( 6033): 客户端 3b7ec5b3-a0e9-4888-af49-efbb5d54a298 鉴权失败（token 不匹配）
+11-28 15:03:07.819 I/RemoteHost( 6033): 新连接：2f1221fc-2bd0-4c1e-89cc-d7c716293f03（在线 1）
+11-28 15:03:07.820 I/RemoteHost( 6033): 客户端认证成功：测试手机（2f1221fc-2bd0-4c1e-89cc-d7c716293f03）
+11-28 15:03:07.823 W/RemoteHost( 6033): 客户端 2f1221fc-2bd0-4c1e-89cc-d7c716293f03 断开：帧长度越界：2097152 字节（上限 1048576）
+11-28 15:03:07.826 I/RemoteHost( 6033): 客户端断开：测试手机（2f1221fc-2bd0-4c1e-89cc-d7c716293f03），原因=帧长度越界：2097152 字节（上限 1048576）
+11-28 15:03:07.828 I/RemoteHost( 6033): 新连接：089bcc8d-1846-40a0-b9d8-3e2582e0e048（在线 1）
+11-28 15:03:07.830 I/RemoteHost( 6033): 客户端认证成功：测试手机（089bcc8d-1846-40a0-b9d8-3e2582e0e048）
+11-28 15:03:07.832 I/RemoteHost( 6033): 客户端断开：测试手机（089bcc8d-1846-40a0-b9d8-3e2582e0e048），原因=对端 bye：验证结束
+11-28 15:03:07.926 I/RemoteHost( 6033): 新连接：a8e68e5a-76d2-4b21-809f-998d28faea0b（在线 1）
+11-28 15:03:07.927 I/RemoteHost( 6033): 新连接：c7755e81-d57f-4181-a4a9-e241540d3126（在线 2）
+11-28 15:03:07.929 I/RemoteHost( 6033): 新连接：533114f4-bf26-4943-ad62-9bfd9cd68a34（在线 3）
+11-28 15:03:07.930 I/RemoteHost( 6033): 客户端认证成功：测试手机-2（c7755e81-d57f-4181-a4a9-e241540d3126）
+11-28 15:03:07.930 I/RemoteHost( 6033): 客户端认证成功：测试手机-1（a8e68e5a-76d2-4b21-809f-998d28faea0b）
+11-28 15:03:07.942 I/RemoteHost( 6033): 客户端认证成功：测试手机-3（533114f4-bf26-4943-ad62-9bfd9cd68a34）
+11-28 15:03:07.943 I/RemoteHost( 6033): 新连接：7aed9fc0-ab15-46ad-9ae8-76e91c6f3fbd（在线 4）
+11-28 15:03:07.945 I/RemoteHost( 6033): 新连接：72b8d6a4-e480-4534-bfe3-66853a3a251c（在线 5）
+11-28 15:03:07.945 I/RemoteHost( 6033): 客户端认证成功：测试手机-4（7aed9fc0-ab15-46ad-9ae8-76e91c6f3fbd）
+11-28 15:03:07.946 W/RemoteHost( 6033): 客户端 72b8d6a4-e480-4534-bfe3-66853a3a251c 拒绝接入：客户端已满（上限 4）
+11-28 15:03:07.949 I/RemoteHost( 6033): 客户端断开：测试手机-1（a8e68e5a-76d2-4b21-809f-998d28faea0b），原因=对端 bye：验证结束
+11-28 15:03:07.950 I/RemoteHost( 6033): 客户端断开：测试手机-3（533114f4-bf26-4943-ad62-9bfd9cd68a34），原因=对端 bye：验证结束
+11-28 15:03:07.950 I/RemoteHost( 6033): 客户端断开：测试手机-2（c7755e81-d57f-4181-a4a9-e241540d3126），原因=对端 bye：验证结束
+11-28 15:03:07.951 I/RemoteHost( 6033): 客户端断开：测试手机-4（7aed9fc0-ab15-46ad-9ae8-76e91c6f3fbd），原因=对端 bye：验证结束
+11-28 15:03:15.592 I/RemoteHost( 6033): 新连接：ffd40179-bcee-4d1a-a23c-e7b37dd04dd6（在线 1）
+11-28 15:03:15.593 W/RemoteHost( 6033): 客户端 ffd40179-bcee-4d1a-a23c-e7b37dd04dd6 鉴权失败（token 不匹配）
+11-28 15:03:15.674 I/RemoteHost( 6033): 新连接：c1f2d427-0216-4885-9bec-ca97cd02d7b5（在线 1）
+11-28 15:03:15.675 I/RemoteHost( 6033): 客户端认证成功：测试手机（c1f2d427-0216-4885-9bec-ca97cd02d7b5）
+11-28 15:03:15.678 W/RemoteHost( 6033): 客户端 c1f2d427-0216-4885-9bec-ca97cd02d7b5 断开：帧长度越界：2097152 字节（上限 1048576）
+11-28 15:03:15.679 I/RemoteHost( 6033): 客户端断开：测试手机（c1f2d427-0216-4885-9bec-ca97cd02d7b5），原因=帧长度越界：2097152 字节（上限 1048576）
+11-28 15:03:15.684 I/RemoteHost( 6033): 新连接：af8513eb-6f6f-4418-b149-c3e696ca6d01（在线 1）
+11-28 15:03:15.685 I/RemoteHost( 6033): 客户端认证成功：测试手机（af8513eb-6f6f-4418-b149-c3e696ca6d01）
+11-28 15:03:15.688 I/RemoteHost( 6033): 客户端断开：测试手机（af8513eb-6f6f-4418-b149-c3e696ca6d01），原因=对端 bye：验证结束
+11-28 15:03:15.767 I/RemoteHost( 6033): 新连接：9103b9fa-8209-4f42-a456-f02c5a98480d（在线 1）
+11-28 15:03:15.769 I/RemoteHost( 6033): 新连接：e204ff75-ff3a-45d4-b4fc-63bba733cfe9（在线 2）
+11-28 15:03:15.771 I/RemoteHost( 6033): 客户端认证成功：测试手机-1（9103b9fa-8209-4f42-a456-f02c5a98480d）
+11-28 15:03:15.771 I/RemoteHost( 6033): 新连接：5476f74b-53b5-4dbc-8ad5-c5e4c29ccf43（在线 3）
+11-28 15:03:15.772 I/RemoteHost( 6033): 客户端认证成功：测试手机-2（e204ff75-ff3a-45d4-b4fc-63bba733cfe9）
+11-28 15:03:15.787 I/RemoteHost( 6033): 客户端认证成功：测试手机-3（5476f74b-53b5-4dbc-8ad5-c5e4c29ccf43）
+11-28 15:03:15.788 I/RemoteHost( 6033): 新连接：8005ce54-6f13-4961-b165-698c649c31cd（在线 4）
+11-28 15:03:15.789 I/RemoteHost( 6033): 新连接：d35a55c0-d8dd-48e4-9bd6-76feb57678b7（在线 5）
+11-28 15:03:15.790 I/RemoteHost( 6033): 客户端认证成功：测试手机-4（8005ce54-6f13-4961-b165-698c649c31cd）
+11-28 15:03:15.791 W/RemoteHost( 6033): 客户端 d35a55c0-d8dd-48e4-9bd6-76feb57678b7 拒绝接入：客户端已满（上限 4）
+11-28 15:03:15.794 I/RemoteHost( 6033): 客户端断开：测试手机-1（9103b9fa-8209-4f42-a456-f02c5a98480d），原因=对端 bye：验证结束
+11-28 15:03:15.796 I/RemoteHost( 6033): 客户端断开：测试手机-4（8005ce54-6f13-4961-b165-698c649c31cd），原因=对端 bye：验证结束
+11-28 15:03:15.797 I/RemoteHost( 6033): 客户端断开：测试手机-3（5476f74b-53b5-4dbc-8ad5-c5e4c29ccf43），原因=对端 bye：验证结束
+11-28 15:03:15.798 I/RemoteHost( 6033): 客户端断开：测试手机-2（e204ff75-ff3a-45d4-b4fc-63bba733cfe9），原因=对端 bye：验证结束
+11-28 15:03:42.009 I/RemoteHost( 6033): 新连接：09ed17b6-d588-4d62-8b78-8f2d364ee295（在线 1）
+11-28 15:03:42.010 I/RemoteHost( 6033): 客户端认证成功：A（09ed17b6-d588-4d62-8b78-8f2d364ee295）
+11-28 15:03:42.014 I/RemoteHost( 6033): 新连接：ccf34c77-a2f1-48d9-b0f2-87d9aa0140ce（在线 2）
+11-28 15:03:42.015 I/RemoteHost( 6033): 客户端认证成功：B（ccf34c77-a2f1-48d9-b0f2-87d9aa0140ce）
+11-28 15:03:42.017 I/RemoteHost( 6033): 客户端 A 活跃态=true（截屏门控 D13）
+11-28 15:03:45.025 I/RemoteHost( 6033): 客户端 A 活跃态=false（截屏门控 D13）
+11-28 15:03:48.034 I/RemoteHost( 6033): 客户端断开：A（09ed17b6-d588-4d62-8b78-8f2d364ee295），原因=对端 bye：done
+11-28 15:03:48.036 I/RemoteHost( 6033): 客户端断开：B（ccf34c77-a2f1-48d9-b0f2-87d9aa0140ce），原因=对端 bye：done
+11-28 15:04:30.871 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 1：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:30.925 E/ReactNativeJS( 6033): { [ReferenceError: Property 'RemoteHostNative' doesn't exist]
+11-28 15:04:30.925 E/ReactNativeJS( 6033):   componentStack: '\n    at App (http://localhost:8081/src/App.bundle//&platform=android&dev=true&lazy=true&minify=false&app=com.streamisle.mobile.tv&modulesOnly=true&runModule=true&sourcePaths=url-server&transform.routerRoot=app&transform.engine=hermes&transform.bytecode=1&unstable_transformProfile=hermes-stable&shallow=true:50:63)\n    at withDevTools(App) (http://localhost:8081/index.bundle//&platform=android&dev=true&lazy=true&minify=false&app=com.streamisle.mobile.tv&modulesOnly=false&runModule=true&excludeSource=true&sourcePaths=url-server&transform.routerRoot=app&transform.engine=hermes&transform.bytecode=1&unstable_transformProfile=hermes-stable:95296:27)\n    at RCTView (<anonymous>)\n    at View (http://localhost:8081/index.bundle//&platform=android&dev=true&lazy=true&minify=false&app=com.streamisle.mobile.tv&modulesOnly=false&runModule=true&excludeSource=true&sourcePaths=url-server&transform.routerRoot=app&transform.engine=hermes&transform.bytecode=1&unstable_transformProfile=hermes-stable:58092:3)\n    at RCTView (<anonymous>)\n    at View (http://localhost:8081/index.bundle//&platform=android&dev=true&lazy=true&minify=false&app=com.streamisle.mobile.tv&modulesOnly=false&runModule=true&excludeSource=true&sourcePaths=url-server&transform.routerRoot=app&transform.engine=hermes&transform.bytecode=1&unstable_transformProfile=hermes-stable:58092:3)\n    at AppContainer (http://localhost:8081/index.bundle//&platform=android&dev=true&lazy=true&minify=false&app=com.streamisle.mobile.tv&modulesOnly=false&runModule=true&excludeSource=true&sourcePaths=url-server&transform.routerRoot=app&transform.engine=hermes&transform.bytecode=1&unstable_transformProfile=hermes-stable:74139:22)\n    at main(RootComponent) (http://localhost:8081/index.bundle//&platform=android&dev=true&lazy=true&minify=false&app=com.streamisle.mobile.tv&modulesOnly=false&runModule=true&excludeSource=true&sourcePaths=url-server&transform.routerRoot=app&transform.engine=hermes&transform.bytecode=1&unstable_transformProfile=hermes-stable:80046:34)',
+11-28 15:04:30.925 E/ReactNativeJS( 6033):   isComponentError: true }
+11-28 15:04:31.387 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 2：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:31.911 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 3：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:32.510 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 4：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:33.026 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 5：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:33.546 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 6：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:34.058 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 7：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:34.570 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 8：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:35.089 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 9：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:35.617 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 10：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:36.130 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 11：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:36.649 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 12：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:37.166 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 13：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:37.682 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 14：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:38.199 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 15：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:38.510 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:04:38.709 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:04:38.838 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:04:38.932 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 16：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:39.001 I/ReactNativeJS( 6033): [TV-debug] proxy render
+11-28 15:04:39.707 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 17：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:40.229 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 18：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:40.737 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 19：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:41.263 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 20：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:41.783 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 21：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:42.300 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 22：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:42.804 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 23：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:43.333 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 24：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:43.850 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 25：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:44.356 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 26：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:44.881 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 27：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:45.396 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 28：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:45.912 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 29：ReferenceError: Property 'start' doesn't exist
+11-28 15:04:46.428 I/ReactNativeJS( 6033): [RemoteHost Task3] start 重试 30：ReferenceError: Property 'start' doesn't exist

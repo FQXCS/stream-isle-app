@@ -76,6 +76,8 @@ export const zhBase = {
   'settings.includedTypesDesc': '继续观看与观看历史分别设置',
   'settings.downloads': '下载管理',
   'settings.downloadsDesc': '离线任务进度/暂停/删除，断网可播',
+  'settings.tvRemote': '手机遥控',
+  'settings.tvRemoteDesc': '手机扫码配对，遥控电视播放与输入',
   'settings.history': '观看历史',
   'settings.historyDesc': '服务端已看条目，按观看时间倒序',
   'settings.appName': '应用名',

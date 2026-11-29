@@ -6,9 +6,11 @@
  * 退出二次确认 TV 自绘 overlay（按钮自环收口焦点，TV-m4-S4；RN Alert TV 焦点不可达不沿用）。
  * 焦点：全行 TvPressable row 态；LEFT 经 nextFocusLeft 逃逸到侧栏镜像代理
  * （代理挂本 ScrollView 子树内，与首页/搜索同构，TV-m1-S3）；BACK 关确认 overlay
- * 由页面 BackHandler 收口（m3 抽屉同款）。二级设置页/更新 UI 首版不出现（TV 设计 §1.2）。
+ * 由页面 BackHandler 收口（m3 抽屉同款）。二级设置页除手机遥控配对页外/更新 UI 首版不出现（TV 设计 §1.2）。
  */
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { APP_VERSION } from '@/constant/app';
@@ -22,7 +24,11 @@ import { TvPressable } from '@tv/component/TvPressable';
 import { TvSettingRow } from '@tv/component/TvSettingRow';
 import { TvSidebarProxy } from '@tv/component/TvSidebarProxy';
 import { useTvTheme } from '@tv/component/useTvTheme';
+import { TV_ROUTES } from '@tv/constant/navigation';
+import type { TvStackParamList } from '@tv/navigation/types';
 import { findNodeHandleTagOf } from '@tv/util/focusView';
+
+type TvNavigation = NativeStackNavigationProp<TvStackParamList>;
 
 interface TvSettingsScreenProps {
   /** 侧栏镜像代理的图标/文案（Shell 当前 tab 下发，首页/搜索同构） */
@@ -45,6 +51,7 @@ export function TvSettingsScreen({
 }: TvSettingsScreenProps) {
   const t = useTvTheme();
   const tr = useT();
+  const navigation = useNavigation<TvNavigation>();
   const servers = useAccountStore((state) => state.servers);
   const active = useAccountStore((state) => state.active);
   /** 退出二次确认 overlay 显隐 */
@@ -168,6 +175,13 @@ export function TvSettingsScreen({
           hasTVPreferredFocus={signOutFocusKey > 0 && !confirmVisible}
           nextFocusLeftTag={escapeFocusUpTag}
           onPress={() => setConfirmVisible(true)}
+        />
+        {/* 手机遥控：首个导航型设置行（遥控设计 §7.1），push 配对页（QR/设备管理/token 吊销） */}
+        <TvSettingRow
+          icon="deviceMobile"
+          label={tr('settings.tvRemote')}
+          nextFocusLeftTag={escapeFocusUpTag}
+          onPress={() => navigation.navigate(TV_ROUTES.REMOTE)}
         />
         <Text style={[styles.sectionTitle, { color: t.textSecondary }]}>{tr('settings.about')}</Text>
         {/* 关于版本行：纯展示不可聚焦（TV 更新 UI 首版不出现，form 接口已就绪） */}

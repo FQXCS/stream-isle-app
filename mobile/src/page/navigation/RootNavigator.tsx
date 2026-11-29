@@ -32,6 +32,8 @@ import { useResolvedScheme, useTheme } from '@/component/useTheme';
 import { AlbumDetailScreen } from '@/page/album/AlbumDetailScreen';
 import { PlaylistDetailScreen } from '@/page/album/PlaylistDetailScreen';
 import { BookReaderScreen } from '@/page/reader/BookReaderScreen';
+import { MirrorScreen } from '@/page/remote/MirrorScreen';
+import { RemoteScreen } from '@/page/remote/RemoteScreen';
 import { DownloadsScreen } from '@/page/downloads/DownloadsScreen';
 import { HistoryScreen } from '@/page/history/HistoryScreen';
 import { ItemDetailScreen } from '@/page/item/ItemDetailScreen';
@@ -417,6 +419,18 @@ export function RootNavigator() {
             <RootStack.Screen
               name={ROUTES.BOOK_READER}
               component={BookReaderScreen}
+              options={{ headerShown: false }}
+            />
+            {/* 镜像遥控：配对页（扫码 + __DEV__ 调试直连；设置 → 手机遥控入口，遥控设计 §8.2） */}
+            <RootStack.Screen
+              name={ROUTES.REMOTE}
+              component={RemoteScreen}
+              options={{ title: tr('settings.tvRemote'), headerBackTitle: tr('nav.back') }}
+            />
+            {/* 镜像遥控：镜像页（横屏沉浸，顶栏页内自绘；横屏锁由页内处理，遥控设计 §8.2） */}
+            <RootStack.Screen
+              name={ROUTES.REMOTE_MIRROR}
+              component={MirrorScreen}
               options={{ headerShown: false }}
             />
             {/* 免登录体系：添加 / 编辑服务器表单（影视服务器页入口）、线路管理 */}

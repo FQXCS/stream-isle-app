@@ -18,6 +18,7 @@ import {
   useTvFocusStyle,
   type TvFocusKind,
 } from '@tv/component/TvFocusStyle';
+import { remoteHostPoke } from '@tv/util/remoteHost';
 
 const AnimatedView = Animated.View;
 
@@ -64,6 +65,7 @@ export function TvPressable({
         }}
         onFocus={(event) => {
           focusIn();
+          remoteHostPoke(); // 遥控 D14：焦点变化触发截屏爆发（遥控设计 §7.2）
           onFocus?.(event);
         }}
         onBlur={(event) => {

@@ -183,6 +183,15 @@ export function SettingsScreen() {
           onPress={() => navigation.navigate(ROUTES.HISTORY)}
         />
       </View>
+      {/* 镜像遥控入口（遥控设计 §8.1；R1 行不带 badge，「已连接」徽标 R3 补） */}
+      <View style={[styles.card, { backgroundColor: t.surface }]}>
+        <SettingRow
+          label={tr('settings.tvRemote')}
+          description={tr('settings.tvRemoteDesc')}
+          showArrow
+          onPress={() => navigation.navigate(ROUTES.REMOTE)}
+        />
+      </View>
       {/* 关于分区（M4 §4.5 容器；版本号行进入软件更新页） */}
       <View style={[styles.card, { backgroundColor: t.surface }]}>
         <Text style={[styles.groupTitle, { color: t.textTertiary }]}>{tr('settings.about')}</Text>

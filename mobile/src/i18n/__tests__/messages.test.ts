@@ -8,6 +8,7 @@ import { zhBase } from '@/i18n/messages/zh/base';
 import { zhLibrary } from '@/i18n/messages/zh/library';
 import { zhPlayer } from '@/i18n/messages/zh/player';
 import { zhPlaylist } from '@/i18n/messages/zh/playlist';
+import { zhRemote } from '@/i18n/messages/zh/remote';
 import { zhServer } from '@/i18n/messages/zh/server';
 
 describe('i18n messages', () => {
@@ -33,7 +34,7 @@ describe('i18n messages', () => {
   });
 
   it('领域字典之间无重复 key（spread 合并不会静默覆盖）', () => {
-    const domainList = [zhBase, zhServer, zhLibrary, zhPlaylist, zhPlayer];
+    const domainList = [zhBase, zhServer, zhLibrary, zhPlaylist, zhPlayer, zhRemote];
     const allKeys = domainList.flatMap((domain) => Object.keys(domain));
     expect(new Set(allKeys).size).toBe(allKeys.length);
     expect(allKeys.sort()).toEqual(Object.keys(zh).sort());
