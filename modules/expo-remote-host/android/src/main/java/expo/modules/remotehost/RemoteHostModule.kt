@@ -26,6 +26,10 @@ class RemoteHostModule : Module() {
   @Volatile
   private var capture: PixelCopyCapture? = null
 
+  /** 注入器实例（随 start 建、stop 注销生命周期回调；Module 持引用以便 release） */
+  @Volatile
+  private var injector: InputInjector? = null
+
   override fun definition() = ModuleDefinition {
     Name("ExpoRemoteHost")
 
@@ -51,6 +55,9 @@ class RemoteHostModule : Module() {
         capture?.stop()
         capture = null
         existing?.stop()
+        // 旧注入器注销生命周期回调（参数不同重建时防残留引用）
+        injector?.release()
+        injector = null
         val activity = appContext.activityProvider?.currentActivity
         if (activity == null) {
           promise.reject(CodedException("无当前 Activity"))
@@ -77,12 +84,13 @@ class RemoteHostModule : Module() {
           promise.reject(CodedException("获取 TV 窗口尺寸失败"))
           return@AsyncFunction
         }
-        // 注入器（Task 4）：decorView 直达 dispatchTouchEvent/dispatchKeyEvent，与 welcome tvW/tvH 同源
-        val injector = InputInjector(decorView)
-        val newServer = RemoteTcpServer({ name, payload -> sendEvent(name, payload) }, size[0], size[1], injector)
-        // 截屏管线：frameSink 接 server 0x02 fanout；活跃门控回调接 capture（D13），start 前注入不漏事件
-        // application 供注册 ActivityLifecycleCallbacks（SOURCE_INVALID 真暂停后前台恢复，F2）
+        // application 供截屏/注入器注册 ActivityLifecycleCallbacks（前台恢复重取引用 / R1-BUG1 重建刷新）
         val application = appContext.applicationContext as Application
+        // 注入器（Task 4）：decorView 直达 dispatchTouchEvent/dispatchKeyEvent，与 welcome tvW/tvH 同源；
+        // application 供生命周期回调（Activity 重建恢复时重取 decorView，R1-BUG1）
+        val newInjector = InputInjector(application, decorView)
+        val newServer = RemoteTcpServer({ name, payload -> sendEvent(name, payload) }, size[0], size[1], newInjector)
+        // 截屏管线：frameSink 接 server 0x02 fanout；活跃门控回调接 capture（D13），start 前注入不漏事件
         val newCapture = PixelCopyCapture(win, application) { jpeg ->
           newServer.broadcastFrame(RemoteConstants.FRAME_TYPE_JPEG, jpeg)
         }
@@ -91,6 +99,7 @@ class RemoteHostModule : Module() {
         newServer.start(port, token)
         server = newServer
         capture = newCapture
+        injector = newInjector
         promise.resolve(null)
       } catch (e: Exception) {
         promise.reject(CodedException(e.message ?: "遥控服务启动失败"))
@@ -102,6 +111,8 @@ class RemoteHostModule : Module() {
       capture = null
       server?.stop()
       server = null
+      injector?.release()
+      injector = null
       promise.resolve(null)
     }
 

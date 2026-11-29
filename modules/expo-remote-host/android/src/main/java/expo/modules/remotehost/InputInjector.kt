@@ -1,5 +1,8 @@
 package expo.modules.remotehost
 
+import android.app.Activity
+import android.app.Application
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -18,15 +21,48 @@ import android.view.View
  * 全部注入经主线程 Handler 串行收口：多客户端读线程并发 post，主线程依次执行，
  * last-write-wins 天然不崩（Review Focus 4）。坐标基准 = decorView 实时像素尺寸（与 welcome tvW/tvH 同源）。
  *
+ * decorView 引用随 Activity 生命周期刷新（R1-BUG1）：TV Activity 重建（back 退出后重开，服务进程存活）
+ * 时旧 decorView 已 detach，注入会静默派发到死视图；onActivityResumed 重取引用（照 PixelCopyCapture
+ * 前台恢复重取 window 同构口径），注入任务均在主线程执行，读到最新引用无需额外同步。
  * REMOTE-S5 焦点导航口径：直达 decorView.dispatchKeyEvent 跳过 ViewRootImpl.processKeyEvent 的
  * performFocusNavigation（DPAD 焦点移动实际由 ViewRootImpl 在 ACTION_DOWN 未消费时经 focusSearch+requestFocus 完成，
  * 非 decorView 自身）。故 swipe 在 DOWN 未消费时用公开焦点搜索 API（findFocus/focusSearch/requestFocus）补齐焦点移动，
  * 与 adb input 经 InputDispatcher 的原生路径等效；onHWKeyEvent（TvKeyLayer seek）仍由 dispatchKeyEvent 传播触达。
- * @param decorView 注入目标视图（start 时主线程取 activity.window.decorView）
+ * @param application 注册 ActivityLifecycleCallbacks 用（Activity 重建恢复时重取 decorView）
+ * @param decorView 初始注入目标视图（start 时主线程取 activity.window.decorView；生命周期回调刷新）
  */
-class InputInjector(private val decorView: View) {
+class InputInjector(
+  private val application: Application,
+  @Volatile private var decorView: View
+) {
   /** 主线程 Handler：注入串行收口（读线程并发 post，主线程依次执行） */
   private val mainHandler = Handler(Looper.getMainLooper())
+
+  /** 生命周期回调（object 表达式非 inner class；系统在主线程调用）：Activity 重建恢复时重取 decorView */
+  private val lifecycleCallbacks = object : Application.ActivityLifecycleCallbacks {
+    override fun onActivityResumed(activity: Activity) {
+      // 主线程重取：Resumed 时新窗口已就绪；注入任务经 mainHandler 落主线程，读到最新引用（volatile 保可见）
+      decorView = activity.window.decorView
+      Log.i(RemoteConstants.LOG_TAG, "注入器重取 decorView（Activity 恢复）")
+    }
+
+    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
+    override fun onActivityStarted(activity: Activity) {}
+    override fun onActivityPaused(activity: Activity) {}
+    override fun onActivityStopped(activity: Activity) {}
+    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
+    override fun onActivityDestroyed(activity: Activity) {}
+  }
+
+  init {
+    // 构造即注册（Module start 建、stop 经 release 注销）；与 PixelCopyCapture 各自持回调互不影响
+    application.registerActivityLifecycleCallbacks(lifecycleCallbacks)
+  }
+
+  /** 注销生命周期回调（Module stop 时调用，防服务停止后残留引用） */
+  fun release() {
+    application.unregisterActivityLifecycleCallbacks(lifecycleCallbacks)
+  }
 
   /**
    * 点按注入：归一化坐标 (x,y)∈[0,1] × decorView 宽高 → MotionEvent DOWN/UP 成对 dispatchTouchEvent。
@@ -37,8 +73,10 @@ class InputInjector(private val decorView: View) {
     val nx = x.coerceIn(0f, 1f)
     val ny = y.coerceIn(0f, 1f)
     mainHandler.post {
-      val width = decorView.width
-      val height = decorView.height
+      // 任务执行时读最新 decorView（Activity 重建后生命周期回调已刷新引用）
+      val current = decorView
+      val width = current.width
+      val height = current.height
       if (width <= 0 || height <= 0) {
         Log.w(RemoteConstants.LOG_TAG, "tap 注入跳过：decorView 尺寸非法 ${width}x$height")
         return@post
@@ -50,8 +88,8 @@ class InputInjector(private val decorView: View) {
       val down = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, xPx, yPx, 0)
       val up = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, xPx, yPx, 0)
       try {
-        decorView.dispatchTouchEvent(down)
-        decorView.dispatchTouchEvent(up)
+        current.dispatchTouchEvent(down)
+        current.dispatchTouchEvent(up)
       } finally {
         down.recycle()
         up.recycle()
@@ -110,7 +148,7 @@ class InputInjector(private val decorView: View) {
     Log.i(RemoteConstants.LOG_TAG, "key 注入：$label（keyCode=$keyCode）")
   }
 
-  /** D-pad 方向键 → 焦点搜索方向（View.FOCUS_*）；非方向键返回 null */
+  /** D-pad 方向键 → 焦点搜索方向（View.FOCUS_*；非方向键返回 null） */
   private fun focusDirectionOf(keyCode: Int): Int? {
     return when (keyCode) {
       KeyEvent.KEYCODE_DPAD_UP -> View.FOCUS_UP
