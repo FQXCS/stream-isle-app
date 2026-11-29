@@ -188,7 +188,7 @@ cd android && ./gradlew assembleDebug
 ```
 
 - **CI**（`.github/workflows/mobile-ci.yml`）：push `main` / PR 触发；mobile job 执行 lint、tsc、jest、`expo prebuild` 零漂移校验与 Android debug 构建（仅 arm64-v8a，作编译门禁）；tv job 对 TV 工程执行 lint、tsc 与 Android TV debug 构建。
-- **Release**（`.github/workflows/mobile-release.yml`）：推送 `v*` tag 触发；复跑质量门禁后，用仓库 Secrets 中的 keystore 构建全 ABI 签名 APK，重命名为 `StreamIsle-mobile-{version}.{versionCode}.apk` / `StreamIsle-tv-{version}.{versionCode}.apk` 并附加到 GitHub Release。
+- **Release**（`.github/workflows/mobile-release.yml`）：推送 `v*` tag 触发；复跑质量门禁后，用仓库 Secrets 中的 keystore 构建全 ABI 签名 APK，重命名为 `StreamIsle-mobile-{version}.apk` / `StreamIsle-tv-{version}.apk` 并附加到 GitHub Release。
 - 提交信息遵循 [.rules/commit.md](.rules/commit.md)：`feat: ` / `fix: ` / `refactor: ` 等关键词格式（英文冒号后一个空格）。
 
 ## 已知边界

@@ -1,6 +1,6 @@
 # Stream Isle Release（M6 文档 §4.9.2；TV 设计 §4.2 同 tag 双 APK，2026-11-28 修订）
 # 触发：v* tag → 同一 GitHub Release 附加双 APK：
-#   StreamIsle-mobile-{version}.{code}.apk（手机）+ StreamIsle-tv-{version}.{code}.apk（TV）。
+#   StreamIsle-mobile-{version}.apk（手机）+ StreamIsle-tv-{version}.apk（TV）。
 # 流程：build-mobile / build-tv 并行（复跑门禁 → keystore 解码（仓库 Secrets 四件套，双端同证书）
 #   → assembleRelease → 重命名 → artifact）→ publish-release 汇总产出 notes
 #   （tag message 引言 + 上一 v* tag 以来 mobile/ 与 tv/ 路径提交）→ 单 Release 附双 APK。
@@ -67,14 +67,13 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: cd android && ./gradlew assembleRelease
 
-      - name: 重命名 APK（StreamIsle-mobile-{versionName}.{versionCode}.apk）
+      - name: 重命名 APK（StreamIsle-mobile-{versionName}.apk）
         # APK 落在 mobile/（本步 working-directory）；APK_TARGET 供 uses 步（upload-artifact，
         # 无 working-directory 概念）以仓库根相对路径消费
         run: |
           VERSION_NAME=$(node -e "console.log(require('./app.config.json')?.expo?.version ?? '')" 2>/dev/null || node -e "const c=require('fs').readFileSync('app.config.ts','utf8');const m=c.match(/version:\s*\"([^\"]+)\"/);console.log(m?m[1]:'unknown')")
-          VERSION_CODE=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | grep -o '[0-9]*')
           APK=$(ls android/app/build/outputs/apk/release/app-release.apk)
-          TARGET="StreamIsle-mobile-${VERSION_NAME}.${VERSION_CODE}.apk"
+          TARGET="StreamIsle-mobile-${VERSION_NAME}.apk"
           cp "$APK" "$TARGET"
           echo "APK_TARGET=mobile/$TARGET" >> "$GITHUB_ENV"
 
@@ -155,12 +154,11 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: cd android && ./gradlew assembleRelease
 
-      - name: 重命名 APK（StreamIsle-tv-{versionName}.{versionCode}.apk）
+      - name: 重命名 APK（StreamIsle-tv-{versionName}.apk）
         run: |
           VERSION_NAME=$(node -e "const c=require('fs').readFileSync('app.config.ts','utf8');const m=c.match(/version:\s*'([^']+)'/);console.log(m?m[1]:'unknown')")
-          VERSION_CODE=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | grep -o '[0-9]*')
           APK=$(ls android/app/build/outputs/apk/release/app-release.apk)
-          TARGET="StreamIsle-tv-${VERSION_NAME}.${VERSION_CODE}.apk"
+          TARGET="StreamIsle-tv-${VERSION_NAME}.apk"
           cp "$APK" "$TARGET"
           echo "APK_TARGET=tv/$TARGET" >> "$GITHUB_ENV"
 

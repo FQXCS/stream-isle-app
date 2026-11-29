@@ -55,7 +55,7 @@ npx expo run:android            # TV AVD 构建安装（D-pad 冒烟）
 ## 版本纪律与发版路由（2026-11-28 修订：同 tag 双 APK，TV 设计 §4.2 / decision TV-m4-S6）
 
 - **bump**：一次 commit 同改 `mobile/app.config.ts` 与 `tv/app.config.ts` 的 `version`（两端版本名恒同步）；versionCode 各自递增（手机续现序列；TV 100 起独立序列，100→101…）。
-- **tag**：单一 `v{version}` tag → **同一 GitHub Release 附加双 APK**（`StreamIsle-mobile-{version}.{code}.apk` + `StreamIsle-tv-{version}.{code}.apk`）；build-mobile / build-tv 并行构建后 publish-release 汇总发布，title `Stream Isle v{version}`，单序列默认 Latest（无端徽标抢占问题）。
+- **tag**：单一 `v{version}` tag → **同一 GitHub Release 附加双 APK**（`StreamIsle-mobile-{version}.apk` + `StreamIsle-tv-{version}.apk`）；build-mobile / build-tv 并行构建后 publish-release 汇总发布，title `Stream Isle v{version}`，单序列默认 Latest（无端徽标抢占问题）。
 - **notes**：基线取上一 `v*` tag（`git tag --list 'v*' --sort=creatordate` 排除当前；首个 tag 无基线走全量 fallback）；内容含 `mobile/` 与 `tv/` 路径提交（pathspec 按提交时路径，m0 平移前历史不入 notes）。
 - **更新检查**：UpdateService 读 releases 列表取首条正式 Release（跳过 prerelease/draft 防御保留），无端前缀过滤；TV 更新 UI（后续里程碑）读同一 Release。
 
