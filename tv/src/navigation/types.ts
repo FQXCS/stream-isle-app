@@ -29,6 +29,8 @@ export interface TvItemListParams {
 
 export type TvStackParamList = {
   [TV_ROUTES.SHELL]: undefined;
+  /** 手机遥控配对页（无参，QR/设备管理/token 吊销；遥控设计 §7.1） */
+  [TV_ROUTES.REMOTE]: undefined;
   /** Connect 正常流程带 serverInfo；401 重登路径带 serverId（形状与手机对齐） */
   [ROUTES.ONBOARDING_CONNECT]: undefined;
   [ROUTES.ONBOARDING_LOGIN]: { serverInfo?: ServerInfo; serverId?: string } | undefined;

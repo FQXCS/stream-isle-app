@@ -48,15 +48,20 @@ export const ROUTES = {
   PLAYLIST_DETAIL: 'PlaylistDetail',
   LIBRARY_FOLDER: 'LibraryFolder',
   BOOK_READER: 'BookReader',
+  /** 镜像遥控配对页（设置 → 手机遥控进入；扫码 + __DEV__ 调试直连，遥控设计 §8.2） */
+  REMOTE: 'Remote',
+  /** 镜像遥控镜像页（横屏沉浸；配对成功后进入，遥控设计 §8.2） */
+  REMOTE_MIRROR: 'RemoteMirror',
 } as const;
 
 /** ROUTES 值联合（供导航类型 ParamList 使用） */
 export type RouteName = (typeof ROUTES)[keyof typeof ROUTES];
 
-/** 隐藏迷你播放条的路由（全屏沉浸页：视频播放器 / Now Playing / 照片查看器 / 图书阅读器，M5 文档 §4.10） */
+/** 隐藏迷你播放条的路由（全屏沉浸页：视频播放器 / Now Playing / 照片查看器 / 图书阅读器 / 镜像遥控，M5 文档 §4.10） */
 export const MINI_PLAYER_HIDDEN_ROUTES: readonly string[] = [
   ROUTES.PLAYER,
   ROUTES.NOW_PLAYING,
   ROUTES.PHOTO_VIEWER,
   ROUTES.BOOK_READER,
+  ROUTES.REMOTE_MIRROR,
 ];

@@ -79,6 +79,8 @@ export const enBase: Record<keyof typeof zhBase, Message> = {
   'settings.includedTypesDesc': 'Configure Continue Watching and Watch History separately',
   'settings.downloads': 'Downloads',
   'settings.downloadsDesc': 'Manage offline tasks; playback works without network',
+  'settings.tvRemote': 'Phone Remote',
+  'settings.tvRemoteDesc': 'Scan to pair your phone and control TV playback and input',
   'settings.history': 'Watch history',
   'settings.historyDesc': 'Watched items from the server, newest first',
   'settings.appName': 'App name',

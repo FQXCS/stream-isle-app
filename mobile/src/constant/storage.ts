@@ -27,3 +27,6 @@ export const CREDENTIAL_KEY_PREFIX = 'credential_';
 
 /** MMKV 兜底 deviceId 的存储键（expo-application getAndroidId 异常时使用） */
 export const DEVICE_ID_FALLBACK_KEY = 'device-id-fallback';
+
+/** secure-store key：TV 遥控配对 token（128-bit hex 配对凭证，独立于登录态；重置即吊销全部已配对手机） */
+export const REMOTE_TOKEN_STORE_KEY = 'remote-token';

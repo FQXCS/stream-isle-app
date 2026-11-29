@@ -110,6 +110,9 @@ export default {
       "expo-screen-orientation",
       // M5：保存到系统相册的写权限声明（M5 文档 §4.9/§4.14）
       ["expo-media-library", { savePhotosPermission: "保存照片到相册" }],
+      // 镜像遥控 R1：扫码配对相机（仅 CAMERA；recordAudioAndroid:false 关掉插件默认注入的
+      // RECORD_AUDIO——本任务仅 QR 扫码不需麦克风，避免多余敏感权限；遥控设计 §9）
+      ["expo-camera", { recordAudioAndroid: false }],
       // M6：离线下载 SQLite（下载快照 + 离线进度队列表，M6 文档 §3.3/§4.4.1）
       "expo-sqlite",
       // 注意：M1 文档 §4.1 的 plugins 清单含 "react-native-track-player"（自动注入前台 Service），

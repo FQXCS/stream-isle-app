@@ -27,6 +27,7 @@ import { TvLibraryFolderScreen } from '@tv/page/library/TvLibraryFolderScreen';
 import { TvLibraryScreen } from '@tv/page/library/TvLibraryScreen';
 import { TvPersonScreen } from '@tv/page/person/TvPersonScreen';
 import { TvPlayerScreen } from '@tv/page/player/TvPlayerScreen';
+import { TvRemoteScreen } from '@tv/page/remote/TvRemoteScreen';
 import { TvSearchScreen } from '@tv/page/search/TvSearchScreen';
 import { TvSettingsScreen } from '@tv/page/settings/TvSettingsScreen';
 
@@ -148,6 +149,8 @@ export function TvNavigator() {
         <TvStack.Screen name={ROUTES.PERSON} component={TvPersonScreen} />
         {/* TV-m3 播放器：详情 resolve 后 push（无侧栏，BACK 层级收口于播放页） */}
         <TvStack.Screen name={ROUTES.PLAYER} component={TvPlayerScreen} />
+        {/* 手机遥控配对页：设置行导航 push（无侧栏，BACK 回退；遥控设计 §7.1） */}
+        <TvStack.Screen name={TV_ROUTES.REMOTE} component={TvRemoteScreen} />
       </TvStack.Navigator>
     </NavigationContainer>
   );

@@ -6,13 +6,15 @@ import { zhBase } from './base';
 import { zhLibrary } from './library';
 import { zhPlayer } from './player';
 import { zhPlaylist } from './playlist';
+import { zhRemote } from './remote';
 import { zhServer } from './server';
 
-export const zh = { ...zhBase, ...zhServer, ...zhLibrary, ...zhPlaylist, ...zhPlayer };
+export const zh = { ...zhBase, ...zhServer, ...zhLibrary, ...zhPlaylist, ...zhPlayer, ...zhRemote };
 
 export type MessageKey =
   | keyof typeof zhBase
   | keyof typeof zhServer
   | keyof typeof zhLibrary
   | keyof typeof zhPlaylist
-  | keyof typeof zhPlayer;
+  | keyof typeof zhPlayer
+  | keyof typeof zhRemote;

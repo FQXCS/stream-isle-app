@@ -114,6 +114,14 @@ export type RootStackParamList = {
   };
   /** M7：图书阅读器（Book 详情页进入；仅元数据传参，文件缓存与断点由阅读器页内经服务读取） */
   [ROUTES.BOOK_READER]: { itemId: string; name: string };
+  /** 镜像遥控配对页（设置 → 手机遥控进入；扫码 + __DEV__ 调试直连，遥控设计 §8.2） */
+  [ROUTES.REMOTE]: undefined;
+  /**
+   * 镜像遥控镜像页（横屏沉浸；连接已由 RemoteScreen 建立，本页仅消费）。
+   * token 仅初次配对路径携带；「返回镜像」经 getConnection 取 {host,port,name} 无 token
+   * （连接保持、原生静默重连，无需 JS 侧重连），故可选。
+   */
+  [ROUTES.REMOTE_MIRROR]: { host: string; port: number; token?: string; name: string };
 };
 
 /** 底部三 Tab 参数表（媒体库融合页 / 媒体服务器 / 设置） */

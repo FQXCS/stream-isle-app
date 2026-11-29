@@ -9,6 +9,7 @@ import { enBase } from './base';
 import { enLibrary } from './library';
 import { enPlayer } from './player';
 import { enPlaylist } from './playlist';
+import { enRemote } from './remote';
 import { enServer } from './server';
 
 export const en = {
@@ -17,4 +18,5 @@ export const en = {
   ...enLibrary,
   ...enPlaylist,
   ...enPlayer,
+  ...enRemote,
 } satisfies Record<MessageKey, Message>;

@@ -1,0 +1,606 @@
+--------- beginning of main
+11-28 15:14:19.602 W/ReactNativeJS( 6424): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/service/adapterProvider.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:14:19.602 W/ReactNativeJS( 6424): 
+11-28 15:14:19.602 W/ReactNativeJS( 6424): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:14:19.605 W/ReactNativeJS( 6424): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:14:19.605 W/ReactNativeJS( 6424): 
+11-28 15:14:19.605 W/ReactNativeJS( 6424): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:14:20.407 I/ReactNativeJS( 6424): Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-28 15:14:20.655 I/RemoteHost( 6424): 截屏管线就绪（1280x720 q65，待活跃客户端启动）
+11-28 15:14:20.656 I/RemoteHost( 6424): 遥控服务已启动：端口=19655，窗口=1920x1080
+11-28 15:14:20.656 I/ReactNativeJS( 6424): [RemoteHost Task3] 服务已启动
+11-28 15:14:20.807 W/ReactNativeJS( 6424): [Reanimated] Dependencies should only be used on the web and are always ignored on native. Check DevTools to see the offending code.
+11-28 15:14:20.912 I/RemoteHost( 6424): 新连接：3ca219f6-2ae3-41a0-a1b2-364b79f1314e（在线 1）
+11-28 15:14:20.917 I/RemoteHost( 6424): 客户端认证成功：测试手机（3ca219f6-2ae3-41a0-a1b2-364b79f1314e）
+11-28 15:14:20.920 I/RemoteHost( 6424): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:14:21.049 I/ReactNativeJS( 6424): [TV-debug] proxy render
+11-28 15:14:21.248 I/ReactNativeJS( 6424): [TV-debug] proxy render
+11-28 15:14:21.308 I/ReactNativeJS( 6424): [TV-debug] proxy render
+11-28 15:14:21.527 I/ReactNativeJS( 6424): [TV-debug] proxy render
+11-28 15:14:21.717 I/ReactNativeJS( 6424): [TV-debug] proxy render
+11-28 15:14:32.945 I/ReactNativeJS( 6424): [RemoteHost Task3] setPlaybackActive=true
+11-28 15:14:38.956 I/ReactNativeJS( 6424): [RemoteHost Task3] setPlaybackActive=false
+11-28 15:14:38.958 I/RemoteHost( 6424): 客户端 测试手机 活跃态=false（截屏门控 D13）
+11-28 15:14:41.967 I/RemoteHost( 6424): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:14:44.979 I/RemoteHost( 6424): 客户端断开：测试手机（3ca219f6-2ae3-41a0-a1b2-364b79f1314e），原因=对端 bye：截屏验证结束
+11-28 15:14:58.343 I/RemoteHost( 6424): 新连接：54da53ab-882f-47db-80fb-a83cf205d4a4（在线 1）
+11-28 15:14:58.344 I/RemoteHost( 6424): 客户端认证成功：后台验证机（54da53ab-882f-47db-80fb-a83cf205d4a4）
+11-28 15:14:58.346 I/RemoteHost( 6424): 客户端 后台验证机 活跃态=true（截屏门控 D13）
+11-28 15:15:02.435 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:02.938 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:03.450 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:03.966 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:04.470 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:04.972 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:05.476 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:05.978 W/RemoteHost( 6424): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:15:06.463 I/RemoteHost( 6424): 客户端断开：后台验证机（54da53ab-882f-47db-80fb-a83cf205d4a4），原因=对端关闭
+11-28 15:17:37.631 W/ReactNativeJS( 6577): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/service/adapterProvider.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:17:37.631 W/ReactNativeJS( 6577): 
+11-28 15:17:37.631 W/ReactNativeJS( 6577): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:17:37.635 W/ReactNativeJS( 6577): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:17:37.635 W/ReactNativeJS( 6577): 
+11-28 15:17:37.635 W/ReactNativeJS( 6577): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:17:42.114 I/ReactNativeJS( 6577): Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-28 15:17:43.383 I/RemoteHost( 6577): 截屏管线就绪（1280x720 q65，待活跃客户端启动）
+11-28 15:17:43.384 I/RemoteHost( 6577): 遥控服务已启动：端口=19655，窗口=1920x1080
+11-28 15:17:43.413 I/ReactNativeJS( 6577): [RemoteHost Task3] 服务已启动
+11-28 15:17:43.777 I/RemoteHost( 6577): 新连接：60f2e2a8-8b94-462a-9576-be5720bcef02（在线 1）
+11-28 15:17:43.810 I/RemoteHost( 6577): 客户端认证成功：后台验证机（60f2e2a8-8b94-462a-9576-be5720bcef02）
+11-28 15:17:43.822 I/RemoteHost( 6577): 客户端 后台验证机 活跃态=true（截屏门控 D13）
+11-28 15:17:44.041 W/ReactNativeJS( 6577): [Reanimated] Dependencies should only be used on the web and are always ignored on native. Check DevTools to see the offending code.
+11-28 15:17:45.228 I/ReactNativeJS( 6577): [TV-debug] proxy render
+11-28 15:17:46.345 I/ReactNativeJS( 6577): [TV-debug] proxy render
+11-28 15:17:47.267 I/ReactNativeJS( 6577): [TV-debug] proxy render
+11-28 15:17:49.196 I/ReactNativeJS( 6577): [TV-debug] proxy render
+11-28 15:17:49.537 I/RemoteHost( 6577): 退后台，截屏循环暂停（零截屏尝试）
+11-28 15:17:50.234 I/ReactNativeJS( 6577): [TV-debug] proxy render
+11-28 15:17:52.178 I/RemoteHost( 6577): 客户端断开：后台验证机（60f2e2a8-8b94-462a-9576-be5720bcef02），原因=对端关闭
+11-28 15:19:43.664 W/ReactNativeJS( 6762): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/service/adapterProvider.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:19:43.664 W/ReactNativeJS( 6762): 
+11-28 15:19:43.664 W/ReactNativeJS( 6762): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:19:43.668 W/ReactNativeJS( 6762): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:19:43.668 W/ReactNativeJS( 6762): 
+11-28 15:19:43.668 W/ReactNativeJS( 6762): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:19:44.347 I/ReactNativeJS( 6762): Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-28 15:19:44.540 I/RemoteHost( 6762): 截屏管线就绪（1280x720 q65，待活跃客户端启动）
+11-28 15:19:44.542 I/RemoteHost( 6762): 遥控服务已启动：端口=19655，窗口=1920x1080
+11-28 15:19:44.546 I/ReactNativeJS( 6762): [RemoteHost Task3] 服务已启动
+11-28 15:19:44.672 W/ReactNativeJS( 6762): [Reanimated] Dependencies should only be used on the web and are always ignored on native. Check DevTools to see the offending code.
+11-28 15:19:44.760 I/RemoteHost( 6762): 新连接：008c8d09-4ea3-4a81-8f14-cdfe17e7c0d7（在线 1）
+11-28 15:19:44.763 I/RemoteHost( 6762): 客户端认证成功：后台验证机（008c8d09-4ea3-4a81-8f14-cdfe17e7c0d7）
+11-28 15:19:44.766 I/RemoteHost( 6762): 客户端 后台验证机 活跃态=true（截屏门控 D13）
+11-28 15:19:44.896 I/ReactNativeJS( 6762): [TV-debug] proxy render
+11-28 15:19:45.077 I/ReactNativeJS( 6762): [TV-debug] proxy render
+11-28 15:19:45.147 I/ReactNativeJS( 6762): [TV-debug] proxy render
+11-28 15:19:45.339 I/ReactNativeJS( 6762): [TV-debug] proxy render
+11-28 15:19:45.535 I/ReactNativeJS( 6762): [TV-debug] proxy render
+11-28 15:19:47.844 I/RemoteHost( 6762): 退后台，截屏循环暂停（零截屏尝试）
+11-28 15:19:53.861 I/RemoteHost( 6762): 客户端断开：后台验证机（008c8d09-4ea3-4a81-8f14-cdfe17e7c0d7），原因=对端关闭
+11-28 15:20:40.828 I/RemoteHost( 6762): 新连接：4c2aed13-b588-4c53-b540-98acfcad90d6（在线 1）
+11-28 15:20:40.830 I/RemoteHost( 6762): 客户端认证成功：后台验证机（4c2aed13-b588-4c53-b540-98acfcad90d6）
+11-28 15:20:40.831 I/RemoteHost( 6762): 客户端 后台验证机 活跃态=true（截屏门控 D13）
+11-28 15:20:43.897 I/RemoteHost( 6762): 退后台，截屏循环暂停（零截屏尝试）
+11-28 15:20:50.939 I/RemoteHost( 6762): 前台恢复，重取窗口引用，截屏循环恢复
+11-28 15:20:50.940 W/RemoteHost( 6762): PixelCopy 请求异常（窗口未就绪？），下一帧重试：Window doesn't have a backing surface!
+11-28 15:20:54.882 I/RemoteHost( 6762): 客户端断开：后台验证机（4c2aed13-b588-4c53-b540-98acfcad90d6），原因=对端 bye：done
+11-28 15:21:10.511 I/RemoteHost( 6762): 新连接：eb7b75b8-1196-4b23-9b4a-702878645891（在线 1）
+11-28 15:21:10.512 I/RemoteHost( 6762): 客户端认证成功：门控A（eb7b75b8-1196-4b23-9b4a-702878645891）
+11-28 15:21:10.515 I/RemoteHost( 6762): 新连接：b840bf9f-1ab9-40bb-a48d-771c060a0847（在线 2）
+11-28 15:21:10.517 I/RemoteHost( 6762): 客户端认证成功：门控B（b840bf9f-1ab9-40bb-a48d-771c060a0847）
+11-28 15:21:10.519 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:10.519 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:10.570 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:10.572 I/RemoteHost( 6762): 客户端断开：门控B（b840bf9f-1ab9-40bb-a48d-771c060a0847），原因=对端 bye：stress
+11-28 15:21:11.501 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:12.303 I/RemoteHost( 6762): 新连接：0bd817d3-cd92-4cf6-a06d-b8b04314ef64（在线 2）
+11-28 15:21:12.305 I/RemoteHost( 6762): 客户端认证成功：门控B（0bd817d3-cd92-4cf6-a06d-b8b04314ef64）
+11-28 15:21:12.306 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:12.306 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:12.358 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:12.358 I/RemoteHost( 6762): 客户端断开：门控B（0bd817d3-cd92-4cf6-a06d-b8b04314ef64），原因=对端 bye：stress
+11-28 15:21:13.292 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:14.102 I/RemoteHost( 6762): 新连接：818ad443-2500-4e22-bd50-f497935bccd8（在线 2）
+11-28 15:21:14.104 I/RemoteHost( 6762): 客户端认证成功：门控B（818ad443-2500-4e22-bd50-f497935bccd8）
+11-28 15:21:14.105 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:14.106 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:14.158 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:14.158 I/RemoteHost( 6762): 客户端断开：门控B（818ad443-2500-4e22-bd50-f497935bccd8），原因=对端 bye：stress
+11-28 15:21:15.091 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:15.907 I/RemoteHost( 6762): 新连接：bc3fb74d-c295-4143-9048-1a20a4d29d7c（在线 2）
+11-28 15:21:15.908 I/RemoteHost( 6762): 客户端认证成功：门控B（bc3fb74d-c295-4143-9048-1a20a4d29d7c）
+11-28 15:21:15.909 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:15.910 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:15.961 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:15.962 I/RemoteHost( 6762): 客户端断开：门控B（bc3fb74d-c295-4143-9048-1a20a4d29d7c），原因=对端 bye：stress
+11-28 15:21:16.885 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:17.697 I/RemoteHost( 6762): 新连接：6902e4c9-8461-42b4-a59a-505eb1eb22cc（在线 2）
+11-28 15:21:17.700 I/RemoteHost( 6762): 客户端认证成功：门控B（6902e4c9-8461-42b4-a59a-505eb1eb22cc）
+11-28 15:21:17.703 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:17.703 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:17.753 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:17.753 I/RemoteHost( 6762): 客户端断开：门控B（6902e4c9-8461-42b4-a59a-505eb1eb22cc），原因=对端 bye：stress
+11-28 15:21:18.676 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:19.486 I/RemoteHost( 6762): 新连接：fe613a6a-370c-4044-b696-580bb457a226（在线 2）
+11-28 15:21:19.489 I/RemoteHost( 6762): 客户端认证成功：门控B（fe613a6a-370c-4044-b696-580bb457a226）
+11-28 15:21:19.490 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:19.490 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:19.541 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:19.543 I/RemoteHost( 6762): 客户端断开：门控B（fe613a6a-370c-4044-b696-580bb457a226），原因=对端 bye：stress
+11-28 15:21:20.471 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:21.287 I/RemoteHost( 6762): 新连接：ffccd2e5-c739-4343-b119-9ba50f263ca6（在线 2）
+11-28 15:21:21.301 I/RemoteHost( 6762): 客户端认证成功：门控B（ffccd2e5-c739-4343-b119-9ba50f263ca6）
+11-28 15:21:21.303 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:21.303 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:21.354 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:21.355 I/RemoteHost( 6762): 客户端断开：门控B（ffccd2e5-c739-4343-b119-9ba50f263ca6），原因=对端 bye：stress
+11-28 15:21:22.289 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:23.101 I/RemoteHost( 6762): 新连接：204be964-d1b7-4aab-819b-2f3f825bd642（在线 2）
+11-28 15:21:23.102 I/RemoteHost( 6762): 客户端认证成功：门控B（204be964-d1b7-4aab-819b-2f3f825bd642）
+11-28 15:21:23.104 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:23.105 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:23.156 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:23.157 I/RemoteHost( 6762): 客户端断开：门控B（204be964-d1b7-4aab-819b-2f3f825bd642），原因=对端 bye：stress
+11-28 15:21:24.082 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:24.897 I/RemoteHost( 6762): 新连接：9d5b8e2a-91eb-4dd4-b4c1-7df8a9187cdf（在线 2）
+11-28 15:21:24.898 I/RemoteHost( 6762): 客户端认证成功：门控B（9d5b8e2a-91eb-4dd4-b4c1-7df8a9187cdf）
+11-28 15:21:24.899 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:24.900 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:24.951 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:24.952 I/RemoteHost( 6762): 客户端断开：门控B（9d5b8e2a-91eb-4dd4-b4c1-7df8a9187cdf），原因=对端 bye：stress
+11-28 15:21:25.883 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:26.695 I/RemoteHost( 6762): 新连接：06427863-ae7b-4ccf-9d02-ce0c76aef10f（在线 2）
+11-28 15:21:26.695 I/RemoteHost( 6762): 客户端认证成功：门控B（06427863-ae7b-4ccf-9d02-ce0c76aef10f）
+11-28 15:21:26.697 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:26.697 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:26.749 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:26.749 I/RemoteHost( 6762): 客户端断开：门控B（06427863-ae7b-4ccf-9d02-ce0c76aef10f），原因=对端 bye：stress
+11-28 15:21:27.679 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:28.495 I/RemoteHost( 6762): 新连接：e9496d0c-e655-4be4-bf77-356c3f4a1e9c（在线 2）
+11-28 15:21:28.497 I/RemoteHost( 6762): 客户端认证成功：门控B（e9496d0c-e655-4be4-bf77-356c3f4a1e9c）
+11-28 15:21:28.499 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:28.500 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:28.550 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:28.552 I/RemoteHost( 6762): 客户端断开：门控B（e9496d0c-e655-4be4-bf77-356c3f4a1e9c），原因=对端 bye：stress
+11-28 15:21:29.486 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:30.303 I/RemoteHost( 6762): 新连接：d8b90486-6c6c-417c-ab57-dc93cf03407c（在线 2）
+11-28 15:21:30.318 I/RemoteHost( 6762): 客户端认证成功：门控B（d8b90486-6c6c-417c-ab57-dc93cf03407c）
+11-28 15:21:30.319 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:30.319 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:30.370 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:30.371 I/RemoteHost( 6762): 客户端断开：门控B（d8b90486-6c6c-417c-ab57-dc93cf03407c），原因=对端 bye：stress
+11-28 15:21:31.300 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:32.111 I/RemoteHost( 6762): 新连接：35e2fb7f-e7a0-463b-8bcf-c27303ee64d4（在线 2）
+11-28 15:21:32.114 I/RemoteHost( 6762): 客户端认证成功：门控B（35e2fb7f-e7a0-463b-8bcf-c27303ee64d4）
+11-28 15:21:32.114 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:32.115 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:32.165 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:32.168 I/RemoteHost( 6762): 客户端断开：门控B（35e2fb7f-e7a0-463b-8bcf-c27303ee64d4），原因=对端 bye：stress
+11-28 15:21:33.093 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:33.906 I/RemoteHost( 6762): 新连接：3b07fcb1-ad0a-433c-9468-469ef3b722a5（在线 2）
+11-28 15:21:33.908 I/RemoteHost( 6762): 客户端认证成功：门控B（3b07fcb1-ad0a-433c-9468-469ef3b722a5）
+11-28 15:21:33.909 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:33.910 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:33.962 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:33.962 I/RemoteHost( 6762): 客户端断开：门控B（3b07fcb1-ad0a-433c-9468-469ef3b722a5），原因=对端 bye：stress
+11-28 15:21:34.892 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:35.708 I/RemoteHost( 6762): 新连接：5b9882cf-f93f-4f89-82b4-891cfc1f1014（在线 2）
+11-28 15:21:35.708 I/RemoteHost( 6762): 客户端认证成功：门控B（5b9882cf-f93f-4f89-82b4-891cfc1f1014）
+11-28 15:21:35.711 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:35.711 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:35.762 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:35.763 I/RemoteHost( 6762): 客户端断开：门控B（5b9882cf-f93f-4f89-82b4-891cfc1f1014），原因=对端 bye：stress
+11-28 15:21:36.696 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:37.508 I/RemoteHost( 6762): 新连接：9fe677e2-e7bf-44ab-8cec-d5a4bd306d0b（在线 2）
+11-28 15:21:37.522 I/RemoteHost( 6762): 客户端认证成功：门控B（9fe677e2-e7bf-44ab-8cec-d5a4bd306d0b）
+11-28 15:21:37.523 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:37.524 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:37.575 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:37.578 I/RemoteHost( 6762): 客户端断开：门控B（9fe677e2-e7bf-44ab-8cec-d5a4bd306d0b），原因=对端 bye：stress
+11-28 15:21:38.504 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:39.318 I/RemoteHost( 6762): 新连接：25f51ff7-8eb5-4256-9793-01f0e40e667f（在线 2）
+11-28 15:21:39.321 I/RemoteHost( 6762): 客户端认证成功：门控B（25f51ff7-8eb5-4256-9793-01f0e40e667f）
+11-28 15:21:39.323 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:39.324 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:39.376 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:39.377 I/RemoteHost( 6762): 客户端断开：门控B（25f51ff7-8eb5-4256-9793-01f0e40e667f），原因=对端 bye：stress
+11-28 15:21:40.303 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:41.116 I/RemoteHost( 6762): 新连接：3b11073b-920d-4fbf-bdd8-5ded5f8bf685（在线 2）
+11-28 15:21:41.117 I/RemoteHost( 6762): 客户端认证成功：门控B（3b11073b-920d-4fbf-bdd8-5ded5f8bf685）
+11-28 15:21:41.119 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:41.119 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:41.171 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:41.172 I/RemoteHost( 6762): 客户端断开：门控B（3b11073b-920d-4fbf-bdd8-5ded5f8bf685），原因=对端 bye：stress
+11-28 15:21:42.098 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:42.908 I/RemoteHost( 6762): 新连接：ffe83e5b-fb1d-4092-84cf-1c75be482fbd（在线 2）
+11-28 15:21:42.909 I/RemoteHost( 6762): 客户端认证成功：门控B（ffe83e5b-fb1d-4092-84cf-1c75be482fbd）
+11-28 15:21:42.911 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:42.911 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:42.963 I/RemoteHost( 6762): 客户端断开：门控B（ffe83e5b-fb1d-4092-84cf-1c75be482fbd），原因=对端 bye：stress
+11-28 15:21:42.964 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:43.892 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:44.696 I/RemoteHost( 6762): 新连接：0a9b6185-ce8c-4dd7-a2bc-8962249c8354（在线 2）
+11-28 15:21:44.698 I/RemoteHost( 6762): 客户端认证成功：门控B（0a9b6185-ce8c-4dd7-a2bc-8962249c8354）
+11-28 15:21:44.700 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:44.700 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:44.752 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:44.753 I/RemoteHost( 6762): 客户端断开：门控B（0a9b6185-ce8c-4dd7-a2bc-8962249c8354），原因=对端 bye：stress
+11-28 15:21:45.683 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:46.497 I/RemoteHost( 6762): 新连接：a631a565-313a-41f7-be77-139ced3964f5（在线 2）
+11-28 15:21:46.498 I/RemoteHost( 6762): 客户端认证成功：门控B（a631a565-313a-41f7-be77-139ced3964f5）
+11-28 15:21:46.500 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:46.500 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:46.551 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:46.552 I/RemoteHost( 6762): 客户端断开：门控B（a631a565-313a-41f7-be77-139ced3964f5），原因=对端 bye：stress
+11-28 15:21:47.477 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:48.291 I/RemoteHost( 6762): 新连接：5abcc0fc-d36f-4ea0-aa27-1b514469e99b（在线 2）
+11-28 15:21:48.306 I/RemoteHost( 6762): 客户端认证成功：门控B（5abcc0fc-d36f-4ea0-aa27-1b514469e99b）
+11-28 15:21:48.308 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:48.309 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:48.360 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:48.362 I/RemoteHost( 6762): 客户端断开：门控B（5abcc0fc-d36f-4ea0-aa27-1b514469e99b），原因=对端 bye：stress
+11-28 15:21:49.285 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:50.098 I/RemoteHost( 6762): 新连接：7e558bf5-d62b-4110-a42f-45e22b5e2df1（在线 2）
+11-28 15:21:50.113 I/RemoteHost( 6762): 客户端认证成功：门控B（7e558bf5-d62b-4110-a42f-45e22b5e2df1）
+11-28 15:21:50.115 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:50.116 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:50.166 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:50.168 I/RemoteHost( 6762): 客户端断开：门控B（7e558bf5-d62b-4110-a42f-45e22b5e2df1），原因=对端 bye：stress
+11-28 15:21:51.097 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:51.913 I/RemoteHost( 6762): 新连接：337742ba-bafd-4ad0-ad6c-70e375859855（在线 2）
+11-28 15:21:51.928 I/RemoteHost( 6762): 客户端认证成功：门控B（337742ba-bafd-4ad0-ad6c-70e375859855）
+11-28 15:21:51.930 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:51.930 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:51.981 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:51.982 I/RemoteHost( 6762): 客户端断开：门控B（337742ba-bafd-4ad0-ad6c-70e375859855），原因=对端 bye：stress
+11-28 15:21:52.913 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:53.724 I/RemoteHost( 6762): 新连接：d96075be-238b-4562-a81d-d0a4af8ead76（在线 2）
+11-28 15:21:53.740 I/RemoteHost( 6762): 客户端认证成功：门控B（d96075be-238b-4562-a81d-d0a4af8ead76）
+11-28 15:21:53.742 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:53.742 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:53.793 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:53.794 I/RemoteHost( 6762): 客户端断开：门控B（d96075be-238b-4562-a81d-d0a4af8ead76），原因=对端 bye：stress
+11-28 15:21:54.723 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:55.533 I/RemoteHost( 6762): 新连接：60e594c7-11f7-4153-939d-eef9377b0e68（在线 2）
+11-28 15:21:55.535 I/RemoteHost( 6762): 客户端认证成功：门控B（60e594c7-11f7-4153-939d-eef9377b0e68）
+11-28 15:21:55.537 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:55.537 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:55.589 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:55.591 I/RemoteHost( 6762): 客户端断开：门控B（60e594c7-11f7-4153-939d-eef9377b0e68），原因=对端 bye：stress
+11-28 15:21:56.515 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:57.329 I/RemoteHost( 6762): 新连接：7bfbd21e-e075-4d39-8002-0dbe8df78a86（在线 2）
+11-28 15:21:57.331 I/RemoteHost( 6762): 客户端认证成功：门控B（7bfbd21e-e075-4d39-8002-0dbe8df78a86）
+11-28 15:21:57.332 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:57.333 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:57.383 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:57.387 I/RemoteHost( 6762): 客户端断开：门控B（7bfbd21e-e075-4d39-8002-0dbe8df78a86），原因=对端 bye：stress
+11-28 15:21:58.309 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:59.122 I/RemoteHost( 6762): 新连接：2d5c4052-c226-44ec-9edd-bafb1603da82（在线 2）
+11-28 15:21:59.123 I/RemoteHost( 6762): 客户端认证成功：门控B（2d5c4052-c226-44ec-9edd-bafb1603da82）
+11-28 15:21:59.125 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:21:59.126 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:21:59.177 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:21:59.177 I/RemoteHost( 6762): 客户端断开：门控B（2d5c4052-c226-44ec-9edd-bafb1603da82），原因=对端 bye：stress
+11-28 15:22:00.105 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:00.918 I/RemoteHost( 6762): 新连接：65983364-bac4-40b5-9c3d-8c0b5337e7f0（在线 2）
+11-28 15:22:00.921 I/RemoteHost( 6762): 客户端认证成功：门控B（65983364-bac4-40b5-9c3d-8c0b5337e7f0）
+11-28 15:22:00.923 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:00.924 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:00.975 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:00.976 I/RemoteHost( 6762): 客户端断开：门控B（65983364-bac4-40b5-9c3d-8c0b5337e7f0），原因=对端 bye：stress
+11-28 15:22:01.907 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:02.719 I/RemoteHost( 6762): 新连接：962b54a4-6a0b-4851-95b2-6281e3783bea（在线 2）
+11-28 15:22:02.722 I/RemoteHost( 6762): 客户端认证成功：门控B（962b54a4-6a0b-4851-95b2-6281e3783bea）
+11-28 15:22:02.723 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:02.724 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:02.775 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:02.776 I/RemoteHost( 6762): 客户端断开：门控B（962b54a4-6a0b-4851-95b2-6281e3783bea），原因=对端 bye：stress
+11-28 15:22:03.705 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:04.516 I/RemoteHost( 6762): 客户端断开：门控A（eb7b75b8-1196-4b23-9b4a-702878645891），原因=对端 bye：done
+11-28 15:22:20.729 I/RemoteHost( 6762): 新连接：e5f34230-10c5-4d69-9b33-8b75a3dd3a2e（在线 1）
+11-28 15:22:20.730 I/RemoteHost( 6762): 客户端认证成功：门控A（e5f34230-10c5-4d69-9b33-8b75a3dd3a2e）
+11-28 15:22:20.734 I/RemoteHost( 6762): 新连接：014e7ab4-c8aa-4ec8-b377-08ead37150e7（在线 2）
+11-28 15:22:20.736 I/RemoteHost( 6762): 客户端认证成功：门控B（014e7ab4-c8aa-4ec8-b377-08ead37150e7）
+11-28 15:22:20.736 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:20.737 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:20.788 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:20.788 I/RemoteHost( 6762): 客户端断开：门控B（014e7ab4-c8aa-4ec8-b377-08ead37150e7），原因=对端 bye：stress
+11-28 15:22:22.011 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:22.851 I/RemoteHost( 6762): 新连接：c2fbe027-3edb-4dc7-846f-1b144be9f72f（在线 2）
+11-28 15:22:22.853 I/RemoteHost( 6762): 客户端认证成功：门控B（c2fbe027-3edb-4dc7-846f-1b144be9f72f）
+11-28 15:22:22.854 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:22.854 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:22.906 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:22.906 I/RemoteHost( 6762): 客户端断开：门控B（c2fbe027-3edb-4dc7-846f-1b144be9f72f），原因=对端 bye：stress
+11-28 15:22:24.128 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:24.971 I/RemoteHost( 6762): 新连接：e891f489-7def-4102-8e62-a3e0c8d14f4e（在线 2）
+11-28 15:22:24.973 I/RemoteHost( 6762): 客户端认证成功：门控B（e891f489-7def-4102-8e62-a3e0c8d14f4e）
+11-28 15:22:24.975 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:24.975 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:25.027 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:25.029 I/RemoteHost( 6762): 客户端断开：门控B（e891f489-7def-4102-8e62-a3e0c8d14f4e），原因=对端 bye：stress
+11-28 15:22:26.266 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:27.101 I/RemoteHost( 6762): 新连接：7c0e4352-194c-46c1-92e0-b270cfed6842（在线 2）
+11-28 15:22:27.125 I/RemoteHost( 6762): 客户端认证成功：门控B（7c0e4352-194c-46c1-92e0-b270cfed6842）
+11-28 15:22:27.129 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:27.129 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:27.179 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:27.180 I/RemoteHost( 6762): 客户端断开：门控B（7c0e4352-194c-46c1-92e0-b270cfed6842），原因=对端 bye：stress
+11-28 15:22:28.420 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:29.256 I/RemoteHost( 6762): 新连接：5ca68aef-9a41-41ef-b327-14d3b61d0579（在线 2）
+11-28 15:22:29.280 I/RemoteHost( 6762): 客户端认证成功：门控B（5ca68aef-9a41-41ef-b327-14d3b61d0579）
+11-28 15:22:29.282 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:29.282 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:29.332 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:29.333 I/RemoteHost( 6762): 客户端断开：门控B（5ca68aef-9a41-41ef-b327-14d3b61d0579），原因=对端 bye：stress
+11-28 15:22:30.574 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:31.415 I/RemoteHost( 6762): 新连接：7e7f862a-e0ab-4ea6-b54e-3b225eca0cf2（在线 2）
+11-28 15:22:31.416 I/RemoteHost( 6762): 客户端认证成功：门控B（7e7f862a-e0ab-4ea6-b54e-3b225eca0cf2）
+11-28 15:22:31.418 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:31.418 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:31.469 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:31.471 I/RemoteHost( 6762): 客户端断开：门控B（7e7f862a-e0ab-4ea6-b54e-3b225eca0cf2），原因=对端 bye：stress
+11-28 15:22:32.714 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:33.529 I/RemoteHost( 6762): 新连接：e1a2f44d-60d6-4219-9c86-74f43390a3ed（在线 2）
+11-28 15:22:33.551 I/RemoteHost( 6762): 客户端认证成功：门控B（e1a2f44d-60d6-4219-9c86-74f43390a3ed）
+11-28 15:22:33.552 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:33.552 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:33.604 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:33.604 I/RemoteHost( 6762): 客户端断开：门控B（e1a2f44d-60d6-4219-9c86-74f43390a3ed），原因=对端 bye：stress
+11-28 15:22:34.843 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:35.673 I/RemoteHost( 6762): 新连接：76e9602a-882a-4d1b-bb91-2c70ebe9a855（在线 2）
+11-28 15:22:35.692 I/RemoteHost( 6762): 客户端认证成功：门控B（76e9602a-882a-4d1b-bb91-2c70ebe9a855）
+11-28 15:22:35.694 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:35.694 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:35.745 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:35.745 I/RemoteHost( 6762): 客户端断开：门控B（76e9602a-882a-4d1b-bb91-2c70ebe9a855），原因=对端 bye：stress
+11-28 15:22:36.979 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:37.790 I/RemoteHost( 6762): 新连接：79fd79a5-b6b2-4131-ba95-e29cd2003593（在线 2）
+11-28 15:22:37.808 I/RemoteHost( 6762): 客户端认证成功：门控B（79fd79a5-b6b2-4131-ba95-e29cd2003593）
+11-28 15:22:37.810 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:37.810 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:37.862 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:37.863 I/RemoteHost( 6762): 客户端断开：门控B（79fd79a5-b6b2-4131-ba95-e29cd2003593），原因=对端 bye：stress
+11-28 15:22:39.094 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:39.941 I/RemoteHost( 6762): 新连接：85d7d77f-458d-4731-bdab-2d7ad8bba9ac（在线 2）
+11-28 15:22:39.943 I/RemoteHost( 6762): 客户端认证成功：门控B（85d7d77f-458d-4731-bdab-2d7ad8bba9ac）
+11-28 15:22:39.945 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:39.946 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:39.997 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:39.999 I/RemoteHost( 6762): 客户端断开：门控B（85d7d77f-458d-4731-bdab-2d7ad8bba9ac），原因=对端 bye：stress
+11-28 15:22:41.220 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:42.063 I/RemoteHost( 6762): 新连接：35f77f71-4aa5-4378-a9ec-7d439c99a07c（在线 2）
+11-28 15:22:42.063 I/RemoteHost( 6762): 客户端认证成功：门控B（35f77f71-4aa5-4378-a9ec-7d439c99a07c）
+11-28 15:22:42.066 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:42.066 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:42.117 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:42.118 I/RemoteHost( 6762): 客户端断开：门控B（35f77f71-4aa5-4378-a9ec-7d439c99a07c），原因=对端 bye：stress
+11-28 15:22:43.348 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:44.170 I/RemoteHost( 6762): 新连接：9ebd25e3-df00-49df-83d9-49fc6fe3d4c4（在线 2）
+11-28 15:22:44.172 I/RemoteHost( 6762): 客户端认证成功：门控B（9ebd25e3-df00-49df-83d9-49fc6fe3d4c4）
+11-28 15:22:44.174 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:44.174 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:44.224 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:44.226 I/RemoteHost( 6762): 客户端断开：门控B（9ebd25e3-df00-49df-83d9-49fc6fe3d4c4），原因=对端 bye：stress
+11-28 15:22:45.459 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:46.286 I/RemoteHost( 6762): 新连接：421f0f16-4837-44fb-a8d5-4c1d2b58a0a4（在线 2）
+11-28 15:22:46.288 I/RemoteHost( 6762): 客户端认证成功：门控B（421f0f16-4837-44fb-a8d5-4c1d2b58a0a4）
+11-28 15:22:46.290 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:46.290 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:46.342 I/RemoteHost( 6762): 客户端断开：门控B（421f0f16-4837-44fb-a8d5-4c1d2b58a0a4），原因=对端 bye：stress
+11-28 15:22:46.342 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:47.571 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:48.407 I/RemoteHost( 6762): 新连接：935902ee-1d31-49f0-890c-a2db45be54ed（在线 2）
+11-28 15:22:48.409 I/RemoteHost( 6762): 客户端认证成功：门控B（935902ee-1d31-49f0-890c-a2db45be54ed）
+11-28 15:22:48.411 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:48.411 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:48.463 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:48.463 I/RemoteHost( 6762): 客户端断开：门控B（935902ee-1d31-49f0-890c-a2db45be54ed），原因=对端 bye：stress
+11-28 15:22:49.710 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:50.539 I/RemoteHost( 6762): 新连接：7ab97241-4640-4051-aa35-3dbcabac84e0（在线 2）
+11-28 15:22:50.552 I/RemoteHost( 6762): 客户端认证成功：门控B（7ab97241-4640-4051-aa35-3dbcabac84e0）
+11-28 15:22:50.554 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:50.554 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:50.606 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:50.609 I/RemoteHost( 6762): 客户端断开：门控B（7ab97241-4640-4051-aa35-3dbcabac84e0），原因=对端 bye：stress
+11-28 15:22:51.845 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:52.681 I/RemoteHost( 6762): 新连接：fda79cd4-5b29-4aad-af98-c8ecea532fc7（在线 2）
+11-28 15:22:52.686 I/RemoteHost( 6762): 客户端认证成功：门控B（fda79cd4-5b29-4aad-af98-c8ecea532fc7）
+11-28 15:22:52.688 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:52.689 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:52.740 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:52.742 I/RemoteHost( 6762): 客户端断开：门控B（fda79cd4-5b29-4aad-af98-c8ecea532fc7），原因=对端 bye：stress
+11-28 15:22:53.984 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:54.821 I/RemoteHost( 6762): 新连接：30a4202e-598d-4635-9c37-317464cbf62d（在线 2）
+11-28 15:22:54.823 I/RemoteHost( 6762): 客户端认证成功：门控B（30a4202e-598d-4635-9c37-317464cbf62d）
+11-28 15:22:54.825 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:54.826 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:54.877 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:54.877 I/RemoteHost( 6762): 客户端断开：门控B（30a4202e-598d-4635-9c37-317464cbf62d），原因=对端 bye：stress
+11-28 15:22:56.109 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:56.926 I/RemoteHost( 6762): 新连接：5d67dfb7-076c-450e-9b15-4b3a5382f32b（在线 2）
+11-28 15:22:56.939 I/RemoteHost( 6762): 客户端认证成功：门控B（5d67dfb7-076c-450e-9b15-4b3a5382f32b）
+11-28 15:22:56.940 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:56.941 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:56.992 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:22:56.993 I/RemoteHost( 6762): 客户端断开：门控B（5d67dfb7-076c-450e-9b15-4b3a5382f32b），原因=对端 bye：stress
+11-28 15:22:58.233 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:59.061 I/RemoteHost( 6762): 新连接：68ee29f7-0768-42dc-8b04-dc6a67a132f0（在线 2）
+11-28 15:22:59.063 I/RemoteHost( 6762): 客户端认证成功：门控B（68ee29f7-0768-42dc-8b04-dc6a67a132f0）
+11-28 15:22:59.064 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:22:59.065 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:22:59.117 I/RemoteHost( 6762): 客户端断开：门控B（68ee29f7-0768-42dc-8b04-dc6a67a132f0），原因=对端 bye：stress
+11-28 15:22:59.117 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:00.352 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:01.178 I/RemoteHost( 6762): 新连接：ebf81de9-cb5f-4e48-9ea5-a671005c7c78（在线 2）
+11-28 15:23:01.178 I/RemoteHost( 6762): 客户端认证成功：门控B（ebf81de9-cb5f-4e48-9ea5-a671005c7c78）
+11-28 15:23:01.181 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:01.182 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:01.234 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:01.236 I/RemoteHost( 6762): 客户端断开：门控B（ebf81de9-cb5f-4e48-9ea5-a671005c7c78），原因=对端 bye：stress
+11-28 15:23:02.469 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:03.287 I/RemoteHost( 6762): 新连接：3b48ab1e-f4d0-4865-ae76-6648b4374afb（在线 2）
+11-28 15:23:03.288 I/RemoteHost( 6762): 客户端认证成功：门控B（3b48ab1e-f4d0-4865-ae76-6648b4374afb）
+11-28 15:23:03.289 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:03.290 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:03.341 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:03.341 I/RemoteHost( 6762): 客户端断开：门控B（3b48ab1e-f4d0-4865-ae76-6648b4374afb），原因=对端 bye：stress
+11-28 15:23:04.576 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:05.406 I/RemoteHost( 6762): 新连接：de17af77-eb9d-4f27-a3f9-23625ee6acc0（在线 2）
+11-28 15:23:05.407 I/RemoteHost( 6762): 客户端认证成功：门控B（de17af77-eb9d-4f27-a3f9-23625ee6acc0）
+11-28 15:23:05.409 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:05.410 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:05.461 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:05.462 I/RemoteHost( 6762): 客户端断开：门控B（de17af77-eb9d-4f27-a3f9-23625ee6acc0），原因=对端 bye：stress
+11-28 15:23:06.709 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:07.539 I/RemoteHost( 6762): 新连接：429ae170-028b-4a23-aaf6-f1fff759fcab（在线 2）
+11-28 15:23:07.551 I/RemoteHost( 6762): 客户端认证成功：门控B（429ae170-028b-4a23-aaf6-f1fff759fcab）
+11-28 15:23:07.552 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:07.552 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:07.604 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:07.605 I/RemoteHost( 6762): 客户端断开：门控B（429ae170-028b-4a23-aaf6-f1fff759fcab），原因=对端 bye：stress
+11-28 15:23:08.840 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:09.677 I/RemoteHost( 6762): 新连接：bbe6bd13-87e1-48fd-aab5-53b3cbf64534（在线 2）
+11-28 15:23:09.680 I/RemoteHost( 6762): 客户端认证成功：门控B（bbe6bd13-87e1-48fd-aab5-53b3cbf64534）
+11-28 15:23:09.682 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:09.682 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:09.733 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:09.733 I/RemoteHost( 6762): 客户端断开：门控B（bbe6bd13-87e1-48fd-aab5-53b3cbf64534），原因=对端 bye：stress
+11-28 15:23:10.978 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:11.796 I/RemoteHost( 6762): 新连接：3209cf23-628f-4e18-a156-65176ce4860b（在线 2）
+11-28 15:23:11.820 I/RemoteHost( 6762): 客户端认证成功：门控B（3209cf23-628f-4e18-a156-65176ce4860b）
+11-28 15:23:11.822 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:11.822 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:11.874 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:11.875 I/RemoteHost( 6762): 客户端断开：门控B（3209cf23-628f-4e18-a156-65176ce4860b），原因=对端 bye：stress
+11-28 15:23:13.113 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:13.926 I/RemoteHost( 6762): 新连接：2264e31e-671a-43ba-8a95-1a4f2d47d4b4（在线 2）
+11-28 15:23:13.928 I/RemoteHost( 6762): 客户端认证成功：门控B（2264e31e-671a-43ba-8a95-1a4f2d47d4b4）
+11-28 15:23:13.930 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:13.931 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:13.981 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:13.982 I/RemoteHost( 6762): 客户端断开：门控B（2264e31e-671a-43ba-8a95-1a4f2d47d4b4），原因=对端 bye：stress
+11-28 15:23:15.222 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:16.045 I/RemoteHost( 6762): 新连接：f513d780-bf53-489b-b159-51f27d81ed83（在线 2）
+11-28 15:23:16.047 I/RemoteHost( 6762): 客户端认证成功：门控B（f513d780-bf53-489b-b159-51f27d81ed83）
+11-28 15:23:16.048 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:16.049 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:16.100 I/RemoteHost( 6762): 客户端断开：门控B（f513d780-bf53-489b-b159-51f27d81ed83），原因=对端 bye：stress
+11-28 15:23:16.100 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:17.344 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:18.171 I/RemoteHost( 6762): 新连接：3aad103f-8944-4155-8f90-ff00267a6798（在线 2）
+11-28 15:23:18.188 I/RemoteHost( 6762): 客户端认证成功：门控B（3aad103f-8944-4155-8f90-ff00267a6798）
+11-28 15:23:18.190 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:18.190 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:18.240 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:18.242 I/RemoteHost( 6762): 客户端断开：门控B（3aad103f-8944-4155-8f90-ff00267a6798），原因=对端 bye：stress
+11-28 15:23:19.481 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:20.307 I/RemoteHost( 6762): 新连接：fdc8728a-1fdc-4d37-9d71-e770f8f7097b（在线 2）
+11-28 15:23:20.310 I/RemoteHost( 6762): 客户端认证成功：门控B（fdc8728a-1fdc-4d37-9d71-e770f8f7097b）
+11-28 15:23:20.311 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:20.312 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:20.363 I/RemoteHost( 6762): 客户端断开：门控B（fdc8728a-1fdc-4d37-9d71-e770f8f7097b），原因=对端 bye：stress
+11-28 15:23:20.363 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:21.606 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:22.413 I/RemoteHost( 6762): 新连接：9dee8c37-80b5-44f0-b078-4be9cd302949（在线 2）
+11-28 15:23:22.415 I/RemoteHost( 6762): 客户端认证成功：门控B（9dee8c37-80b5-44f0-b078-4be9cd302949）
+11-28 15:23:22.417 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:22.417 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:22.469 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:22.469 I/RemoteHost( 6762): 客户端断开：门控B（9dee8c37-80b5-44f0-b078-4be9cd302949），原因=对端 bye：stress
+11-28 15:23:23.711 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:24.542 I/RemoteHost( 6762): 新连接：f4e6652e-2b84-48e9-ad02-898187dfabfb（在线 2）
+11-28 15:23:24.543 I/RemoteHost( 6762): 客户端认证成功：门控B（f4e6652e-2b84-48e9-ad02-898187dfabfb）
+11-28 15:23:24.545 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:24.545 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:24.596 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:24.597 I/RemoteHost( 6762): 客户端断开：门控B（f4e6652e-2b84-48e9-ad02-898187dfabfb），原因=对端 bye：stress
+11-28 15:23:25.820 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:26.643 I/RemoteHost( 6762): 新连接：b035495d-070c-4947-b150-7ea4fb2ef0ac（在线 2）
+11-28 15:23:26.643 I/RemoteHost( 6762): 客户端认证成功：门控B（b035495d-070c-4947-b150-7ea4fb2ef0ac）
+11-28 15:23:26.647 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:26.647 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:26.696 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:26.698 I/RemoteHost( 6762): 客户端断开：门控B（b035495d-070c-4947-b150-7ea4fb2ef0ac），原因=对端 bye：stress
+11-28 15:23:27.936 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:28.763 I/RemoteHost( 6762): 新连接：47d6b2f6-b850-49c9-b9a5-f171aa82a03d（在线 2）
+11-28 15:23:28.765 I/RemoteHost( 6762): 客户端认证成功：门控B（47d6b2f6-b850-49c9-b9a5-f171aa82a03d）
+11-28 15:23:28.766 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:28.766 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:28.818 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:28.819 I/RemoteHost( 6762): 客户端断开：门控B（47d6b2f6-b850-49c9-b9a5-f171aa82a03d），原因=对端 bye：stress
+11-28 15:23:30.051 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:30.872 I/RemoteHost( 6762): 新连接：870ce31b-265a-4736-bd8f-da070e2d03eb（在线 2）
+11-28 15:23:30.875 I/RemoteHost( 6762): 客户端认证成功：门控B（870ce31b-265a-4736-bd8f-da070e2d03eb）
+11-28 15:23:30.876 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:30.876 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:30.928 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:30.931 I/RemoteHost( 6762): 客户端断开：门控B（870ce31b-265a-4736-bd8f-da070e2d03eb），原因=对端 bye：stress
+11-28 15:23:32.176 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:33.015 I/RemoteHost( 6762): 新连接：edf0fb68-eb9e-4e78-b6e3-89bf052ce33a（在线 2）
+11-28 15:23:33.016 I/RemoteHost( 6762): 客户端认证成功：门控B（edf0fb68-eb9e-4e78-b6e3-89bf052ce33a）
+11-28 15:23:33.018 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:33.018 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:33.070 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:33.071 I/RemoteHost( 6762): 客户端断开：门控B（edf0fb68-eb9e-4e78-b6e3-89bf052ce33a），原因=对端 bye：stress
+11-28 15:23:34.314 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:35.139 I/RemoteHost( 6762): 新连接：026b8b44-db7e-4d70-949b-bb8b6bb3d401（在线 2）
+11-28 15:23:35.140 I/RemoteHost( 6762): 客户端认证成功：门控B（026b8b44-db7e-4d70-949b-bb8b6bb3d401）
+11-28 15:23:35.142 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:35.142 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:35.193 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:35.194 I/RemoteHost( 6762): 客户端断开：门控B（026b8b44-db7e-4d70-949b-bb8b6bb3d401），原因=对端 bye：stress
+11-28 15:23:36.427 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:37.242 I/RemoteHost( 6762): 新连接：603a4b80-25ee-45d1-a5f5-5040ae7d48b5（在线 2）
+11-28 15:23:37.243 I/RemoteHost( 6762): 客户端认证成功：门控B（603a4b80-25ee-45d1-a5f5-5040ae7d48b5）
+11-28 15:23:37.245 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:37.245 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:37.296 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:37.299 I/RemoteHost( 6762): 客户端断开：门控B（603a4b80-25ee-45d1-a5f5-5040ae7d48b5），原因=对端 bye：stress
+11-28 15:23:38.536 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:39.350 I/RemoteHost( 6762): 新连接：65ea1f7f-5402-4230-a3d9-8c8562069aa5（在线 2）
+11-28 15:23:39.352 I/RemoteHost( 6762): 客户端认证成功：门控B（65ea1f7f-5402-4230-a3d9-8c8562069aa5）
+11-28 15:23:39.354 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:39.355 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:39.405 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:39.406 I/RemoteHost( 6762): 客户端断开：门控B（65ea1f7f-5402-4230-a3d9-8c8562069aa5），原因=对端 bye：stress
+11-28 15:23:40.641 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:41.457 I/RemoteHost( 6762): 新连接：b5191368-a105-4c8e-ada4-01568088ba76（在线 2）
+11-28 15:23:41.460 I/RemoteHost( 6762): 客户端认证成功：门控B（b5191368-a105-4c8e-ada4-01568088ba76）
+11-28 15:23:41.462 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:41.463 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:41.513 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:41.514 I/RemoteHost( 6762): 客户端断开：门控B（b5191368-a105-4c8e-ada4-01568088ba76），原因=对端 bye：stress
+11-28 15:23:42.747 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:43.570 I/RemoteHost( 6762): 新连接：467819b3-5a88-49fb-8868-0766e5426fbe（在线 2）
+11-28 15:23:43.574 I/RemoteHost( 6762): 客户端认证成功：门控B（467819b3-5a88-49fb-8868-0766e5426fbe）
+11-28 15:23:43.574 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:43.574 I/RemoteHost( 6762): 客户端 门控B 活跃态=true（截屏门控 D13）
+11-28 15:23:43.627 I/RemoteHost( 6762): 客户端 门控A 活跃态=false（截屏门控 D13）
+11-28 15:23:43.628 I/RemoteHost( 6762): 客户端断开：门控B（467819b3-5a88-49fb-8868-0766e5426fbe），原因=对端 bye：stress
+11-28 15:23:44.873 I/RemoteHost( 6762): 客户端 门控A 活跃态=true（截屏门控 D13）
+11-28 15:23:45.704 I/RemoteHost( 6762): 客户端断开：门控A（e5f34230-10c5-4d69-9b33-8b75a3dd3a2e），原因=对端 bye：done
+11-28 15:23:57.899 W/ReactNativeJS( 7033): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/service/adapterProvider.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:23:57.899 W/ReactNativeJS( 7033): 
+11-28 15:23:57.899 W/ReactNativeJS( 7033): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:23:57.901 W/ReactNativeJS( 7033): Require cycle: ../mobile/src/store/accountStore.ts -> ../mobile/src/store/browseStore.ts -> ../mobile/src/service/BrowseService.ts -> ../mobile/src/store/accountStore.ts
+11-28 15:23:57.901 W/ReactNativeJS( 7033): 
+11-28 15:23:57.901 W/ReactNativeJS( 7033): Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+11-28 15:23:58.619 I/ReactNativeJS( 7033): Running "main" with {"rootTag":1,"initialProps":{},"fabric":true}
+11-28 15:23:58.875 I/RemoteHost( 7033): 截屏管线就绪（1280x720 q65，待活跃客户端启动）
+11-28 15:23:58.880 I/RemoteHost( 7033): 遥控服务已启动：端口=19655，窗口=1920x1080
+11-28 15:23:58.883 I/ReactNativeJS( 7033): [RemoteHost Task3] 服务已启动
+11-28 15:23:59.009 W/ReactNativeJS( 7033): [Reanimated] Dependencies should only be used on the web and are always ignored on native. Check DevTools to see the offending code.
+11-28 15:23:59.207 I/ReactNativeJS( 7033): [TV-debug] proxy render
+11-28 15:23:59.346 I/RemoteHost( 7033): 新连接：abf022d0-12f0-4ed9-8585-dfe87b0c72f7（在线 1）
+11-28 15:23:59.350 I/RemoteHost( 7033): 客户端认证成功：测试手机（abf022d0-12f0-4ed9-8585-dfe87b0c72f7）
+11-28 15:23:59.352 I/RemoteHost( 7033): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:23:59.353 I/ReactNativeJS( 7033): [TV-debug] proxy render
+11-28 15:23:59.443 I/ReactNativeJS( 7033): [TV-debug] proxy render
+11-28 15:23:59.645 I/ReactNativeJS( 7033): [TV-debug] proxy render
+11-28 15:23:59.822 I/ReactNativeJS( 7033): [TV-debug] proxy render
+11-28 15:24:11.373 I/ReactNativeJS( 7033): [RemoteHost Task3] setPlaybackActive=true
+11-28 15:24:17.377 I/ReactNativeJS( 7033): [RemoteHost Task3] setPlaybackActive=false
+11-28 15:24:17.378 I/RemoteHost( 7033): 客户端 测试手机 活跃态=false（截屏门控 D13）
+11-28 15:24:20.388 I/RemoteHost( 7033): 客户端 测试手机 活跃态=true（截屏门控 D13）
+11-28 15:24:23.406 I/RemoteHost( 7033): 客户端断开：测试手机（abf022d0-12f0-4ed9-8585-dfe87b0c72f7），原因=对端 bye：截屏验证结束
