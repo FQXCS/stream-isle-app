@@ -31,6 +31,7 @@ import Video, {
 } from 'react-native-video';
 import NetInfo from '@react-native-community/netinfo';
 import * as ScreenOrientation from 'expo-screen-orientation';
+import { StatusBar } from 'expo-status-bar';
 import * as FileSystem from 'expo-file-system/legacy';
 
 import type { AudioTrack, PlaybackSession, SubtitleTrack } from '@/adapter/model';
@@ -178,7 +179,7 @@ export function PlayerScreen() {
     }
   }, [initialSession]);
 
-  // 挂载即锁横屏、退出恢复竖屏（M2 §4.12）
+  // 挂载即锁横屏并隐藏系统状态栏（沉浸），退出/失焦恢复竖屏与状态栏（M2 §4.12 横屏全屏）
   useFocusEffect(
     useCallback(() => {
       void (async () => {
@@ -188,7 +189,10 @@ export function PlayerScreen() {
           // 锁横屏失败（个别 ROM）不阻断播放
         }
       })();
+      // 状态栏用函数式 API 隐藏：与根部声明式 StatusBar 的属性栈合并，失焦/卸载时显式恢复
+      StatusBar.setHidden(true);
       return () => {
+        StatusBar.setHidden(false);
         void ScreenOrientation.unlockAsync().catch(() => {
           // 恢复失败静默
         });
