@@ -33,7 +33,11 @@ import type { AudioTrack, PlaybackSession, SubtitleTrack } from '@/adapter/model
 import { showToast } from '@/component/Toast';
 import { useImmersiveAccent } from '@/component/useTheme';
 import type { ResolutionTierKey } from '@/constant/resolution';
-import { AUTO_NEXT_RESTART_NOTICE, DEFAULT_SUBTITLE_LANGUAGE } from '@/constant/playback';
+import {
+  AUTO_NEXT_RESTART_NOTICE,
+  DEFAULT_SUBTITLE_LANGUAGE,
+  SEEK_END_GUARD_MS,
+} from '@/constant/playback';
 import { COLORS, FONT_SIZE, SPACING } from '@/constant/theme';
 import { useT } from '@/i18n';
 import { ProgressService } from '@/service/ProgressService';
@@ -311,18 +315,33 @@ export function TvPlayerScreen() {
     }
   }, []);
 
-  const seekTo = useCallback((targetMs: number) => {
-    const video = videoRef.current;
-    if (video === null) {
-      return;
-    }
-    video.seek(targetMs / 1000);
-    const store = usePlayerStore.getState();
-    store.updateProgress(targetMs, store.bufferedMs, store.durationMs);
-    if (store.session !== null) {
-      progressRef.current.notifySeek(store.session, targetMs);
-    }
-  }, []);
+  const seekTo = useCallback(
+    (targetMs: number) => {
+      const video = videoRef.current;
+      if (video === null) {
+        return;
+      }
+      const store = usePlayerStore.getState();
+      // 片尾保护：进度条拖到最右端时 target=durationMs，ExoPlayer 对精确时长的 seek
+      // 会重置媒体源（重新请求文件头）并从 0 播放且不触发 onEnd；此时按自然播完收尾，
+      // 走 finishOnce + 返回/连播，与自然结束行为一致。仅点播生效（直播时长可能为
+      // Infinity/未定，不参与该判定）
+      if (
+        Number.isFinite(store.durationMs) &&
+        store.durationMs > 0 &&
+        targetMs >= store.durationMs - SEEK_END_GUARD_MS
+      ) {
+        handleEnd();
+        return;
+      }
+      video.seek(targetMs / 1000);
+      store.updateProgress(targetMs, store.bufferedMs, store.durationMs);
+      if (store.session !== null) {
+        progressRef.current.notifySeek(store.session, targetMs);
+      }
+    },
+    [handleEnd]
+  );
 
   const showHud = useCallback((next: TvHudState) => {
     setHud(next);

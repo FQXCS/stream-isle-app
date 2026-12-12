@@ -3,9 +3,7 @@
  * 底轨 25% 白），支持点按与拖动；拖动中仅更新预览气泡（与全屏 seek 同规则），松手才 seek。
  * 不引第三方 slider。
  */
-/* eslint-disable react-hooks/refs -- worklet 回调内经 ref.current 在手势线程暂存预览值，
-   React Compiler 静态规则将手势回调误判为 render 期访问（运行时由 worklet 语义保证） */
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { runOnJS, useSharedValue } from 'react-native-reanimated';
 import { StyleSheet, Text, View } from 'react-native';
@@ -63,7 +61,8 @@ export function SeekBar({
   const trackPalette = palette ?? DEFAULT_PALETTE;
   // 拖动中的预览值（松手前不动真实进度）
   const [previewMs, setPreviewMs] = useState<number | null>(null);
-  const previewRef = useRef(0);
+  // 预览值用 shared value 而非 useRef：worklet 回调间共享，避免快速拖动时写入未同步导致松手读到初始 0
+  const previewSV = useSharedValue(0);
   // 条宽经 onLayout 写入 shared value（worklet 内换算比例用）
   const barWidthSV = useSharedValue(0);
 
@@ -78,19 +77,22 @@ export function SeekBar({
   const pan = Gesture.Pan()
     .onBegin((event) => {
       'worklet';
-      previewRef.current = targetOf(event.x);
-      runOnJS(setPreviewMs)(previewRef.current);
-      runOnJS(onPreview)(previewRef.current);
+      previewSV.value = targetOf(event.x);
+      runOnJS(setPreviewMs)(previewSV.value);
+      runOnJS(onPreview)(previewSV.value);
     })
     .onUpdate((event) => {
       'worklet';
-      previewRef.current = targetOf(event.x);
-      runOnJS(setPreviewMs)(previewRef.current);
-      runOnJS(onPreview)(previewRef.current);
+      previewSV.value = targetOf(event.x);
+      runOnJS(setPreviewMs)(previewSV.value);
+      runOnJS(onPreview)(previewSV.value);
     })
-    .onEnd(() => {
+    .onEnd((event) => {
       'worklet';
-      runOnJS(onSeek)(previewRef.current);
+      // 以松手事件坐标直接换算最终目标（快速一次拖到底时 onUpdate 可能未跑/未同步，
+      // 不能依赖中途缓存的预览值，否则会读到初始 0 而 seek 到片头）
+      const finalTarget = targetOf(event.x);
+      runOnJS(onSeek)(finalTarget);
       runOnJS(setPreviewMs)(null);
     })
     // 兜底清理：无移动的轻触只触发 onBegin 不激活 Pan（onEnd 不回调），预览值会冻结进度条；
