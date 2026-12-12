@@ -1,9 +1,11 @@
 /**
- * UpdateService 单测：Release 列表首条映射、非 200 / 脏响应抛错、版本号比较。
+ * UpdateService 单测：Release 列表首条映射、非 200 / 脏响应抛错、版本号比较、
+ * 本端安装包资产解析（应用内更新 §4.4）。
  * 发版形态「同 tag 双 APK」单 Release 流（TV 设计 §4.2，2026-11-28 修订）：
  * 无端前缀过滤，预发布/草稿跳过防御保留。
  */
 import { GITHUB_RELEASES_API_URL } from '@/constant/app';
+import { TV_APK_ASSET_PREFIX } from '@/constant/appUpdate';
 import {
   formatReleaseNotes,
   isNewerVersion,
@@ -22,6 +24,19 @@ function mockResponse(payload: unknown, ok = true, status = 200): void {
     json: async () => payload,
   });
 }
+
+/** 构造 Release 资产条目最小替身 */
+function assetEntry(name: string, extra: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    name,
+    size: 147116119,
+    digest: `sha256:${name}`,
+    browser_download_url: `https://github.com/FQXCS/stream-isle-app/releases/download/x/${name}`,
+    ...extra,
+  };
+}
+
+const MOBILE_APK = 'StreamIsle-mobile-1.3.0.apk';
 
 /** 构造 Release 列表条目最小替身 */
 function releaseEntry(tagName: string, extra: Record<string, unknown> = {}): Record<string, unknown> {
@@ -78,6 +93,7 @@ describe('UpdateService.fetchLatestRelease', () => {
       name: 'Stream Isle v1.3.0',
       notes: '## 更新内容\n- 修复若干问题',
       htmlUrl: 'https://github.com/FQXCS/stream-isle-app/releases/tag/v1.3.0',
+      asset: null,
     });
     expect(fetchMock).toHaveBeenCalledWith(
       `${GITHUB_RELEASES_API_URL}?per_page=30`,
@@ -135,5 +151,66 @@ describe('UpdateService.fetchLatestRelease', () => {
       releaseEntry('v1.9.0', { draft: true }),
     ]);
     await expect(new UpdateService().fetchLatestRelease()).rejects.toThrow('未找到正式 Release');
+  });
+});
+
+describe('UpdateService.fetchLatestRelease（安装包资产解析）', () => {
+  it('默认取手机端安装包：名称 / 地址 / 大小 / 摘要透传', async () => {
+    mockResponse([
+      releaseEntry('v1.3.0', {
+        assets: [assetEntry('StreamIsle-tv-1.3.0.apk'), assetEntry(MOBILE_APK)],
+      }),
+    ]);
+    const release = await new UpdateService().fetchLatestRelease();
+    expect(release.asset).toEqual({
+      name: MOBILE_APK,
+      url: `https://github.com/FQXCS/stream-isle-app/releases/download/x/${MOBILE_APK}`,
+      sizeBytes: 147116119,
+      digest: `sha256:${MOBILE_APK}`,
+    });
+  });
+
+  it('传入 TV 前缀取 TV 端安装包', async () => {
+    mockResponse([
+      releaseEntry('v1.3.0', {
+        assets: [assetEntry(MOBILE_APK), assetEntry('StreamIsle-tv-1.3.0.apk')],
+      }),
+    ]);
+    const release = await new UpdateService().fetchLatestRelease(TV_APK_ASSET_PREFIX);
+    expect(release.asset?.name).toBe('StreamIsle-tv-1.3.0.apk');
+  });
+
+  it('同前缀的非 apk 资产不匹配', async () => {
+    mockResponse([
+      releaseEntry('v1.3.0', { assets: [assetEntry('StreamIsle-mobile-1.3.0.apk.sha256')] }),
+    ]);
+    const release = await new UpdateService().fetchLatestRelease();
+    expect(release.asset).toBeNull();
+  });
+
+  it('大小缺失或非正的资产跳过，取后续合格资产', async () => {
+    mockResponse([
+      releaseEntry('v1.3.0', {
+        assets: [assetEntry('StreamIsle-mobile-bad.apk', { size: 0 }), assetEntry(MOBILE_APK)],
+      }),
+    ]);
+    const release = await new UpdateService().fetchLatestRelease();
+    expect(release.asset?.name).toBe(MOBILE_APK);
+  });
+
+  it('摘要缺失时为 null', async () => {
+    mockResponse([
+      releaseEntry('v1.3.0', { assets: [assetEntry(MOBILE_APK, { digest: undefined })] }),
+    ]);
+    const release = await new UpdateService().fetchLatestRelease();
+    expect(release.asset?.digest).toBeNull();
+  });
+
+  it('资产字段缺失 / 非数组 / 含非对象元素：asset 为 null 且不抛错', async () => {
+    for (const assets of [undefined, {}, [null, 'x'], [{ name: MOBILE_APK }]]) {
+      mockResponse([releaseEntry('v1.3.0', { assets })]);
+      const release = await new UpdateService().fetchLatestRelease();
+      expect(release.asset).toBeNull();
+    }
   });
 });

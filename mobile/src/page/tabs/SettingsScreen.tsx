@@ -2,7 +2,7 @@
  * 设置页（M4 文档 §4.5 完整化；设计文档 §5.1/§8.2/§9/§10.2/§11；M6 文档 §4.4.5/§4.9.3）：
  * 播放（M3 PlaybackSettingsSection 收编回归 + M4 新增「默认字幕语言」单选弹层）/
  * 外观（M6 浅色主题三态，M6 §4.6.1）/ 下载与历史入口（M6 §4.4.5 设置页入口）/
- * 收录类型二级页入口 / 关于（应用名/版本号，版本号进入软件更新页）。
+ * 收录类型二级页入口 / 关于（应用名 / 版本号（进入软件更新页）/ GitHub 加速入口）。
  * 账号与服务器管理已迁至「媒体服务器」Tab（MediaServerScreen）。
  */
 import { useState } from 'react';
@@ -19,6 +19,7 @@ import {
   type SubtitleLangOption,
 } from '@/constant/subtitle';
 import { SERVER_FLAVOR_OPTIONS } from '@/constant/server';
+import { GITHUB_PROXY_AUTO_KEY, GITHUB_PROXY_CUSTOM_KEY } from '@/constant/appUpdate';
 import { ACCENT_SCHEME_OPTIONS, CARD_RADIUS, CARD_SHADOW, FONT_SIZE, SPACING } from '@/constant/theme';
 import { useMiniPlayerPadding } from '@/component/MiniPlayer';
 import { useTheme } from '@/component/useTheme';
@@ -30,6 +31,7 @@ import { PlaybackSettingsSection } from '@/page/tabs/components/PlaybackSettings
 import { BUFFER_TIER_MAP } from '@/constant/buffer';
 import type { RootStackParamList } from '@/page/navigation/types';
 import { useSettingsStore } from '@/store/settingsStore';
+import { hostOf } from '@/util/githubProxy';
 
 /** 字幕语言单选 key（M4 §4.5：code ?? "default"） */
 type SubtitleOptionKey = string;
@@ -61,6 +63,8 @@ export function SettingsScreen() {
   const accentScheme = useSettingsStore((state) => state.accentScheme);
   const language = useSettingsStore((state) => state.language);
   const bufferTier = useSettingsStore((state) => state.bufferTier);
+  const githubProxyEnabled = useSettingsStore((state) => state.githubProxyEnabled);
+  const githubProxySite = useSettingsStore((state) => state.githubProxySite);
   const [subtitleSheetOpen, setSubtitleSheetOpen] = useState(false);
   const [themeSheetOpen, setThemeSheetOpen] = useState(false);
   const [accentSheetOpen, setAccentSheetOpen] = useState(false);
@@ -74,6 +78,20 @@ export function SettingsScreen() {
   const selectedThemeOption = THEME_MODE_OPTIONS.find((option) => option.key === themeMode);
   const selectedAccentOption = ACCENT_SCHEME_OPTIONS.find((option) => option.key === accentScheme);
   const selectedLanguageOption = LANGUAGE_OPTIONS.find((option) => option.key === language);
+
+  /** 「GitHub 加速」行右侧值：已关闭 / 自动 / 自定义 / 站点域名 */
+  const githubProxyValue = (() => {
+    if (!githubProxyEnabled) {
+      return tr('githubProxy.off');
+    }
+    if (githubProxySite === GITHUB_PROXY_AUTO_KEY) {
+      return tr('githubProxy.auto');
+    }
+    if (githubProxySite === GITHUB_PROXY_CUSTOM_KEY) {
+      return tr('githubProxy.custom');
+    }
+    return hostOf(githubProxySite);
+  })();
 
   /** 写回 setPreferredSubtitleLang（M3 既有签名；null = 跟随默认自动选中文字幕） */
   const handleSelectSubtitle = (key: SubtitleOptionKey) => {
@@ -202,6 +220,14 @@ export function SettingsScreen() {
           value={APP_VERSION}
           showArrow
           onPress={() => navigation.navigate(ROUTES.SOFTWARE_UPDATE)}
+        />
+        {/* GitHub 加速入口（应用内更新设计 §7.6）：更新安装包经代理站下载 */}
+        <SettingRow
+          label={tr('settings.githubProxy')}
+          description={tr('settings.githubProxyDesc')}
+          value={githubProxyValue}
+          showArrow
+          onPress={() => navigation.navigate(ROUTES.GITHUB_PROXY_SETTINGS)}
         />
       </View>
       <RadioOptionSheet

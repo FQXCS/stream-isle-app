@@ -75,6 +75,8 @@ export default {
         "POST_NOTIFICATIONS",
         // M5（M5 文档 §4.14）：电池优化白名单引导直达弹窗
         "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+        // 应用内更新：拉起系统安装器安装下载的 APK（Android 8+ 受「安装未知应用」管控，首次由系统引导授权）
+        "REQUEST_INSTALL_PACKAGES",
       ],
       adaptiveIcon: {
         backgroundColor: "#FFFFFF",

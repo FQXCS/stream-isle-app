@@ -38,6 +38,8 @@ export const ROUTES = {
   BUFFER_SETTINGS: 'BufferSettings',
   /** 软件更新（设置 → 关于 → 版本号进入） */
   SOFTWARE_UPDATE: 'SoftwareUpdate',
+  /** GitHub 加速设置二级页（设置 → 关于 → GitHub 加速进入） */
+  GITHUB_PROXY_SETTINGS: 'GithubProxySettings',
   LIBRARY_DISPLAY_SETTINGS: 'LibraryDisplaySettings',
   LIBRARY_TAB_SETTINGS: 'LibraryTabSettings',
   LIBRARY_TAB_EDITOR: 'LibraryTabEditor',
