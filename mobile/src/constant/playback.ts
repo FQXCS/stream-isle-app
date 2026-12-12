@@ -28,6 +28,11 @@ export const VIDEO_ASPECT_LIST: readonly VideoAspectKey[] = ['default', 'stretch
 /** 水平 seek 灵敏度：全屏宽拖动对应的最大秒数 */
 export const SEEK_FULL_WIDTH_SECONDS = 90;
 
+/** 片尾保护阈值（毫秒）：seek 目标距结尾不足该值视为「拖到片尾」，按自然播完收尾。
+ *  直接 seek 到精确时长会触发 ExoPlayer 重置媒体源（重新请求文件头）并从 0 播放，
+ *  且不触发 onEnd，表现为「拖到最后从头播放」 */
+export const SEEK_END_GUARD_MS = 1000;
+
 /** 延时调节步长（毫秒，M8 音画同步延时步进器；对齐 mpv 默认 0.1s） */
 export const DELAY_STEP_MS = 100;
 
