@@ -24,7 +24,8 @@ const GITHUB_RELEASE_REPO = 'stream-isle-app';
 export const GITHUB_RELEASES_URL = `https://github.com/${GITHUB_RELEASE_OWNER}/${GITHUB_RELEASE_REPO}/releases`;
 
 /**
- * 正式 Release 列表 API（TV-m4 列表化：更新检查按端 tag 前缀过滤取首条，
- * 不再单点依赖 releases/latest——Latest 徽标不分 tag 序列，TV release 会抢占）。
+ * 正式 Release 列表 API（TV-m4 列表化，不再单点依赖 releases/latest）。
+ * 发版形态为「同 tag 双 APK」单 Release 流（TV-m4-S6）：更新检查取首条正式 Release、
+ * 无端前缀过滤，手机 / TV 从同一 Release 各取各的安装包资产。
  */
 export const GITHUB_RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_RELEASE_OWNER}/${GITHUB_RELEASE_REPO}/releases`;

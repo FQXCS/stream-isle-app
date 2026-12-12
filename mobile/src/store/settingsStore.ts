@@ -5,11 +5,13 @@
  * M3 四个播放设置字段：maxResolutionTier（转码分辨率档位，替代原码率档位）/ allowHevcDirectPlay /
  * autoDowngradeOnCellular / preferredSubtitleLang；断点续播开关 resumePlaybackEnabled。persist，key "settings-store" 不变。
  * 注意：自动降档（蜂窝）不写 maxResolutionTier——唯一落盘入口是 ResolutionMenu/设置页手动切换（M3 §4.9）。
+ * GitHub 加速三项（应用内更新设计 §7.2）：默认开启 + 自动选站 + 空自定义地址；merge 时归一化。
  */
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 import type { MediaItemTypeEnum } from '@/adapter/model';
+import { GITHUB_PROXY_AUTO_KEY } from '@/constant/appUpdate';
 import type { LanguagePreference } from '@/i18n/types';
 import type { ResolutionTierKey } from '@/constant/resolution';
 import { DEFAULT_RESOLUTION_TIER } from '@/constant/resolution';
@@ -22,6 +24,7 @@ import { DEFAULT_ACCENT_SCHEME } from '@/constant/theme';
 import { SETTINGS_STORE_KEY } from '@/constant/storage';
 import { syncTlsBypassHosts } from '@/infra/tlsBypass';
 import { createMmkvJSONStorage } from '@/infra/storage';
+import { normalizeProxySiteKey } from '@/util/githubProxy';
 
 interface SettingsActions {
   /**
@@ -57,6 +60,12 @@ interface SettingsActions {
   toggleResumeType(type: MediaItemTypeEnum): void;
   /** 观看历史收录类型多选（至少保留一项，空列表变更忽略） */
   toggleHistoryType(type: MediaItemTypeEnum): void;
+  /** 「启用 GitHub 加速」开关（默认开；应用内更新设计 §2.3 第 1 项） */
+  setGithubProxyEnabled(value: boolean): void;
+  /** 代理站选择（自动 / 站点地址 / 自定义） */
+  setGithubProxySite(site: string): void;
+  /** 自定义代理站地址（归一化与校验由设置页提交前完成） */
+  setGithubProxyCustomSite(site: string): void;
 }
 
 interface SettingsState {
@@ -88,6 +97,12 @@ interface SettingsState {
   resumeTypeList: MediaItemTypeEnum[];
   /** 观看历史收录类型（默认 Movie,Episode,Video；persist；较继续观看多图书/音乐） */
   historyTypeList: MediaItemTypeEnum[];
+  /** GitHub 加速开关（默认开：直连 GitHub Release 下载在国内网络不可用） */
+  githubProxyEnabled: boolean;
+  /** 代理站选择：'auto' 自动 / 'custom' 自定义 / 站点地址（默认自动） */
+  githubProxySite: string;
+  /** 自定义代理站地址（仅 githubProxySite 为 'custom' 时生效；默认空） */
+  githubProxyCustomSite: string;
   actions: SettingsActions;
 }
 
@@ -137,6 +152,9 @@ export const useSettingsStore = create<SettingsState>()(
       language: 'system',
       resumeTypeList: [...DEFAULT_FEED_TYPES],
       historyTypeList: [...DEFAULT_FEED_TYPES],
+      githubProxyEnabled: true,
+      githubProxySite: GITHUB_PROXY_AUTO_KEY,
+      githubProxyCustomSite: '',
 
       actions: {
         setInsecureTlsAllowed: (baseUrl: string, allowed: boolean) => {
@@ -219,6 +237,18 @@ export const useSettingsStore = create<SettingsState>()(
             return next === null ? state : { historyTypeList: next };
           });
         },
+
+        setGithubProxyEnabled: (value: boolean) => {
+          set({ githubProxyEnabled: value });
+        },
+
+        setGithubProxySite: (site: string) => {
+          set({ githubProxySite: site });
+        },
+
+        setGithubProxyCustomSite: (site: string) => {
+          set({ githubProxyCustomSite: site });
+        },
       },
     }),
     {
@@ -249,6 +279,9 @@ export const useSettingsStore = create<SettingsState>()(
         language: state.language,
         resumeTypeList: state.resumeTypeList,
         historyTypeList: state.historyTypeList,
+        githubProxyEnabled: state.githubProxyEnabled,
+        githubProxySite: state.githubProxySite,
+        githubProxyCustomSite: state.githubProxyCustomSite,
       }),
       // 兼容已落盘的旧快照（内含 "actions":{}）：回灌时始终保留当前 actions；
       // language 为新增字段，缺失/非法值统一回退跟随系统
@@ -260,6 +293,11 @@ export const useSettingsStore = create<SettingsState>()(
           language: normalizeLanguagePreference(persisted.language),
           bufferTier: normalizeBufferTier(persisted.bufferTier),
           customBuffer: clampCustomBuffer({ ...DEFAULT_CUSTOM_BUFFER, ...persisted.customBuffer }),
+          // GitHub 加速三项归一：开关仅显式 false 为关闭；站点键非法回退自动；自定义地址非字符串清空
+          githubProxyEnabled: persisted.githubProxyEnabled !== false,
+          githubProxySite: normalizeProxySiteKey(persisted.githubProxySite),
+          githubProxyCustomSite:
+            typeof persisted.githubProxyCustomSite === 'string' ? persisted.githubProxyCustomSite : '',
           actions: currentState.actions,
         };
       },

@@ -81,6 +81,8 @@ export type RootStackParamList = {
   [ROUTES.BUFFER_SETTINGS]: undefined;
   /** 软件更新页：检查 GitHub Releases 最新版本 */
   [ROUTES.SOFTWARE_UPDATE]: undefined;
+  /** GitHub 加速设置二级页：开关 + 代理站选择 + 延迟参考 */
+  [ROUTES.GITHUB_PROXY_SETTINGS]: undefined;
   /** 库页配置：指定服务器类型后显示 Tab 分类/排序项入口 */
   [ROUTES.LIBRARY_DISPLAY_SETTINGS]: { flavor: ServerFlavor };
   /** 库页 Tab 分类配置（指定 flavor 后进入库类型列表） */

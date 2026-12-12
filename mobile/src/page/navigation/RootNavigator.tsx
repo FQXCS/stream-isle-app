@@ -50,6 +50,7 @@ import { LibraryTabEditorScreen } from '@/page/settings/LibraryTabEditorScreen';
 import { LibraryTabSettingsScreen } from '@/page/settings/LibraryTabSettingsScreen';
 import { MediaTypeSettingsScreen } from '@/page/settings/MediaTypeSettingsScreen';
 import { BufferSettingsScreen } from '@/page/settings/BufferSettingsScreen';
+import { GithubProxySettingsScreen } from '@/page/settings/GithubProxySettingsScreen';
 import { navigationRef } from '@/page/navigation/navigationRef';
 import type { RootStackParamList, TabsParamList } from '@/page/navigation/types';
 import { NowPlayingScreen } from '@/page/nowplaying/NowPlayingScreen';
@@ -328,6 +329,11 @@ export function RootNavigator() {
                 headerBackTitle: tr('nav.back'),
                 animation: 'slide_from_right',
               }}
+            />
+            <RootStack.Screen
+              name={ROUTES.GITHUB_PROXY_SETTINGS}
+              component={GithubProxySettingsScreen}
+              options={{ title: tr('githubProxy.title'), headerBackTitle: tr('nav.back') }}
             />
             {/* 库页配置：根设置页已选服务器类型，这里配置 Tab 分类/排序项 */}
             <RootStack.Screen

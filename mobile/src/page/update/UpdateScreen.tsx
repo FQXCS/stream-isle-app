@@ -1,7 +1,9 @@
 /**
  * 软件更新页（设置 → 关于 → 版本号进入）：
  * 品牌头图 + 当前版本 + 检查状态 + 底部检查按钮；检测到新版本时展示 Release 说明，
- * 主按钮跳转 GitHub Release 页面由用户手动下载（不做应用内 APK 下载/安装）。
+ * 并支持应用内下载安装包（进度 / 取消 / 重试，线路经 GitHub 加速探测选择），
+ * 下载完成后拉起系统安装器；Release 没有匹配资产时回退浏览器下载
+ * （应用内更新设计 §7.6）。下载状态读 updateStore，离开页面下载不中断。
  */
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -17,15 +19,20 @@ import { Image } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/component/useTheme';
+import { showToast } from '@/component/Toast';
 import { APP_VERSION, GITHUB_RELEASES_URL } from '@/constant/app';
 import { CARD_RADIUS, CARD_SHADOW, FONT_SIZE, SPACING, type ThemeTokens } from '@/constant/theme';
-import { useT } from '@/i18n';
+import { useT, type MessageKey } from '@/i18n';
+import { appUpdateService } from '@/service/AppUpdateService';
 import {
   formatReleaseNotes,
   isNewerVersion,
   updateService,
   type AppReleaseInfo,
 } from '@/service/UpdateService';
+import { useUpdateStore, type UpdateFailReason } from '@/store/updateStore';
+import { formatBytes } from '@/util/formatBytes';
+import { hostOf } from '@/util/githubProxy';
 
 /** 检查状态机：进入页面自动检查一次，按钮可重复触发 */
 type CheckState =
@@ -33,6 +40,26 @@ type CheckState =
   | { phase: 'latest' }
   | { phase: 'available'; release: AppReleaseInfo }
   | { phase: 'failed' };
+
+/** 下载失败原因 → 文案键 */
+function failReasonKeyOf(reason: UpdateFailReason | null): MessageKey {
+  switch (reason) {
+    case 'no_route':
+      return 'update.failedNoRoute';
+    case 'no_space':
+      return 'update.failedNoSpace';
+    default:
+      return 'update.failedDownload';
+  }
+}
+
+/** 下载进度百分比（总大小未知时为 0，封顶 100） */
+function percentOf(progressBytes: number, totalBytes: number): number {
+  if (totalBytes <= 0) {
+    return 0;
+  }
+  return Math.min(100, Math.floor((progressBytes / totalBytes) * 100));
+}
 
 export function UpdateScreen() {
   const t = useTheme();
@@ -42,6 +69,7 @@ export function UpdateScreen() {
   const [state, setState] = useState<CheckState>({ phase: 'checking' });
   /** 自增触发重新检查（初始进入 + 重试；检查中按钮禁用，不会并发） */
   const [requestId, setRequestId] = useState(0);
+  const download = useUpdateStore();
 
   useEffect(() => {
     let active = true;
@@ -74,7 +102,16 @@ export function UpdateScreen() {
   }, []);
 
   const checking = state.phase === 'checking';
-  const updateAvailable = state.phase === 'available';
+  const release = state.phase === 'available' ? state.release : null;
+  const asset = release?.asset ?? null;
+  // 下载状态只在其目标版本与当前展示的 Release 一致时采纳
+  const downloadPhase =
+    release !== null && download.version === release.version ? download.phase : 'idle';
+  const downloading = downloadPhase === 'downloading';
+  const probing = downloadPhase === 'probing';
+  // 安装包为 null：Release 没有匹配资产，回退浏览器下载
+  const inAppDownload = release !== null && asset !== null;
+  const percent = percentOf(download.progressBytes, download.totalBytes || (asset?.sizeBytes ?? 0));
 
   const statusText = (() => {
     switch (state.phase) {
@@ -89,15 +126,53 @@ export function UpdateScreen() {
     }
   })();
 
-  const buttonLabel = updateAvailable
-    ? tr('update.download')
-    : state.phase === 'failed'
+  const buttonLabel = (() => {
+    if (inAppDownload) {
+      switch (downloadPhase) {
+        case 'probing':
+          return tr('update.probing');
+        case 'downloading':
+          return tr('update.cancelDownload');
+        case 'ready':
+          return tr('update.install');
+        case 'failed':
+          return tr('common.retry');
+        default:
+          return tr('update.downloadUpdate');
+      }
+    }
+    if (state.phase === 'available') {
+      return tr('update.download');
+    }
+    return state.phase === 'failed'
       ? tr('common.retry')
       : checking
         ? tr('update.checking')
         : tr('update.check');
+  })();
+
+  /** 拉起系统安装器；安装包已被系统清理时提示重新下载 */
+  const handleInstall = async () => {
+    const outcome = await appUpdateService.install();
+    if (outcome === 'package_missing') {
+      showToast(tr('update.packageMissing'));
+    } else if (outcome === 'installer_failed') {
+      showToast(tr('update.installerFailed'), 'error');
+    }
+  };
 
   const handlePrimary = () => {
+    if (inAppDownload) {
+      if (downloadPhase === 'ready') {
+        void handleInstall();
+      } else if (downloadPhase === 'downloading') {
+        void appUpdateService.cancel();
+      } else if (downloadPhase !== 'probing') {
+        // idle / failed：开始或重试下载（失败原因与线路由服务处理）
+        void appUpdateService.start(release);
+      }
+      return;
+    }
     if (state.phase === 'available') {
       openUrl(state.release.htmlUrl || GITHUB_RELEASES_URL);
       return;
@@ -107,6 +182,23 @@ export function UpdateScreen() {
       setRequestId((id) => id + 1);
     }
   };
+
+  /** 下载区文案（非下载中）：待安装 / 失败原因 / 安装包大小 */
+  const downloadHint = (() => {
+    if (downloadPhase === 'ready') {
+      return { text: tr('update.readyHint'), style: styles.readyHint };
+    }
+    if (downloadPhase === 'failed') {
+      return { text: tr(failReasonKeyOf(download.failReason)), style: styles.failedText };
+    }
+    if (asset !== null) {
+      return {
+        text: tr('update.assetSize', { size: formatBytes(asset.sizeBytes) }),
+        style: null,
+      };
+    }
+    return null;
+  })();
 
   return (
     <ScrollView
@@ -130,7 +222,7 @@ export function UpdateScreen() {
         <Text
           style={[
             styles.statusText,
-            (state.phase === 'latest' || updateAvailable) && styles.statusAccent,
+            (state.phase === 'latest' || state.phase === 'available') && styles.statusAccent,
             state.phase === 'failed' && styles.statusError,
           ]}
         >
@@ -141,15 +233,46 @@ export function UpdateScreen() {
         )}
       </View>
 
-      {state.phase === 'available' && (
+      {release !== null && (
         <View style={styles.releaseCard}>
           <Text style={styles.releaseSectionTitle}>{tr('update.releaseNotes')}</Text>
-          <Text style={styles.releaseName}>{state.release.name}</Text>
+          <Text style={styles.releaseName}>{release.name}</Text>
           <Text style={styles.releaseNotes}>
-            {state.release.notes !== ''
-              ? formatReleaseNotes(state.release.notes)
+            {release.notes !== ''
+              ? formatReleaseNotes(release.notes)
               : tr('update.noNotes')}
           </Text>
+        </View>
+      )}
+
+      {inAppDownload && (
+        <View style={styles.releaseCard}>
+          {downloading ? (
+            <>
+              <Text style={styles.downloadTitle}>
+                {tr('update.downloading', { percent })}
+              </Text>
+              <View style={[styles.progressTrack, { backgroundColor: t.separator }]}>
+                <View
+                  style={[styles.progressFill, { width: `${percent}%`, backgroundColor: t.accent }]}
+                />
+              </View>
+              <Text style={styles.downloadMeta}>
+                {tr('update.progress', {
+                  downloaded: formatBytes(download.progressBytes),
+                  total: formatBytes(download.totalBytes || (asset?.sizeBytes ?? 0)),
+                })}
+              </Text>
+              <Text style={styles.downloadMeta}>
+                {tr('update.viaSite', {
+                  site: download.siteUrl === null ? tr('update.direct') : hostOf(download.siteUrl),
+                })}
+              </Text>
+              <Text style={styles.downloadMeta}>{tr('update.keepForeground')}</Text>
+            </>
+          ) : downloadHint !== null ? (
+            <Text style={[styles.downloadMeta, downloadHint.style]}>{downloadHint.text}</Text>
+          ) : null}
         </View>
       )}
 
@@ -167,14 +290,23 @@ export function UpdateScreen() {
           style={({ pressed }) => [
             styles.primaryButton,
             pressed && styles.pressed,
-            checking && styles.buttonDisabled,
+            (checking || probing) && styles.buttonDisabled,
           ]}
           onPress={handlePrimary}
-          disabled={checking}
+          disabled={checking || probing}
         >
-          {checking && <ActivityIndicator size="small" color={t.accentOn} />}
+          {(checking || probing) && <ActivityIndicator size="small" color={t.accentOn} />}
           <Text style={styles.primaryButtonText}>{buttonLabel}</Text>
         </Pressable>
+        {/* 浏览器下载兜底：所有线路失败或想手动下载时仍可打开 Release 页 */}
+        {inAppDownload && !downloading && !probing && (
+          <Pressable
+            style={({ pressed }) => [styles.releasesLink, pressed && styles.pressed]}
+            onPress={() => openUrl(release.htmlUrl || GITHUB_RELEASES_URL)}
+          >
+            <Text style={styles.releasesLinkText}>{tr('update.openReleases')}</Text>
+          </Pressable>
+        )}
         <Text style={styles.sourceHint}>{tr('update.sourceHint')}</Text>
       </View>
     </ScrollView>
@@ -273,6 +405,16 @@ const createStyles = (t: ThemeTokens) =>
       fontSize: FONT_SIZE.body,
       lineHeight: 21,
     },
+    downloadTitle: {
+      color: t.textPrimary,
+      fontSize: FONT_SIZE.title - 1,
+      fontWeight: '600',
+    },
+    progressTrack: { height: 6, borderRadius: 3, overflow: 'hidden', marginVertical: SPACING.xs },
+    progressFill: { height: '100%' },
+    downloadMeta: { color: t.textSecondary, fontSize: FONT_SIZE.caption },
+    readyHint: { color: t.accent, fontSize: FONT_SIZE.body, fontWeight: '500' },
+    failedText: { color: t.danger, fontSize: FONT_SIZE.body },
     releasesLink: {
       alignSelf: 'center',
       paddingHorizontal: SPACING.m,

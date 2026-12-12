@@ -306,3 +306,68 @@ describe('settingsStore（视频缓冲档位 + 自定义）', () => {
     expect(useSettingsStore.getState().bufferTier).toBe(DEFAULT_BUFFER_TIER);
   });
 });
+
+describe('settingsStore（GitHub 加速设置，应用内更新 §4.7）', () => {
+  beforeEach(() => {
+    mmkv.clearAll();
+    useSettingsStore.setState({
+      githubProxyEnabled: true,
+      githubProxySite: 'auto',
+      githubProxyCustomSite: '',
+    });
+  });
+
+  it('默认值：开启 / 自动 / 空自定义地址', () => {
+    const state = useSettingsStore.getState();
+    expect(state.githubProxyEnabled).toBe(true);
+    expect(state.githubProxySite).toBe('auto');
+    expect(state.githubProxyCustomSite).toBe('');
+  });
+
+  it('三个 action 写入并持久化到快照', () => {
+    const { setGithubProxyEnabled, setGithubProxySite, setGithubProxyCustomSite } =
+      useSettingsStore.getState().actions;
+    setGithubProxyEnabled(false);
+    setGithubProxySite('custom');
+    setGithubProxyCustomSite('https://example.com');
+    const state = useSettingsStore.getState();
+    expect(state.githubProxyEnabled).toBe(false);
+    expect(state.githubProxySite).toBe('custom');
+    expect(state.githubProxyCustomSite).toBe('https://example.com');
+    const snapshot = mmkv.getString(SETTINGS_STORE_KEY) ?? '';
+    expect(snapshot).toContain('"githubProxyEnabled":false');
+    expect(snapshot).toContain('"githubProxySite":"custom"');
+    expect(snapshot).toContain('"githubProxyCustomSite":"https://example.com"');
+  });
+
+  it('旧快照缺加速字段 → 回灌默认；非法值 → 开关仅显式 false 关闭、站点键回退自动、地址非字符串清空', async () => {
+    mmkv.set(SETTINGS_STORE_KEY, JSON.stringify({ state: { themeMode: 'dark' }, version: 1 }));
+    await useSettingsStore.persist.rehydrate();
+    let state = useSettingsStore.getState();
+    expect(state.githubProxyEnabled).toBe(true);
+    expect(state.githubProxySite).toBe('auto');
+    expect(state.githubProxyCustomSite).toBe('');
+
+    mmkv.set(
+      SETTINGS_STORE_KEY,
+      JSON.stringify({
+        state: { githubProxyEnabled: false, githubProxySite: 42, githubProxyCustomSite: 'x.com' },
+        version: 1,
+      })
+    );
+    await useSettingsStore.persist.rehydrate();
+    state = useSettingsStore.getState();
+    expect(state.githubProxyEnabled).toBe(false);
+    expect(state.githubProxySite).toBe('auto');
+    expect(state.githubProxyCustomSite).toBe('x.com');
+
+    mmkv.set(
+      SETTINGS_STORE_KEY,
+      JSON.stringify({ state: { githubProxyEnabled: 'no', githubProxyCustomSite: 7 }, version: 1 })
+    );
+    await useSettingsStore.persist.rehydrate();
+    state = useSettingsStore.getState();
+    expect(state.githubProxyEnabled).toBe(true);
+    expect(state.githubProxyCustomSite).toBe('');
+  });
+});
