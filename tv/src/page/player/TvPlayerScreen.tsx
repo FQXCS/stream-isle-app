@@ -58,6 +58,7 @@ import { TvSettingsDrawer } from '@tv/component/player/TvSettingsDrawer';
 import { TvSpeedMenu } from '@tv/component/player/TvSpeedMenu';
 import { TV_HUD_HIDE_DELAY_MS } from '@tv/constant/player';
 import type { TvStackParamList } from '@tv/navigation/types';
+import { registerPlayHandlers } from '@tv/util/remoteCommandBus';
 
 type TvNavigation = NativeStackNavigationProp<TvStackParamList>;
 
@@ -375,6 +376,37 @@ export function TvPlayerScreen() {
     },
     [seekTo, showHud, hideHudLater]
   );
+
+  // —— 遥控播控面板指令注册（R2，开发文档 §4.7）：手机 play 指令 → 既有控制动作，零播控逻辑复制；
+  // BACK 分支与上方 BackHandler 同逻辑（菜单开→关；控制层显→隐；否则退出） ——
+  useEffect(() => {
+    const dispose = registerPlayHandlers({
+      toggle: togglePlay,
+      seek: seekTo,
+      seekBy,
+      controls: (visible) => {
+        const store = usePlayerStore.getState();
+        if (visible === undefined) {
+          store.toggleControls();
+        } else {
+          store.setControlsVisible(visible);
+        }
+      },
+      back: () => {
+        if (visibleMenu !== 'none') {
+          setOverlayFocusTarget(visibleMenu === 'more' ? 'more' : 'speed');
+          setVisibleMenu('none');
+          return;
+        }
+        if (usePlayerStore.getState().controlsVisible) {
+          usePlayerStore.getState().setControlsVisible(false);
+          return;
+        }
+        navigation.goBack();
+      },
+    });
+    return dispose;
+  }, [togglePlay, seekTo, seekBy, visibleMenu, navigation]);
 
   // —— 会话切换统一编排：service 内完成 Stopped→DELETE→resolve→setSession→回填；
   // 非 null（重启路径）关菜单 + 隐控制层，重启完成 falling-edge 恢复焦点落播放键；

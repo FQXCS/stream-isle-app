@@ -185,6 +185,9 @@ object RemoteViewConstants {
   /** 连接断开事件（载荷 {reason}） */
   const val EVENT_DISCONNECTED = "onDisconnected"
 
+  /** TV 状态快照推送事件（载荷 {state}，R2 键盘接力/播控面板消费，plan §4.7） */
+  const val EVENT_STATE = "onState"
+
   // endregion
 
   // region 视图与手势（plan §4.4 原生要点）

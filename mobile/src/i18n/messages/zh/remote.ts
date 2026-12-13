@@ -42,6 +42,26 @@ export const zhRemote = {
   'remote.disconnect': '断开',
   'remote.disconnectedTitle': '连接已断开',
   'remote.disconnectedDesc': '与 TV 的连接已断开：{reason}',
+  // —— 手机键盘接力（KeyboardSheet，R2） ——
+  'remote.keyboardTitle': '在手机上输入，同步到电视',
+  'remote.keyboardSend': '发送',
+  'remote.fieldSearch': '搜索词',
+  'remote.fieldLoginUsername': '用户名',
+  'remote.fieldLoginPassword': '密码',
+  'remote.fieldServerAddress': '服务器地址',
+  // —— 手机播控面板（PlaybackPanel，R2） ——
+  'remote.playPause': '播放/暂停',
+  'remote.seekBack10': '后退 10 秒',
+  'remote.seekForward10': '前进 10 秒',
+  'remote.panelBack': '电视返回',
+  'remote.panelCollapse': '收起播控面板',
+  'remote.panelExpand': '展开播控面板',
+  // —— 记住设备与连接态（R3） ——
+  'remote.savedSection': '记住的设备',
+  'remote.savedConnect': '连接',
+  'remote.savedForget': '删除',
+  'remote.savedNeedRescan': '该设备的配对信息已失效，请重新扫码配对',
+  'remote.badgeConnected': '已连接',
 } as const satisfies Record<string, Message>;
 
 export type RemoteMessageKey = keyof typeof zhRemote;

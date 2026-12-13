@@ -28,7 +28,8 @@ class RemoteViewModule : Module() {
 
     Events(
       RemoteViewConstants.EVENT_CONNECTED,
-      RemoteViewConstants.EVENT_DISCONNECTED
+      RemoteViewConstants.EVENT_DISCONNECTED,
+      RemoteViewConstants.EVENT_STATE
     )
 
     OnCreate {

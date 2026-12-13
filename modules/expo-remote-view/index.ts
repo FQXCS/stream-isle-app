@@ -42,6 +42,11 @@ export interface RemoteDisconnectedEvent {
   reason: string;
 }
 
+/** onState 载荷（TV 状态快照推送，R2 键盘接力/播控面板消费；与 RemoteViewState 同形） */
+export interface RemoteStateEvent {
+  state: RemoteViewState;
+}
+
 /** 当前连接目标（getConnection 载荷） */
 export interface RemoteConnection {
   host: string;
@@ -52,6 +57,8 @@ export interface RemoteConnection {
 /** 原生事件名（plan §4.4 契约；与 RemoteViewConstants.kt 同源） */
 export const REMOTE_EVENT_CONNECTED = 'onConnected';
 export const REMOTE_EVENT_DISCONNECTED = 'onDisconnected';
+/** TV 状态快照推送（R2；与 RemoteViewConstants.EVENT_STATE 同源） */
+export const REMOTE_EVENT_STATE = 'onState';
 
 /** 原生模块方法形态（与 RemoteViewModule.kt 定义一致） */
 interface RemoteViewModuleType {
@@ -64,6 +71,23 @@ interface RemoteViewModuleType {
 }
 
 const nativeModule = requireNativeModule<RemoteViewModuleType>('ExpoRemoteView');
+
+/** 最近一次状态快照（连接期持续更新、断开清空；页面挂载时取初值，避免错过连接瞬间的推送） */
+let lastState: RemoteViewState | null = null;
+nativeModule.addListener<RemoteConnectedEvent>(REMOTE_EVENT_CONNECTED, (event) => {
+  lastState = event.state;
+});
+nativeModule.addListener<RemoteStateEvent>(REMOTE_EVENT_STATE, (event) => {
+  lastState = event.state;
+});
+nativeModule.addListener<RemoteDisconnectedEvent>(REMOTE_EVENT_DISCONNECTED, () => {
+  lastState = null;
+});
+
+/** 最近一次 TV 状态快照（未连接/已断开为 null；同步） */
+export function getLastState(): RemoteViewState | null {
+  return lastState;
+}
 
 /**
  * 连接 TV 被控端（hello 鉴权 → welcome resolve）。
