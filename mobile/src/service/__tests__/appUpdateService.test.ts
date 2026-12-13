@@ -131,6 +131,14 @@ function createFakeFs(): { fake: FakeFs; disk: Map<string, Uint8Array>; dirs: Se
         .map((path) => path.slice(uri.length + 1))
     ),
     deleteAsync: jest.fn(async (uri: string) => {
+      // 目录删除：连同内部文件一起清掉（expo-file-system 语义）
+      if (dirSet.has(uri)) {
+        dirSet.delete(uri);
+        [...fileTable.keys()]
+          .filter((path) => path.startsWith(`${uri}/`))
+          .forEach((path) => fileTable.delete(path));
+        return;
+      }
       fileTable.delete(uri);
     }),
     getInfoAsync: jest.fn(async (uri: string) => {
@@ -421,6 +429,44 @@ describe('AppUpdateService.cancel（取消与完成的竞态）', () => {
     useUpdateStore.getState().setDownload({ phase: 'failed', failReason: 'download' });
     await service.cancel();
     expect(useUpdateStore.getState().phase).toBe('failed');
+  });
+});
+
+describe('AppUpdateService.clearDownloadedPackage（存储空间页清理安装包）', () => {
+  it('待安装态清理 → 删除 updates 目录并复位 idle', async () => {
+    await service.start(RELEASE);
+    expect(useUpdateStore.getState().phase).toBe('ready');
+    expect(disk.has(FILE_URI)).toBe(true);
+
+    await service.clearDownloadedPackage();
+
+    expect(fake.deleteAsync).toHaveBeenCalledWith(DIR_URI, { idempotent: true });
+    expect(disk.has(FILE_URI)).toBe(false);
+    expect(dirs.has(DIR_URI)).toBe(false);
+    expect(useUpdateStore.getState()).toMatchObject({
+      phase: 'idle',
+      progressBytes: 0,
+      totalBytes: 0,
+      siteUrl: null,
+      failReason: null,
+    });
+  });
+
+  it('下载中清理 → 不删除文件、不改写下载状态', async () => {
+    downloadRouteMap[PROXY_URL] = () => new Promise<DownloadResult>(() => undefined);
+    const pending = service.start(RELEASE);
+    await flush();
+    expect(useUpdateStore.getState().phase).toBe('downloading');
+    disk.set(FILE_URI, APK_BYTES.subarray(0, 40));
+
+    await service.clearDownloadedPackage();
+
+    expect(fake.deleteAsync).not.toHaveBeenCalled();
+    expect(disk.has(FILE_URI)).toBe(true);
+    expect(useUpdateStore.getState().phase).toBe('downloading');
+    // 收尾：取消在途下载，避免悬挂任务
+    await service.cancel();
+    await pending;
   });
 });
 

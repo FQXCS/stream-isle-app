@@ -59,6 +59,7 @@ export const enBase: Record<keyof typeof zhBase, Message> = {
   // —— Settings ——
   'settings.title': 'Settings',
   'settings.playback': 'Playback',
+  'settings.photoLibrary': 'Photo library',
   'settings.appearance': 'Appearance',
   'settings.sameFlavorConfig': 'Server type configuration',
   'settings.about': 'About',
@@ -83,6 +84,8 @@ export const enBase: Record<keyof typeof zhBase, Message> = {
   'settings.tvRemoteDesc': 'Scan to pair your phone and control TV playback and input',
   'settings.history': 'Watch history',
   'settings.historyDesc': 'Watched items from the server, newest first',
+  'settings.storageSpace': 'Storage',
+  'settings.storageSpaceDesc': 'Review cache usage and clear by category',
   'settings.appName': 'App name',
   'settings.version': 'Version',
   'settings.versionDesc': 'Check for new versions and release notes',
@@ -97,6 +100,9 @@ export const enBase: Record<keyof typeof zhBase, Message> = {
   'settings.resumePlayback': 'Resume playback',
   'settings.resumePlaybackDesc':
     'Continue from where you stopped; when off, always start from the beginning',
+  'settings.photoOriginalPreview': 'Original-quality previews',
+  'settings.photoOriginalPreviewDesc':
+    'Load original images in the photo grid and viewer by default; sharper, but uses more data and storage',
   'settings.buffer': 'Buffering',
   'settings.bufferTier': 'Buffer preset',
   'settings.bufferTierDesc': 'Preload strategy; applies on next playback',
@@ -108,6 +114,30 @@ export const enBase: Record<keyof typeof zhBase, Message> = {
   'settings.bufferCustomMbDesc': '0 = unlimited; otherwise stops at whichever of duration/bytes comes first',
   'settings.bufferCustomBack': 'Rewind buffer',
   'settings.bufferCustomBackDesc': 'Media kept before the current position for instant rewind; 0 = off',
+
+  // —— Storage ——
+  'storage.title': 'Storage',
+  'storage.totalOfPhone': '{percent}% of phone storage',
+  'storage.measuring': 'Calculating…',
+  'storage.imageCache': 'Image cache',
+  'storage.imageCacheDesc':
+    'Browsing cache for posters, covers, stills and photos; cleared items download again on next view',
+  'storage.readerCache': 'Book cache',
+  'storage.readerCacheDesc':
+    'PDF files cached for reading; cleared books download again when reopened',
+  'storage.updateCache': 'Update package',
+  'storage.updateCacheDesc': 'Update package downloaded in the app; clearing requires downloading again',
+  'storage.tempFiles': 'Temporary files',
+  'storage.tempFilesDesc': 'Temporary images from player snapshots and saving photos to the gallery',
+  'storage.clear': 'Clear',
+  'storage.clearing': 'Clearing…',
+  'storage.cleared': 'Cleared {size}',
+  'storage.clearFailed': 'Failed to clear, please retry',
+  'storage.updateDownloading': 'Downloading',
+  'storage.downloadsUsage': 'Offline downloads use {size}',
+  'storage.downloadsUsageDesc': 'Downloaded videos and posters are not counted as cache; delete them in Downloads',
+  'storage.manage': 'Manage',
+  'storage.hint': 'Clearing cache will not affect downloads, account or playback history',
 
   // —— GitHub acceleration settings ——
   'githubProxy.title': 'GitHub acceleration',

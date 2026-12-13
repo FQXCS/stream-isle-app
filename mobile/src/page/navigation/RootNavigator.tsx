@@ -50,6 +50,7 @@ import { LibraryTabEditorScreen } from '@/page/settings/LibraryTabEditorScreen';
 import { LibraryTabSettingsScreen } from '@/page/settings/LibraryTabSettingsScreen';
 import { MediaTypeSettingsScreen } from '@/page/settings/MediaTypeSettingsScreen';
 import { BufferSettingsScreen } from '@/page/settings/BufferSettingsScreen';
+import { StorageSpaceScreen } from '@/page/settings/StorageSpaceScreen';
 import { GithubProxySettingsScreen } from '@/page/settings/GithubProxySettingsScreen';
 import { navigationRef } from '@/page/navigation/navigationRef';
 import type { RootStackParamList, TabsParamList } from '@/page/navigation/types';
@@ -319,6 +320,16 @@ export function RootNavigator() {
               name={ROUTES.BUFFER_SETTINGS}
               component={BufferSettingsScreen}
               options={{ title: tr('settings.buffer'), headerBackTitle: tr('nav.back') }}
+            />
+            {/* 存储空间二级页：四类缓存统计与清理（设置 → 下载与历史 → 存储空间） */}
+            <RootStack.Screen
+              name={ROUTES.STORAGE_SPACE_SETTINGS}
+              component={StorageSpaceScreen}
+              options={{
+                title: tr('storage.title'),
+                headerBackTitle: tr('nav.back'),
+                animation: 'slide_from_right',
+              }}
             />
             {/* 软件更新：检查 GitHub Releases 最新版本（设置 → 关于 → 版本号进入） */}
             <RootStack.Screen

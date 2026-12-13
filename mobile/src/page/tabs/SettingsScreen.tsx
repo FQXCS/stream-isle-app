@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { RadioOptionSheet } from '@/component/RadioOptionSheet';
@@ -55,6 +55,25 @@ const LANGUAGE_OPTIONS: readonly { key: LanguagePreference; labelKey: MessageKey
   { key: 'en', labelKey: 'settings.languageEn' },
 ];
 
+/** 开关行（标签 + 说明文案 + Switch；与播放/代理设置分组的同款行，颜色走主题 token） */
+function SettingSwitchRow(props: {
+  label: string;
+  description: string;
+  value: boolean;
+  onValueChange: (value: boolean) => void;
+}) {
+  const t = useTheme();
+  return (
+    <View style={styles.switchRowWrap}>
+      <View style={styles.rowTextWrap}>
+        <Text style={[styles.rowLabel, { color: t.textPrimary }]}>{props.label}</Text>
+        <Text style={[styles.rowDescription, { color: t.textTertiary }]}>{props.description}</Text>
+      </View>
+      <Switch value={props.value} onValueChange={props.onValueChange} />
+    </View>
+  );
+}
+
 export function SettingsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const t = useTheme();
@@ -68,6 +87,8 @@ export function SettingsScreen() {
   const accentScheme = useSettingsStore((state) => state.accentScheme);
   const language = useSettingsStore((state) => state.language);
   const bufferTier = useSettingsStore((state) => state.bufferTier);
+  const photoPreviewUseOriginal = useSettingsStore((state) => state.photoPreviewUseOriginal);
+  const { setPhotoPreviewUseOriginal } = useSettingsStore((state) => state.actions);
   const githubProxyEnabled = useSettingsStore((state) => state.githubProxyEnabled);
   const githubProxySite = useSettingsStore((state) => state.githubProxySite);
   const [subtitleSheetOpen, setSubtitleSheetOpen] = useState(false);
@@ -147,6 +168,18 @@ export function SettingsScreen() {
           />
         </View>
       </View>
+      {/* 图片库分区：预览默认原画开关（默认关闭，开启后网格与查看器加载原图） */}
+      <View style={[styles.card, { backgroundColor: t.surface }]}>
+        <Text style={[styles.groupTitle, { color: t.textTertiary }]}>
+          {tr('settings.photoLibrary')}
+        </Text>
+        <SettingSwitchRow
+          label={tr('settings.photoOriginalPreview')}
+          description={tr('settings.photoOriginalPreviewDesc')}
+          value={photoPreviewUseOriginal}
+          onValueChange={setPhotoPreviewUseOriginal}
+        />
+      </View>
       {/* M6 外观分区（M6 §4.4.5/§4.6.1）：语言 + 主题三态（默认亮色） */}
       <View style={[styles.card, { backgroundColor: t.surface }]}>
         <Text style={[styles.groupTitle, { color: t.textTertiary }]}>{tr('settings.appearance')}</Text>
@@ -215,6 +248,12 @@ export function SettingsScreen() {
           description={tr('settings.historyDesc')}
           showArrow
           onPress={() => navigation.navigate(ROUTES.HISTORY)}
+        />
+        <SettingRow
+          label={tr('settings.storageSpace')}
+          description={tr('settings.storageSpaceDesc')}
+          showArrow
+          onPress={() => navigation.navigate(ROUTES.STORAGE_SPACE_SETTINGS)}
         />
       </View>
       {/* 镜像遥控入口（遥控设计 §8.1；「已连接」徽标 R3：连接态经原生事件订阅 + 初值同步） */}
@@ -321,5 +360,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 0.3,
     marginTop: SPACING.xs,
+  },
+  switchRowWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.m,
+    minHeight: 52,
+    paddingVertical: SPACING.s + 2,
+  },
+  rowTextWrap: { flex: 1, gap: 3 },
+  rowLabel: { fontSize: FONT_SIZE.title - 1, fontWeight: '500' },
+  rowDescription: {
+    fontSize: FONT_SIZE.caption,
+    lineHeight: 16,
   },
 });

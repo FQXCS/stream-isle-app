@@ -79,6 +79,8 @@ export type RootStackParamList = {
   [ROUTES.MEDIA_TYPE_SETTINGS]: undefined;
   /** 缓冲设置二级页：档位 + 自定义（秒/片长%/MB） */
   [ROUTES.BUFFER_SETTINGS]: undefined;
+  /** 存储空间二级页：缓存分类统计与清理 */
+  [ROUTES.STORAGE_SPACE_SETTINGS]: undefined;
   /** 软件更新页：检查 GitHub Releases 最新版本 */
   [ROUTES.SOFTWARE_UPDATE]: undefined;
   /** GitHub 加速设置二级页：开关 + 代理站选择 + 延迟参考 */

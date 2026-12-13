@@ -46,6 +46,8 @@ interface SettingsActions {
   setAutoDowngradeOnCellular(value: boolean): void;
   /** 「断点续播」开关（默认 true；关闭后点播放恒从头开始） */
   setResumePlaybackEnabled(value: boolean): void;
+  /** 「图片库预览使用原画」开关（默认 false：网格与查看器按屏幕尺寸取缩放图，控流量与内存） */
+  setPhotoPreviewUseOriginal(value: boolean): void;
   /** 字幕语言偏好（M3 无 UI，M4 设置页接入；null = 取 DEFAULT_SUBTITLE_LANGUAGE 自动选轨） */
   setPreferredSubtitleLang(lang: string | null): void;
   /** M5：电池引导已展示标记（无论用户选择与否，写 true 后不再弹，M5 文档 §4.14） */
@@ -83,6 +85,8 @@ interface SettingsState {
   autoDowngradeOnCellular: boolean;
   /** 断点续播（默认 true：点播放从上次停止位置继续；关闭后恒从头播放） */
   resumePlaybackEnabled: boolean;
+  /** 图片库预览默认使用原图（默认 false：网格/查看器按屏幕尺寸请求缩放图） */
+  photoPreviewUseOriginal: boolean;
   /** 字幕语言偏好（默认 null → 消费时取 DEFAULT_SUBTITLE_LANGUAGE，M3 §4.7.2） */
   preferredSubtitleLang: string | null;
   /** M5：电池白名单引导一次性标记（已展示不再弹，M5 文档 §4.14；persist） */
@@ -145,6 +149,7 @@ export const useSettingsStore = create<SettingsState>()(
       allowHevcDirectPlay: true,
       autoDowngradeOnCellular: true,
       resumePlaybackEnabled: true,
+      photoPreviewUseOriginal: false,
       preferredSubtitleLang: null,
       batteryGuideShown: false,
       themeMode: 'light',
@@ -202,6 +207,10 @@ export const useSettingsStore = create<SettingsState>()(
 
         setResumePlaybackEnabled: (value: boolean) => {
           set({ resumePlaybackEnabled: value });
+        },
+
+        setPhotoPreviewUseOriginal: (value: boolean) => {
+          set({ photoPreviewUseOriginal: value });
         },
 
         setPreferredSubtitleLang: (lang: string | null) => {
@@ -272,6 +281,7 @@ export const useSettingsStore = create<SettingsState>()(
         allowHevcDirectPlay: state.allowHevcDirectPlay,
         autoDowngradeOnCellular: state.autoDowngradeOnCellular,
         resumePlaybackEnabled: state.resumePlaybackEnabled,
+        photoPreviewUseOriginal: state.photoPreviewUseOriginal,
         preferredSubtitleLang: state.preferredSubtitleLang,
         batteryGuideShown: state.batteryGuideShown,
         themeMode: state.themeMode,
@@ -291,6 +301,8 @@ export const useSettingsStore = create<SettingsState>()(
           ...currentState,
           ...persisted,
           language: normalizeLanguagePreference(persisted.language),
+          // 图片预览原画开关仅显式 true 为开启；缺失/非法值回退默认关闭
+          photoPreviewUseOriginal: persisted.photoPreviewUseOriginal === true,
           bufferTier: normalizeBufferTier(persisted.bufferTier),
           customBuffer: clampCustomBuffer({ ...DEFAULT_CUSTOM_BUFFER, ...persisted.customBuffer }),
           // GitHub 加速三项归一：开关仅显式 false 为关闭；站点键非法回退自动；自定义地址非字符串清空

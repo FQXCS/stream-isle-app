@@ -214,6 +214,27 @@ export class AppUpdateService {
     useUpdateStore.getState().setDownload({ phase: 'idle', progressBytes: 0, totalBytes: 0, siteUrl: null });
   }
 
+  /**
+   * 清理已下载的安装包（存储空间页调用）：选线路/下载中不生效（避免与在途下载互踩），
+   * 删除 updates 目录并复位下载状态；删除失败时静默留给下次下载覆盖。
+   */
+  async clearDownloadedPackage(): Promise<void> {
+    const phase = useUpdateStore.getState().phase;
+    if (phase === 'probing' || phase === 'downloading') {
+      console.log('[更新] 下载进行中，暂不清理安装包');
+      return;
+    }
+    this.readyFileUri = null;
+    await this.deleteQuietlyWithRetry(this.dirUri);
+    useUpdateStore.getState().setDownload({
+      phase: 'idle',
+      progressBytes: 0,
+      totalBytes: 0,
+      siteUrl: null,
+      failReason: null,
+    });
+  }
+
   /** 删除半截安装包：删除后确认，被原生写入打断则重试；仍失败则留给下次下载覆盖 */
   private async deleteQuietlyWithRetry(fileUri: string): Promise<void> {
     for (let attempt = 1; attempt <= CANCEL_CLEANUP_MAX_ATTEMPTS; attempt += 1) {
