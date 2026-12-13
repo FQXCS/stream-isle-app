@@ -371,3 +371,36 @@ describe('settingsStore（GitHub 加速设置，应用内更新 §4.7）', () =>
     expect(state.githubProxyCustomSite).toBe('');
   });
 });
+
+describe('settingsStore（图片库预览使用原画）', () => {
+  beforeEach(() => {
+    mmkv.clearAll();
+    useSettingsStore.setState({ photoPreviewUseOriginal: false });
+  });
+
+  it('默认关闭（网格与查看器按屏幕尺寸取缩放图）', () => {
+    expect(useSettingsStore.getState().photoPreviewUseOriginal).toBe(false);
+  });
+
+  it('setPhotoPreviewUseOriginal 写入并持久化到快照', () => {
+    useSettingsStore.getState().actions.setPhotoPreviewUseOriginal(true);
+    expect(useSettingsStore.getState().photoPreviewUseOriginal).toBe(true);
+    expect(mmkv.getString(SETTINGS_STORE_KEY) ?? '').toContain('"photoPreviewUseOriginal":true');
+
+    useSettingsStore.getState().actions.setPhotoPreviewUseOriginal(false);
+    expect(useSettingsStore.getState().photoPreviewUseOriginal).toBe(false);
+  });
+
+  it('旧快照缺字段 / 非法值 → 回灌为关闭', async () => {
+    mmkv.set(SETTINGS_STORE_KEY, JSON.stringify({ state: { themeMode: 'dark' }, version: 1 }));
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().photoPreviewUseOriginal).toBe(false);
+
+    mmkv.set(
+      SETTINGS_STORE_KEY,
+      JSON.stringify({ state: { photoPreviewUseOriginal: 'yes' }, version: 1 })
+    );
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().photoPreviewUseOriginal).toBe(false);
+  });
+});

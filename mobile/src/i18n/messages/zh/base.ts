@@ -58,6 +58,7 @@ export const zhBase = {
   // —— 设置页 ——
   'settings.title': '设置',
   'settings.playback': '播放',
+  'settings.photoLibrary': '图片库',
   'settings.appearance': '外观',
   'settings.sameFlavorConfig': '同类型服务器配置',
   'settings.about': '关于',
@@ -93,6 +94,8 @@ export const zhBase = {
   'settings.cellularDowngradeDesc': '蜂窝网络默认降至 480p，可手动更改',
   'settings.resumePlayback': '断点续播',
   'settings.resumePlaybackDesc': '从上次停止位置继续；关闭后每次从头播放',
+  'settings.photoOriginalPreview': '预览使用原画',
+  'settings.photoOriginalPreviewDesc': '图片库网格与查看器默认加载原图；更清晰，但更耗流量与存储',
   'settings.buffer': '缓冲',
   'settings.bufferTier': '缓冲档位',
   'settings.bufferTierDesc': '预加载策略；切换后下次播放生效',

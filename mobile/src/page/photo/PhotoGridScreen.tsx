@@ -29,6 +29,7 @@ import { useTheme } from '@/component/useTheme';
 import { AppError, type AppErrorCode } from '@/infra/error';
 import { useT } from '@/i18n';
 import { photoService } from '@/service/PhotoService';
+import { useSettingsStore } from '@/store/settingsStore';
 import type { LibrarySortState } from '@/store/libraryViewStore';
 import type { RootStackParamList } from '@/page/navigation/types';
 import { getPhotoCellMaxWidth, getPhotoViewerMaxWidth } from '@/util/photo';
@@ -56,6 +57,8 @@ export function PhotoGridScreen({ parentId, title, sort, emptyTitle }: PhotoGrid
   // 与 PhotoViewerScreen 续载路径同口径——viewerImageUrl 由 adapter 预拼，网格页一次定版）
   const gridMaxWidth = getPhotoCellMaxWidth(windowWidth, pixelRatio, PHOTO_GRID_COLUMNS);
   const viewerMaxWidth = getPhotoViewerMaxWidth(windowWidth, pixelRatio);
+  // 「预览使用原画」开关（默认关）：开启后格子直接加载 originalImageUrl（不带 maxWidth/quality）
+  const photoPreviewUseOriginal = useSettingsStore((state) => state.photoPreviewUseOriginal);
   // 迷你条让位（M5 §4.10）：音频活跃时网格底部 padding 叠加迷你条高度
   const miniPlayerPadding = useMiniPlayerPadding();
 
@@ -151,7 +154,7 @@ export function PhotoGridScreen({ parentId, title, sort, emptyTitle }: PhotoGrid
             }
           >
             <Image
-              source={{ uri: item.gridImageUrl }}
+              source={{ uri: photoPreviewUseOriginal ? item.originalImageUrl : item.gridImageUrl }}
               style={styles.photo}
               contentFit="cover"
               transition={120}

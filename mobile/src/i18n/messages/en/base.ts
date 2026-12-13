@@ -59,6 +59,7 @@ export const enBase: Record<keyof typeof zhBase, Message> = {
   // —— Settings ——
   'settings.title': 'Settings',
   'settings.playback': 'Playback',
+  'settings.photoLibrary': 'Photo library',
   'settings.appearance': 'Appearance',
   'settings.sameFlavorConfig': 'Server type configuration',
   'settings.about': 'About',
@@ -97,6 +98,9 @@ export const enBase: Record<keyof typeof zhBase, Message> = {
   'settings.resumePlayback': 'Resume playback',
   'settings.resumePlaybackDesc':
     'Continue from where you stopped; when off, always start from the beginning',
+  'settings.photoOriginalPreview': 'Original-quality previews',
+  'settings.photoOriginalPreviewDesc':
+    'Load original images in the photo grid and viewer by default; sharper, but uses more data and storage',
   'settings.buffer': 'Buffering',
   'settings.bufferTier': 'Buffer preset',
   'settings.bufferTierDesc': 'Preload strategy; applies on next playback',

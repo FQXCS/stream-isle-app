@@ -9,7 +9,8 @@
  * 顶部信息条（文件名/添加日期·分辨率/原图徽章）随 index 切换；底部页码（分母 = totalCount，
  * 缺失降级「{index+1} / 已加载 N」）。
  * 续载：距已载片段末尾 PHOTO_VIEWER_PRELOAD_REMAINING 张时自动拉下一页追加（A17 跨片段连续翻页）。
- * 查看原图：当前页切换 originalImageUrl（可切回），原图仅显式动作加载（§4.6 防 OOM 第一道防线）。
+ * 查看原图：默认按设置（「预览使用原画」开启则该页默认原图，关闭则缩放图），
+ * 当前页可手动切换（切页复位为设置默认值）；关闭时维持原图仅显式动作加载（§4.6 防 OOM 第一道防线）。
  */
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -28,6 +29,7 @@ import { errorMessageOf } from '@/infra/error';
 import { t, useT } from '@/i18n';
 import { PhotoActionSheet, PhotoInfoSheet } from '@/page/photo/PhotoSheets';
 import { photoService } from '@/service/PhotoService';
+import { useSettingsStore } from '@/store/settingsStore';
 import { formatDate } from '@/util/format';
 import { getPhotoViewerMaxWidth } from '@/util/photo';
 
@@ -76,8 +78,10 @@ export function PhotoViewerScreen() {
   // 下一续载页码：初始片段长度换算（首页 60/页）
   const nextPageRef = useRef(Math.ceil(initialList.length / PHOTO_PAGE_SIZE));
   const [loadingMore, setLoadingMore] = useState(false);
-  // 当前查看原图的页下标（null = 全部用缩放图；切页自动复位）
-  const [originalIndex, setOriginalIndex] = useState<number | null>(null);
+  // 「预览使用原画」设置（默认关）：作为每页初始画质
+  const photoPreviewUseOriginal = useSettingsStore((state) => state.photoPreviewUseOriginal);
+  // 当前页画质手动覆盖（null = 跟随设置默认；'original'/'scaled' = 本页手动选择，切页复位）
+  const [qualityOverride, setQualityOverride] = useState<'original' | 'scaled' | null>(null);
   // 底部弹层：长按动作面板 / 图片信息面板（null=关闭）
   const [actionSheetVisible, setActionSheetVisible] = useState(false);
   const [infoSheetVisible, setInfoSheetVisible] = useState(false);
@@ -112,7 +116,7 @@ export function PhotoViewerScreen() {
   const handleIndexChange = useCallback(
     (next: number) => {
       setIndex(next);
-      setOriginalIndex(null);
+      setQualityOverride(null);
       if (next >= photoList.length - PHOTO_VIEWER_PRELOAD_REMAINING) {
         void loadMore();
       }
@@ -120,22 +124,25 @@ export function PhotoViewerScreen() {
     [photoList.length, loadMore]
   );
 
-  // 图片源只在片段追加/原图切换时变化；普通翻页保持数组引用不变，避免查看器内列表重渲染
+  // 当前画质：手动覆盖优先，否则跟随设置默认（开启时每页默认原图）
+  const viewingOriginal =
+    (qualityOverride ?? (photoPreviewUseOriginal ? 'original' : 'scaled')) === 'original';
+
+  // 图片源只在片段追加/画质切换时变化；普通翻页保持数组引用不变，避免查看器内列表重渲染
   const images = useMemo(
     () =>
-      photoList.map((photo, i) => ({
-        uri: i === originalIndex ? photo.originalImageUrl : photo.viewerImageUrl,
+      photoList.map((photo) => ({
+        uri: viewingOriginal ? photo.originalImageUrl : photo.viewerImageUrl,
       })),
-    [photoList, originalIndex]
+    [photoList, viewingOriginal]
   );
 
   const currentPhoto = photoList[index] as PhotoItem | undefined;
-  const viewingOriginal = originalIndex !== null;
 
-  /** 原图开关：当前页在缩放图/原图间切换（切页自动复位） */
+  /** 原图开关：本页在缩放图/原图间切换（切页复位为设置默认值） */
   const toggleOriginal = useCallback(() => {
-    setOriginalIndex((prev) => (prev === null ? index : null));
-  }, [index]);
+    setQualityOverride(viewingOriginal ? 'scaled' : 'original');
+  }, [viewingOriginal]);
 
   /** 长按 → 应用内底部动作面板（替代系统 Alert） */
   const handleLongPress = useCallback(() => {
