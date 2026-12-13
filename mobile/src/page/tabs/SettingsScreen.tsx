@@ -5,7 +5,7 @@
  * 收录类型二级页入口 / 关于（应用名 / 版本号（进入软件更新页）/ GitHub 加速入口）。
  * 账号与服务器管理已迁至「媒体服务器」Tab（MediaServerScreen）。
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -32,6 +32,11 @@ import { BUFFER_TIER_MAP } from '@/constant/buffer';
 import type { RootStackParamList } from '@/page/navigation/types';
 import { useSettingsStore } from '@/store/settingsStore';
 import { hostOf } from '@/util/githubProxy';
+import RemoteView, {
+  REMOTE_EVENT_CONNECTED,
+  REMOTE_EVENT_DISCONNECTED,
+  isConnected,
+} from '../../../../modules/expo-remote-view';
 
 /** 字幕语言单选 key（M4 §4.5：code ?? "default"） */
 type SubtitleOptionKey = string;
@@ -69,6 +74,17 @@ export function SettingsScreen() {
   const [themeSheetOpen, setThemeSheetOpen] = useState(false);
   const [accentSheetOpen, setAccentSheetOpen] = useState(false);
   const [languageSheetOpen, setLanguageSheetOpen] = useState(false);
+  // 镜像遥控连接态（R3 badge）：初值读原生模块，连接/断开事件实时刷新
+  const [remoteConnected, setRemoteConnected] = useState(() => isConnected());
+  useEffect(() => {
+    const subs = [
+      RemoteView.addListener(REMOTE_EVENT_CONNECTED, () => setRemoteConnected(true)),
+      RemoteView.addListener(REMOTE_EVENT_DISCONNECTED, () => setRemoteConnected(false)),
+    ];
+    return () => {
+      subs.forEach((sub) => sub.remove());
+    };
+  }, []);
 
   /** 当前选中 key：null → "default"（M4 §4.5 UI 单选 key 约定） */
   const selectedSubtitleKey: SubtitleOptionKey = preferredSubtitleLang ?? 'default';
@@ -201,11 +217,12 @@ export function SettingsScreen() {
           onPress={() => navigation.navigate(ROUTES.HISTORY)}
         />
       </View>
-      {/* 镜像遥控入口（遥控设计 §8.1；R1 行不带 badge，「已连接」徽标 R3 补） */}
+      {/* 镜像遥控入口（遥控设计 §8.1；「已连接」徽标 R3：连接态经原生事件订阅 + 初值同步） */}
       <View style={[styles.card, { backgroundColor: t.surface }]}>
         <SettingRow
           label={tr('settings.tvRemote')}
           description={tr('settings.tvRemoteDesc')}
+          badge={remoteConnected ? { text: tr('remote.badgeConnected') } : undefined}
           showArrow
           onPress={() => navigation.navigate(ROUTES.REMOTE)}
         />

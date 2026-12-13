@@ -30,3 +30,6 @@ export const DEVICE_ID_FALLBACK_KEY = 'device-id-fallback';
 
 /** secure-store key：TV 遥控配对 token（128-bit hex 配对凭证，独立于登录态；重置即吊销全部已配对手机） */
 export const REMOTE_TOKEN_STORE_KEY = 'remote-token';
+
+/** MMKV persist key：手机端记住的 TV 设备列表（R3；仅身份，无 token——token 在 SecureStore） */
+export const REMOTE_DEVICE_STORE_KEY = 'remote-device-store';
