@@ -37,6 +37,7 @@ import { TvPressable } from '@tv/component/TvPressable';
 import { useTvTheme } from '@tv/component/useTvTheme';
 import { TvMediaRow, TvRowEscapeSentinel } from '@tv/page/home/TvMediaRow';
 import { findNodeHandleTagOf } from '@tv/util/focusView';
+import { blurField, focusField, subscribeField, subscribeSubmit } from '@tv/util/remoteInput';
 import type { TvStackParamList } from '@tv/navigation/types';
 
 type TvNavigation = NativeStackNavigationProp<TvStackParamList>;
@@ -119,6 +120,31 @@ export function TvSearchScreen({
     void runSearch(trimmed);
   }, [trimmed, runSearch]);
 
+  /** 手动提交（IME 回车 / 手机键盘发送共用）：同词去重口径与防抖 effect 一致 */
+  const submitSearch = useCallback(() => {
+    const term = input.trim();
+    if (term !== '' && lastSearchedRef.current !== term) {
+      lastSearchedRef.current = term;
+      void runSearch(term);
+    }
+  }, [input, runSearch]);
+  /** 最新提交引用（遥控订阅一次性建立，回调取最新闭包） */
+  const submitRef = useRef(submitSearch);
+  useEffect(() => {
+    submitRef.current = submitSearch;
+  }, [submitSearch]);
+
+  // 遥控键盘接力（R2，开发文档 §4.7）：远端全量值 → input；远端提交 → submitSearch；卸载清输入态
+  useEffect(() => {
+    const unsubText = subscribeField('search', (value) => setInput(value));
+    const unsubSubmit = subscribeSubmit('search', () => submitRef.current());
+    return () => {
+      unsubText();
+      unsubSubmit();
+      blurField('search');
+    };
+  }, []);
+
   const hasQuery = trimmed !== '';
   const isInitialLoading = loading && groups === null;
 
@@ -139,14 +165,9 @@ export function TvSearchScreen({
             autoCapitalize="none"
             autoCorrect={false}
             returnKeyType="search"
-            onSubmitEditing={() => {
-              // 手动提交与防抖 effect 共用去重标记：同词（防抖已发/已提交过）不重复发起
-              const term = input.trim();
-              if (term !== '' && lastSearchedRef.current !== term) {
-                lastSearchedRef.current = term;
-                void runSearch(term);
-              }
-            }}
+            onFocus={() => focusField('search', false)}
+            onBlur={() => blurField('search')}
+            onSubmitEditing={submitSearch}
           />
           {loading ? (
             <ActivityIndicator style={styles.inputTail} color={t.accent} size="small" />

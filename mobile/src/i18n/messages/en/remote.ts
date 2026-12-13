@@ -39,4 +39,24 @@ export const enRemote: Record<RemoteMessageKey, Message> = {
   'remote.disconnect': 'Disconnect',
   'remote.disconnectedTitle': 'Disconnected',
   'remote.disconnectedDesc': 'Connection to the TV was lost: {reason}',
+  // —— Phone keyboard relay (KeyboardSheet, R2) ——
+  'remote.keyboardTitle': 'Type on your phone, synced to the TV',
+  'remote.keyboardSend': 'Send',
+  'remote.fieldSearch': 'Search term',
+  'remote.fieldLoginUsername': 'Username',
+  'remote.fieldLoginPassword': 'Password',
+  'remote.fieldServerAddress': 'Server address',
+  // —— Phone playback panel (PlaybackPanel, R2) ——
+  'remote.playPause': 'Play/Pause',
+  'remote.seekBack10': 'Back 10 seconds',
+  'remote.seekForward10': 'Forward 10 seconds',
+  'remote.panelBack': 'TV back',
+  'remote.panelCollapse': 'Collapse playback panel',
+  'remote.panelExpand': 'Expand playback panel',
+  // —— Remembered devices & connection state (R3) ——
+  'remote.savedSection': 'Remembered TVs',
+  'remote.savedConnect': 'Connect',
+  'remote.savedForget': 'Remove',
+  'remote.savedNeedRescan': 'Pairing info for this TV is no longer valid; scan the QR code again',
+  'remote.badgeConnected': 'Connected',
 };

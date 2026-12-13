@@ -340,8 +340,14 @@ class RemoteTcpClient(private val eventSink: (String, Map<String, Any?>) -> Unit
       RemoteViewConstants.MSG_PING -> handlePing(msg)
       // pong 无需应答：对端存活即可
       RemoteViewConstants.MSG_PONG -> null
-      // state 快照：R1 契约仅 onConnected/onDisconnected 两事件，转发留 R2 键盘接力（消费保持连接）
-      RemoteViewConstants.MSG_STATE -> null
+      // state 快照（R2）：转发 JS（键盘接力/播控面板消费）；无 state 字段时保持连接忽略
+      RemoteViewConstants.MSG_STATE -> {
+        val state = msg.optJSONObject(RemoteViewConstants.FIELD_STATE)
+        if (state != null) {
+          eventSink(RemoteViewConstants.EVENT_STATE, mapOf(RemoteViewConstants.FIELD_STATE to jsonToMap(state)))
+        }
+        null
+      }
       RemoteViewConstants.MSG_ERROR ->
         "${msg.optString(RemoteViewConstants.FIELD_CODE)}：${msg.optString(RemoteViewConstants.FIELD_MESSAGE)}"
       RemoteViewConstants.MSG_BYE -> "对端 bye：${msg.optString(RemoteViewConstants.FIELD_REASON)}"

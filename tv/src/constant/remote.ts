@@ -9,3 +9,9 @@ export const REMOTE_EVENT_CLIENT_CONNECTED = 'onClientConnected';
 
 /** 客户端断开事件（载荷 {id,reason}） */
 export const REMOTE_EVENT_CLIENT_DISCONNECTED = 'onClientDisconnected';
+
+/** JS 类指令事件（载荷 {clientId,json}：text/submit/play，R2 编排器分发） */
+export const REMOTE_EVENT_COMMAND = 'onCommand';
+
+/** 播放位置同步节流（毫秒）：state 广播仅位置变化时限速 1Hz（R2；结构变化即时） */
+export const REMOTE_STATE_PLAYBACK_SYNC_MS = 1000;

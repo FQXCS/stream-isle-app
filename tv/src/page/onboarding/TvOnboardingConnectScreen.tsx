@@ -3,7 +3,7 @@
  * 错误文案 errorMessageOf + TLS 引导。状态机与手机 OnboardingConnectScreen 同构
  * （IDLE → PROBING → SERVER_OK | TLS_OFFER | ERROR），错误分态全由 AppErrorCode 驱动。
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import type { ServerInfo } from '@/adapter/model';
@@ -19,6 +19,7 @@ import { normalizeAddress } from '@/util/normalizeUrl';
 import { TvPressable } from '@tv/component/TvPressable';
 import { TvScreenFrame } from '@tv/component/TvScreenFrame';
 import { useTvTheme } from '@tv/component/useTvTheme';
+import { blurField, focusField, subscribeField, subscribeSubmit } from '@tv/util/remoteInput';
 
 type ConnectPhase = 'IDLE' | 'PROBING' | 'SERVER_OK' | 'TLS_OFFER' | 'ERROR';
 
@@ -67,6 +68,24 @@ export function TvOnboardingConnectScreen({
     void handleConnect();
   };
 
+  // 遥控键盘接力（R2，开发文档 §4.7）：远端全量值 → address；远端提交（回车/发送）→ handleConnect；
+  // 卸载清输入态（不依赖 onBlur 必达）
+  const connectRef = useRef<() => Promise<void>>(handleConnect);
+  useEffect(() => {
+    connectRef.current = handleConnect;
+  });
+  useEffect(() => {
+    const unsubText = subscribeField('serverAddress', (value) => setAddress(value));
+    const unsubSubmit = subscribeSubmit('serverAddress', () => {
+      void connectRef.current();
+    });
+    return () => {
+      unsubText();
+      unsubSubmit();
+      blurField('serverAddress');
+    };
+  }, []);
+
   const probing = phase === 'PROBING';
 
   return (
@@ -81,6 +100,8 @@ export function TvOnboardingConnectScreen({
           ]}
           value={address}
           onChangeText={setAddress}
+          onFocus={() => focusField('serverAddress', false)}
+          onBlur={() => blurField('serverAddress')}
           placeholder="192.168.1.5:8096"
           placeholderTextColor={t.textSecondary}
           autoCapitalize="none"

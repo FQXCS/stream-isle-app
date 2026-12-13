@@ -29,6 +29,7 @@ import { MIN_EMBY_VERSION, MIN_JELLYFIN_VERSION } from '@/constant/server';
 
 import { TvPressable } from '@tv/component/TvPressable';
 import { TvScreenFrame } from '@tv/component/TvScreenFrame';
+import { blurField, focusField, subscribeField, subscribeSubmit } from '@tv/util/remoteInput';
 
 /** 已保存用户行（同服务器多用户快切） */
 interface SavedUser {
@@ -207,9 +208,33 @@ export function TvOnboardingLoginScreen({
     }
   };
 
+  // 遥控键盘接力（R2，开发文档 §4.7）：双字段远端全量值 → state；远端提交（回车/发送）→ handleSubmit；
+  // 卸载清输入态（不依赖 onBlur 必达）
+  const submitRef = useRef<() => Promise<void>>(handleSubmit);
+  useEffect(() => {
+    submitRef.current = handleSubmit;
+  });
+  useEffect(() => {
+    const unsubUserText = subscribeField('loginUsername', (value) => setUsername(value));
+    const unsubPassText = subscribeField('loginPassword', (value) => setPassword(value));
+    const unsubUserSubmit = subscribeSubmit('loginUsername', () => {
+      void submitRef.current();
+    });
+    const unsubPassSubmit = subscribeSubmit('loginPassword', () => {
+      void submitRef.current();
+    });
+    return () => {
+      unsubUserText();
+      unsubPassText();
+      unsubUserSubmit();
+      unsubPassSubmit();
+      blurField('loginUsername');
+      blurField('loginPassword');
+    };
+  }, []);
+
   /** 已保存用户快切：switchActiveUser（内部预热 Token），gate 自动进壳 */
-  const handlePickSavedUser = async (userId: string) => {
-    useAccountStore.getState().actions.setReloginServerId(null);
+  const handlePickSavedUser = async (userId: string) => {    useAccountStore.getState().actions.setReloginServerId(null);
     await useAccountStore
       .getState()
       .actions.switchActiveUser(resolved.recordId ?? resolved.serverInfo.serverId, userId);
@@ -297,6 +322,8 @@ export function TvOnboardingLoginScreen({
               ]}
               value={username}
               onChangeText={setUsername}
+              onFocus={() => focusField('loginUsername', false)}
+              onBlur={() => blurField('loginUsername')}
               placeholder={tr('server.formUsername')}
               placeholderTextColor={t.textSecondary}
               autoCapitalize="none"
@@ -309,6 +336,8 @@ export function TvOnboardingLoginScreen({
               ]}
               value={password}
               onChangeText={setPassword}
+              onFocus={() => focusField('loginPassword', true)}
+              onBlur={() => blurField('loginPassword')}
               placeholder={tr('server.formPassword')}
               placeholderTextColor={t.textSecondary}
               secureTextEntry
