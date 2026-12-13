@@ -17,6 +17,8 @@ describe('classifyRemoteConnectError', () => {
       classifyRemoteConnectError('failed to connect to /10.0.2.2 (port 19655): isConnected failed: ECONNREFUSED')
     ).toBe('remote.errUnreachable');
     expect(classifyRemoteConnectError('Network is unreachable')).toBe('remote.errUnreachable');
+    // 端口接受后未发 welcome 即关闭（TV 服务未启动；AVD forward 场景的实际表现）
+    expect(classifyRemoteConnectError('对端关闭')).toBe('remote.errUnreachable');
   });
 
   it('超时归 errTimeout（含原生鉴权/心跳超时）', () => {
@@ -27,7 +29,6 @@ describe('classifyRemoteConnectError', () => {
   });
 
   it('未识别原因归 errGeneric（页面携带原文渲染）', () => {
-    expect(classifyRemoteConnectError('对端关闭')).toBe('remote.errGeneric');
     expect(classifyRemoteConnectError('对端 bye：重置配对')).toBe('remote.errGeneric');
     expect(classifyRemoteConnectError('')).toBe('remote.errGeneric');
   });

@@ -6,7 +6,7 @@ Stream Isle：**仅 Android** 的 Emby/Jellyfin 通用客户端（对标 VidHub�
 
 - **同仓双工程**（TV-m0 平移后）：`mobile/`（手机工程，`src/` + `android/`）+ `tv/`（Android TV 工程，独立 APK）；`plugins/`（共享 Expo 插件）、`modules/`（共享本地原生模块）、docs/.github 等为纯仓库级共享物。
 - **共享层**：`mobile/src` 的 `adapter / service / infra / store / constant / util / i18n` 双端共用（TV 经 Metro watchFolders + `@/` 别名编译）；TV 专属代码在 `tv/src/`（`@tv/` 别名），禁 import `@/page`、`@/component`（白名单：useTheme / AppIcon / Toast），共享层反向禁 import `@/page` / `@/component`（lint 强制）。
-- **手机镜像遥控（R1 已实施）**：手机扫码配对后同局域网镜像遥控 TV（截图流 + 触摸注入）；`modules/expo-remote-host`（TV 被控：TCP/截屏/注入）+ `modules/expo-remote-view`（手机：客户端/镜像渲染/手势），各端 autolinking exclude 对侧；设计 `docs/design/手机镜像遥控设计.md`、开发文档 `docs/doing/手机镜像遥控.md`；R2（键盘接力/播控面板）/R3（记住设备/真机验收）顺延。
+- **手机镜像遥控（R1–R3 已交付）**：手机扫码配对后同局域网镜像遥控 TV（截图流 + 触摸注入 + 键盘接力 + 播控面板 + 记住设备直连）；`modules/expo-remote-host`（TV 被控：TCP/截屏/注入）+ `modules/expo-remote-view`（手机：客户端/镜像渲染/手势/状态推送），各端 autolinking exclude 对侧；设计 `docs/design/手机镜像遥控设计.md`、开发文档 `docs/done/cross/16-手机镜像遥控.md`（决策 REMOTE-S1~S15；模拟器验收，真机验收经拍板不做）。
 
 ## 技术栈与架构约束（编码时按此执行）
 

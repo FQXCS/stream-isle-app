@@ -22,6 +22,12 @@ import { REMOTE_PORT } from '@/constant/remote';
 import { CARD_RADIUS, CARD_SHADOW, FONT_SIZE, SPACING } from '@/constant/theme';
 import { useT } from '@/i18n';
 import type { RootStackParamList } from '@/page/navigation/types';
+import { useRemoteStore, tvIdOf, type RemoteDevice } from '@/store/remoteStore';
+import {
+  getRemoteDeviceToken,
+  removeRemoteDeviceToken,
+  saveRemoteDeviceToken,
+} from '@/util/remoteDeviceToken';
 import { classifyRemoteConnectError } from '@/util/remoteError';
 import { parseRemoteUri } from '@/util/remoteUri';
 import RemoteView, {
@@ -43,6 +49,8 @@ export function RemoteScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const t = useTheme();
   const tr = useT();
+  /** 记住的 TV 设备（R3；MMKV persist，token 在 SecureStore） */
+  const tvList = useRemoteStore((state) => state.tvList);
   const [permission, requestPermission] = useCameraPermissions();
   const [scanning, setScanning] = useState(false);
   const [connecting, setConnecting] = useState(false);
@@ -77,7 +85,8 @@ export function RemoteScreen() {
     }, [])
   );
 
-  // 共用连接路径：connect → 成功进镜像页 / 失败分类文案（扫码与调试直连共用）
+  // 共用连接路径：connect → 成功进镜像页 / 失败分类文案（扫码与调试直连共用）；
+  // 成功即记住设备（写 token + upsert 列表，R3 免扫码直连数据源）
   const doConnect = useCallback(
     (host: string, port: number, token: string) => {
       if (connectingRef.current) {
@@ -87,7 +96,16 @@ export function RemoteScreen() {
       setConnecting(true);
       setErrorText(null);
       connect(host, port, token, DEVICE_NAME)
-        .then((welcome) => {
+        .then(async (welcome) => {
+          const tvId = tvIdOf(host, port);
+          await saveRemoteDeviceToken(tvId, token);
+          useRemoteStore.getState().actions.upsert({
+            tvId,
+            name: welcome.name,
+            host,
+            port,
+            lastConnected: Date.now(),
+          });
           setConnection(getConnection());
           navigation.navigate(ROUTES.REMOTE_MIRROR, { host, port, token, name: welcome.name });
         })
@@ -102,6 +120,37 @@ export function RemoteScreen() {
     },
     [navigation, tr]
   );
+
+  // 记住设备一键直连（token 取自 SecureStore；缺失/失效 → 提示重扫）
+  const handleConnectSaved = useCallback(
+    (device: RemoteDevice) => {
+      if (connectingRef.current) {
+        return;
+      }
+      setErrorText(null);
+      getRemoteDeviceToken(device.tvId)
+        .then((token) => {
+          if (token === null || token === '') {
+            setErrorText(tr('remote.savedNeedRescan'));
+            return;
+          }
+          useRemoteStore.getState().actions.touch(device.tvId);
+          doConnect(device.host, device.port, token);
+        })
+        .catch(() => {
+          setErrorText(tr('remote.savedNeedRescan'));
+        });
+    },
+    [doConnect, tr]
+  );
+
+  // 删除记住的设备（token 与列表记录同步清理）
+  const handleForget = useCallback((device: RemoteDevice) => {
+    useRemoteStore.getState().actions.remove(device.tvId);
+    void removeRemoteDeviceToken(device.tvId).catch(() => {
+      // SecureStore 删除失败静默（记录已移除，token 泄漏面仅限本机存储）
+    });
+  }, []);
 
   // 扫码：严格解析，非配对 QR（QC 码等）忽略继续扫；合法 → 停预览 + 连接
   const handleBarcode = useCallback(
@@ -200,6 +249,44 @@ export function RemoteScreen() {
         )}
         {errorText !== null && <Text style={[styles.error, { color: t.danger }]}>{errorText}</Text>}
       </View>
+      {/* 记住的设备（R3）：一键直连（token 取自 SecureStore）；失效提示重扫；可删除 */}
+      {tvList.length > 0 && (
+        <View style={[styles.card, { backgroundColor: t.surface }]}>
+          <Text style={[styles.sectionTitle, { color: t.textTertiary }]}>
+            {tr('remote.savedSection')}
+          </Text>
+          {tvList.map((device) => (
+            <View key={device.tvId} style={styles.savedRow}>
+              <Pressable
+                style={styles.savedMain}
+                onPress={() => handleConnectSaved(device)}
+                disabled={connecting}
+                accessibilityRole="button"
+                accessibilityLabel={`${tr('remote.savedConnect')} ${device.name}`}
+              >
+                <AppIcon name="tv" size={22} color={t.accent} />
+                <View style={styles.savedInfo}>
+                  <Text style={[styles.savedName, { color: t.textPrimary }]} numberOfLines={1}>
+                    {device.name}
+                  </Text>
+                  <Text style={[styles.savedAddr, { color: t.textTertiary }]}>
+                    {device.host}:{device.port}
+                  </Text>
+                </View>
+                <AppIcon name="chevronRight" size={16} color={t.textTertiary} />
+              </Pressable>
+              <Pressable
+                style={styles.savedDelete}
+                onPress={() => handleForget(device)}
+                accessibilityRole="button"
+                accessibilityLabel={`${tr('remote.savedForget')} ${device.name}`}
+              >
+                <AppIcon name="trash" size={18} color={t.textTertiary} />
+              </Pressable>
+            </View>
+          ))}
+        </View>
+      )}
       {/* __DEV__ 调试直连（AVD 验证主路径；生产不显示） */}
       {__DEV__ && (
         <View style={[styles.card, { backgroundColor: t.surface }]}>
@@ -275,5 +362,11 @@ const styles = StyleSheet.create({
   },
   debugButton: { alignItems: 'center', justifyContent: 'center', height: 44, borderRadius: 12 },
   debugButtonText: { fontSize: FONT_SIZE.body, fontWeight: '600' },
+  savedRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.s },
+  savedMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: SPACING.m },
+  savedInfo: { flex: 1, gap: 2 },
+  savedName: { fontSize: FONT_SIZE.body, fontWeight: '600' },
+  savedAddr: { fontSize: FONT_SIZE.caption },
+  savedDelete: { padding: SPACING.s },
   disabled: { opacity: 0.5 },
 });

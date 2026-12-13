@@ -25,12 +25,15 @@ export function classifyRemoteConnectError(reason: string): MessageKey {
     return 'remote.errVersion';
   }
   const lower = reason.toLowerCase();
-  // 连接被拒 / 不可达（ECONNREFUSED / failed to connect / Network is unreachable）
+  // 连接被拒 / 不可达（ECONNREFUSED / failed to connect / Network is unreachable）；
+  // 「对端关闭」= 端口接受连接后未发 welcome 即关闭（TV 遥控服务未启动/进程被杀；
+  // AVD 场景经 adb forward 时表现为对端关闭而非 ECONNREFUSED，R3 归入不可达）
   if (
     lower.includes('refused') ||
     lower.includes('failed to connect') ||
     lower.includes('unreachable') ||
-    lower.includes('econnrefused')
+    lower.includes('econnrefused') ||
+    reason.includes('对端关闭')
   ) {
     return 'remote.errUnreachable';
   }
