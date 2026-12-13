@@ -249,6 +249,12 @@ export function SettingsScreen() {
           showArrow
           onPress={() => navigation.navigate(ROUTES.HISTORY)}
         />
+        <SettingRow
+          label={tr('settings.storageSpace')}
+          description={tr('settings.storageSpaceDesc')}
+          showArrow
+          onPress={() => navigation.navigate(ROUTES.STORAGE_SPACE_SETTINGS)}
+        />
       </View>
       {/* 镜像遥控入口（遥控设计 §8.1；「已连接」徽标 R3：连接态经原生事件订阅 + 初值同步） */}
       <View style={[styles.card, { backgroundColor: t.surface }]}>

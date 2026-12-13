@@ -11,6 +11,7 @@ import * as MediaLibrary from 'expo-media-library/legacy';
 import * as FileSystem from 'expo-file-system/legacy';
 
 import type { Paged, PhotoItem, SortByEnum } from '@/adapter/model';
+import { PHOTO_SAVE_TEMP_DIR_NAME } from '@/constant/cache';
 import { SAVE_ALBUM_NAME } from '@/constant/photo';
 import { AppError } from '@/infra/error';
 import { getActiveAdapter } from '@/service/adapterProvider';
@@ -45,15 +46,23 @@ export class PhotoService {
    * PHOTO_SAVE_PERMISSION_DENIED / PHOTO_SAVE_FAILED，调用方 toast。
    */
   async saveToGallery(photo: PhotoItem): Promise<void> {
-    // 原图下载到 cacheDirectory（系统可回收；保存走原图，网格/查看器缩放图不落盘）
+    // 原图下载到 cache/photo-save/（系统可回收；保存走原图，网格/查看器缩放图不落盘）。
+    // 保存完成（或失败）即删临时原图，异常残留由设置 → 存储空间的「临时文件」兜底。
     const fileName = photo.fileName ?? 'photo';
-    const fileUri = `${FileSystem.cacheDirectory}${fileName}`;
+    const dirUri = `${FileSystem.cacheDirectory}${PHOTO_SAVE_TEMP_DIR_NAME}/`;
+    const fileUri = `${dirUri}${fileName}`;
     try {
+      await FileSystem.makeDirectoryAsync(dirUri, { intermediates: true });
       await FileSystem.downloadAsync(photo.originalImageUrl, fileUri);
+      await this.saveFileToGallery(fileUri);
     } catch (error) {
+      if (error instanceof AppError) {
+        throw error;
+      }
       throw new AppError('PHOTO_SAVE_FAILED', { cause: error });
+    } finally {
+      await FileSystem.deleteAsync(fileUri, { idempotent: true }).catch(() => undefined);
     }
-    await this.saveFileToGallery(fileUri);
   }
 
   /**

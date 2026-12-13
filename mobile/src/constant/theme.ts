@@ -238,7 +238,7 @@ export const FLOATING_SHADOW: ViewStyle = {
 /** 间距变量 */
 export const SPACING = { xs: 4, s: 8, m: 12, l: 16, xl: 24 } as const;
 
-/** 字号变量（display 用于 Tab 页大标题，section 用于分区标题） */
+/** 字号变量（hero 用于存储空间总量等大数字，display 用于 Tab 页大标题，section 用于分区标题） */
 export const FONT_SIZE = {
   caption: 12,
   body: 14,
@@ -246,4 +246,5 @@ export const FONT_SIZE = {
   section: 18,
   header: 20,
   display: 26,
+  hero: 36,
 } as const;

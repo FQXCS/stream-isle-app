@@ -36,6 +36,8 @@ export const ROUTES = {
   MEDIA_TYPE_SETTINGS: 'MediaTypeSettings',
   /** 缓冲设置二级页（设置 → 缓冲进入） */
   BUFFER_SETTINGS: 'BufferSettings',
+  /** 存储空间二级页（设置 → 下载与历史 → 存储空间进入） */
+  STORAGE_SPACE_SETTINGS: 'StorageSpaceSettings',
   /** 软件更新（设置 → 关于 → 版本号进入） */
   SOFTWARE_UPDATE: 'SoftwareUpdate',
   /** GitHub 加速设置二级页（设置 → 关于 → GitHub 加速进入） */

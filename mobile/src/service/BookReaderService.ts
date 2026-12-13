@@ -6,6 +6,7 @@
  * 不触碰 PlaybackInfo（Emby 对 Book 必 500）。
  */
 import * as FileSystem from 'expo-file-system/legacy';
+import { READER_CACHE_DIR_NAME } from '@/constant/cache';
 import { AppError } from '@/infra/error';
 import { mmkv } from '@/infra/storage';
 import { getActiveAdapter } from '@/service/adapterProvider';
@@ -18,8 +19,6 @@ import { useAccountStore } from '@/store/accountStore';
  */
 export type BookReadingMode = 'vertical' | 'horizontal';
 
-/** 阅读缓存目录名（cacheDirectory 下） */
-const READER_CACHE_DIR = 'pdf';
 /** 阅读断点 MMKV key 前缀（完整 key：reader-position:{serverId}:{itemId}） */
 const READER_POSITION_PREFIX = 'reader-position';
 /** 阅读方向 MMKV key（全局阅读偏好，不按条目/服务器区分） */
@@ -45,7 +44,7 @@ export class BookReaderService {
     if (!active) {
       throw new Error('时序错误：无活跃账号时不应调用 BookReaderService');
     }
-    const fileUri = `${FileSystem.cacheDirectory ?? ''}${READER_CACHE_DIR}/${active.serverId}/${itemId}.pdf`;
+    const fileUri = `${FileSystem.cacheDirectory ?? ''}${READER_CACHE_DIR_NAME}/${active.serverId}/${itemId}.pdf`;
     const info = await FileSystem.getInfoAsync(fileUri);
     if (info.exists) {
       return fileUri;
