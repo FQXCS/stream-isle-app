@@ -12,6 +12,7 @@ import withPdfAssets from '../plugins/withPdfAssets.js';
 import withAliyunMaven from '../plugins/withAliyunMaven.js';
 import withMedia3Version from '../plugins/withMedia3Version.js';
 import withReleaseSigning from '../plugins/withReleaseSigning.js';
+import withGradleJvmArgs from '../plugins/withGradleJvmArgs.js';
 
 /**
  * 为 AndroidManifest 的 <application> 补 android:usesCleartextTraffic="true"。
@@ -104,6 +105,9 @@ export default {
       // Release 正式签名：注入 release signingConfig 读 CI keystore 环境变量，
       // 构建期回退 debug（本地无 keystore 不影响调试），避免发出 debug 证书签名的分发包
       withReleaseSigning,
+      // R3 遥控模块合入后 :app:mergeExtDexDebug 在模板默认 2048m 堆下 OOM（CI 实测），
+      // prebuild 重建 android/ 会覆盖手改的 gradle.properties，故由 plugin 抬高 daemon 堆
+      withGradleJvmArgs,
       // minSdk 显式落 26（设计文档文档属性表 Android 8+ / M1 §4.1）：SDK 58 版本目录默认 24，
       // 必须经 expo-build-properties 写 gradle.properties 的 android.minSdkVersion=26
       ["expo-build-properties", { android: { minSdkVersion: 26 } }],
