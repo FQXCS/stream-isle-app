@@ -1344,6 +1344,18 @@ export abstract class BaseAdapter implements ServerAdapter {
     return data.UserData?.IsFavorite === true;
   }
 
+  /** 单条目 UserData 查询（播放退出兜底 / 局部补丁）：只拉 Fields=UserData，复用统一翻译 */
+  async getItemUserData(userId: string, itemId: string): Promise<UserItemData> {
+    const data = await this.api.request<ServerItemResponse>({
+      method: 'GET',
+      url: this.urlOf(
+        `/Users/${userId}/Items/${itemId}?${this.buildQuery({ Fields: 'UserData' })}`
+      ),
+      headers: this.buildHeaders(this.token),
+    });
+    return translateUserData(data);
+  }
+
   /** 取消收藏：DELETE /Users/{userId}/FavoriteItems/{itemId} */
   async unmarkFavorite(userId: string, itemId: string): Promise<void> {
     await this.api.request({

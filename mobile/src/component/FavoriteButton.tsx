@@ -11,6 +11,8 @@ import { useTheme } from '@/component/useTheme';
 import { useT } from '@/i18n';
 import { AppError, errorMessageOf } from '@/infra/error';
 import { markService } from '@/service/MarkService';
+import { useFavoriteStore } from '@/store/favoriteStore';
+import { publishItemUpdate } from '@/store/itemUpdateStore';
 
 interface FavoriteButtonProps {
   trackId: string;
@@ -60,11 +62,16 @@ export function FavoriteButton({
     touchedRef.current = true;
     const next = !favorite;
     setFavorite(next);
+    // 音频列表行收藏态走 favoriteStore 覆盖，同时发布补丁供其他已加载列表合并
+    useFavoriteStore.getState().setOverride(trackId, next);
+    publishItemUpdate({ itemId: trackId, userData: { favorite: next } });
     setPending(true);
     void markService
       .setFavorite(trackId, next)
       .catch((err: unknown) => {
         setFavorite(!next);
+        useFavoriteStore.getState().setOverride(trackId, !next);
+        publishItemUpdate({ itemId: trackId, userData: { favorite: !next } });
         const code = err instanceof AppError ? err.code : 'UNKNOWN';
         showToast(errorMessageOf(code), 'error');
       })

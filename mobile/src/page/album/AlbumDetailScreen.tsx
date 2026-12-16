@@ -35,6 +35,7 @@ import {
 } from '@/page/library/components/useSongMultiSelect';
 import { audioService } from '@/service/AudioService';
 import { detailService } from '@/service/DetailService';
+import { publishItemUpdate } from '@/store/itemUpdateStore';
 import { usePlayerStore } from '@/store/playerStore';
 import { formatClock } from '@/util/format';
 import type { RootStackParamList } from '@/page/navigation/types';
@@ -202,15 +203,16 @@ function AlbumPlaylistBody({ kind, itemId }: { kind: 'album' | 'playlist'; itemI
     });
   }, []);
 
-  /** 重命名提交：成功更新导航栏标题与详情名（列表页重新聚焦时取服务器最新） */
+  /** 重命名提交：成功更新导航栏标题与详情名，并发布条目改名补丁给已加载歌单列表 */
   const handleRename = useCallback(
     async (name: string) => {
       const renamed = await editor.rename(name);
       setRenaming(false);
       navigation.setOptions({ title: renamed });
       setDetail((prev) => (prev !== null ? { ...prev, name: renamed } : prev));
+      publishItemUpdate({ itemId, name: renamed });
     },
-    [editor, navigation]
+    [editor, itemId, navigation]
   );
 
   /** 删除歌单：Alert 二次确认（不可逆），成功后返回上一页 */
@@ -224,6 +226,7 @@ function AlbumPlaylistBody({ kind, itemId }: { kind: 'album' | 'playlist'; itemI
         onPress: () => {
           editor.removePlaylist().then(
             () => {
+              publishItemUpdate({ itemId, removed: true });
               navigation.goBack();
             },
             () => undefined
@@ -231,7 +234,7 @@ function AlbumPlaylistBody({ kind, itemId }: { kind: 'album' | 'playlist'; itemI
         },
       },
     ]);
-  }, [editor, navigation, tr]);
+  }, [editor, itemId, navigation, tr]);
 
   if (errorCode !== null) {
     return <ErrorView error={new AppError(errorCode)} />;

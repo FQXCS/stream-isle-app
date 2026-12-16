@@ -31,6 +31,7 @@ import { useT } from '@/i18n';
 import { audioService } from '@/service/AudioService';
 import { downloadService } from '@/service/DownloadService';
 import { itemActionService } from '@/service/ItemActionService';
+import { publishItemUpdate } from '@/store/itemUpdateStore';
 import { usePlayerStore } from '@/store/playerStore';
 import { formatClock } from '@/util/format';
 import { SeekBar } from '@/page/player/components/SeekBar';
@@ -169,6 +170,7 @@ export function NowPlayingScreen() {
             void itemActionService
               .deleteItem(currentTrack.id)
               .then(() => {
+                publishItemUpdate({ itemId: currentTrack.id, removed: true });
                 showToast(tr('nowPlaying.deleted'));
                 void audioService.stop();
                 navigation.goBack();

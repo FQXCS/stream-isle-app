@@ -1,10 +1,11 @@
 /**
  * TV 通用条目列表页（TV-m2 §4.2）：合集子项等列表，点击按条目类型落地（tvNavigateMediaItem）。
  * 数据链路照搬手机 usePagedLoad 模式（hook 住在 @/page 禁入，TV 侧按同型页面局部 state
- * 重写、不进 browseStore）：SORT_NAME ASC 服务端分页，聚焦重载、滚动到底追加。
+ * 重写、不进 browseStore）：SORT_NAME ASC 服务端分页，挂载/查询变化加载、滚动到底追加；
+ * 聚焦返回不重拉，条目补丁由共享 itemUpdateStore 原地合并。
  */
-import { useCallback, useState } from 'react';
-import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
@@ -14,6 +15,8 @@ import { AppError, type AppErrorCode } from '@/infra/error';
 import { useT } from '@/i18n';
 import { fetchWallPage } from '@/service/BrowseService';
 import { useAccountStore } from '@/store/accountStore';
+import { subscribeItemUpdate } from '@/store/itemUpdateStore';
+import { applyItemUpdateToList } from '@/util/itemUpdate';
 
 import { TvEmptyView, TvErrorView, TvLoadingSkeleton } from '@tv/component/TvStateViews';
 import { TvScreenFrame } from '@tv/component/TvScreenFrame';
@@ -92,12 +95,27 @@ export function TvItemListScreen() {
     [loadPage]
   );
 
-  // 聚焦重载（页面局部 state + useFocusEffect 聚焦刷新，手机 usePagedLoad 同口径）
-  useFocusEffect(
-    useCallback(() => {
-      void fetchPage(0);
-    }, [fetchPage])
-  );
+  // 挂载/查询变化加载（聚焦返回不重拉，保留分页与滚动位置）
+  useEffect(() => {
+    void fetchPage(0);
+  }, [fetchPage]);
+
+  // 订阅详情/播放器等发布方发来的条目补丁：原地合并 UserData / 摘除已删除条目
+  useEffect(() => {
+    return subscribeItemUpdate((updates) => {
+      setState((prev) => {
+        const result = applyItemUpdateToList(prev.itemList, updates);
+        if (!result.changed) {
+          return prev;
+        }
+        return {
+          ...prev,
+          itemList: result.itemList,
+          total: Math.max(0, prev.total - result.removedCount),
+        };
+      });
+    });
+  }, []);
 
   const handleEndReached = useCallback(() => {
     if (state.loading || state.itemList.length >= state.total) {

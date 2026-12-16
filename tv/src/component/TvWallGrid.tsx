@@ -1,7 +1,7 @@
 /**
  * TV 海报墙网格（TV-m2 §4.1）：browseStore WallSlice 分页缓存消费，状态机与手机
  * PosterWallTab/PosterFolderBrowser 同构（挂载 loadWallPage / onEndReached 追加 /
- * 聚焦回页 refreshWall 静默重拉保滚动位），仅渲染层换 RN FlatList numColumns=TV 列数
+ * 聚焦返回不重拉，条目补丁由 itemUpdateStore 原地合并），仅渲染层换 RN FlatList numColumns=TV 列数
  * （FlashList 不上 TV，TV 设计 §6.2/m0 已定）。
  * 焦点方案（m1 行焦点结论的网格版，验收 #4）：Tab 栏/标题经 listHeader 渲染于同一
  * FlatList（同纵向 ScrollView 子树，网格顶行 UP 可达——TV-m1-S3 arrowScroll 子树限制）；
@@ -10,7 +10,6 @@
  * 路由收口在调用方（onPressItem/onPressFolder 回调），本组件不感知导航。
  */
 import { useCallback, useEffect, useMemo, type ReactElement } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import type { ItemQuery, MediaLibraryItem } from '@/adapter/model';
@@ -61,16 +60,10 @@ export function TvWallGrid({
   const styles = createStyles();
   const slice = useBrowseStore((state) => state.walls[wallKey]);
 
+  // 挂载/查询变化加载；聚焦返回不重拉，条目补丁由 itemUpdateStore 合并到 browseStore 墙缓存
   useEffect(() => {
     void useBrowseStore.getState().actions.loadWallPage(wallKey, query, true);
   }, [wallKey, query]);
-
-  // 聚焦回页静默重拉（详情返回后已看/进度角标即时更新；不进 LOADING 态保滚动位）
-  useFocusEffect(
-    useCallback(() => {
-      void useBrowseStore.getState().actions.refreshWall(wallKey, query);
-    }, [wallKey, query])
-  );
 
   const handleEndReached = useCallback(() => {
     const current = useBrowseStore.getState().walls[wallKey];
