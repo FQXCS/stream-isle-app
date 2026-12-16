@@ -11,6 +11,7 @@ import { AppError } from '@/infra/error';
 import { mmkv } from '@/infra/storage';
 import { getActiveAdapter } from '@/service/adapterProvider';
 import { useAccountStore } from '@/store/accountStore';
+import { publishItemUpdate } from '@/store/itemUpdateStore';
 
 /**
  * 阅读方向：
@@ -116,6 +117,8 @@ export class BookReaderService {
       throw new Error('时序错误：无活跃账号时不应调用 BookReaderService');
     }
     await adapter.markPlayed(active.userId, itemId);
+    // 回写已加载列表（读完自动已看；避免返回详情时聚焦刷新与 fire-and-forget 竞争）
+    publishItemUpdate({ itemId, userData: { played: true } });
   }
 
   /** 断点 key（无活跃账号返回 null，读写退化为无操作/默认值） */

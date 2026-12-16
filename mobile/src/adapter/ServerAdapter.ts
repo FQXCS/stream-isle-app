@@ -33,6 +33,7 @@ import type {
   ServerInfo,
   SortByEnum,
   UserConfiguration,
+  UserItemData,
 } from '@/adapter/model';
 
 export interface ServerAdapter {
@@ -138,6 +139,9 @@ export interface ServerAdapter {
 
   /** 收藏态查询（GET /Users/{uid}/Items/{itemId}?Fields=UserData，仅供迷你条收藏按钮） */
   getItemFavorite(userId: string, itemId: string): Promise<boolean>;
+
+  /** 单条目 UserData 查询（播放退出兜底 / 局部补丁；GET /Users/{uid}/Items/{itemId}?Fields=UserData） */
+  getItemUserData(userId: string, itemId: string): Promise<UserItemData>;
 
   /** 删除服务器条目（库页长按菜单；DELETE /Items/{itemId}，需该用户具备删除权限） */
   deleteItem(itemId: string): Promise<void>;

@@ -32,6 +32,7 @@ import { getResumePositionMs, toResumeSource } from '@/util/resume';
 import { detailService } from '@/service/DetailService';
 import { markService } from '@/service/MarkService';
 import { playbackService } from '@/service/PlaybackService';
+import { publishItemUpdate, publishItemUpdates } from '@/store/itemUpdateStore';
 
 import { TvErrorView, TvLoadingSkeleton } from '@tv/component/TvStateViews';
 import { TvPressable } from '@tv/component/TvPressable';
@@ -127,6 +128,8 @@ export function TvItemDetailScreen() {
           return;
         }
         setEpisodes(list);
+        // 回写 TV 库页列表：当前季集条目 UserData 原地合并（不整页重拉）
+        publishItemUpdates(list.map((episode) => ({ itemId: episode.id, userData: episode.userData })));
         setEpisodesLoading(false);
       } catch {
         // 集列表失败就地静默保留旧列表（详情主体已可用；过期请求同样不消费）
@@ -145,6 +148,8 @@ export function TvItemDetailScreen() {
     try {
       const loaded = await detailService.loadDetail(itemId);
       setDetail(loaded);
+      // 回写 TV 库页列表：主条目最新 UserData（播放返回/标记已看后的角标与进度）
+      publishItemUpdate({ itemId: loaded.id, userData: loaded.userData });
       setError(null);
       if (loaded.type === 'Series') {
         const seasonList = await detailService.loadSeasons(loaded.id);
@@ -215,6 +220,7 @@ export function TvItemDetailScreen() {
         await markService.setPlayed(detail.id, played);
         const refreshed = await detailService.loadDetail(detail.id);
         setDetail(refreshed);
+        publishItemUpdate({ itemId: refreshed.id, userData: refreshed.userData });
         if (refreshed.type === 'Series' && seriesId !== undefined) {
           await loadEpisodes(seriesId, selectedSeasonIdRef.current);
         }
@@ -236,10 +242,12 @@ export function TvItemDetailScreen() {
     const previous = detail.userData.favorite;
     setMarkingFavorite(true);
     setDetail({ ...detail, userData: { ...detail.userData, favorite: nextFavorite } });
+    publishItemUpdate({ itemId: detail.id, userData: { favorite: nextFavorite } });
     try {
       await markService.setFavorite(detail.id, nextFavorite);
     } catch (err) {
       setDetail({ ...detail, userData: { ...detail.userData, favorite: previous } });
+      publishItemUpdate({ itemId: detail.id, userData: { favorite: previous } });
       toastError(err);
     } finally {
       setMarkingFavorite(false);

@@ -75,6 +75,29 @@ describe('adapter 收藏（POST/DELETE /Users/{uid}/FavoriteItems/{itemId}，M4 
     await expect(adapter.getItemFavorite('u1', 'item1')).resolves.toBe(false);
   });
 
+  it('getItemUserData：GET Items/{id}?Fields=UserData 并翻译统一 UserData', async () => {
+    const { adapter, api } = makeAdapter('EMBY', async () => ({
+      RunTimeTicks: 10_000_000,
+      UserData: {
+        Played: true,
+        PlayCount: 2,
+        IsFavorite: true,
+        PlaybackPositionTicks: 5_000_000,
+      },
+    }));
+    await expect(adapter.getItemUserData('u1', 'item1')).resolves.toEqual({
+      played: true,
+      playCount: 2,
+      favorite: true,
+      playbackPositionMs: 500,
+      playedPercentage: 50,
+    });
+    expect(api.request.mock.calls[0][0]).toMatchObject({
+      method: 'GET',
+      url: 'http://srv/Users/u1/Items/item1?Fields=UserData',
+    });
+  });
+
   it('markPlayed/unmarkPlayed 既有成对签名不回退（POST/DELETE PlayedItems）', async () => {
     const { adapter, api } = makeAdapter('JELLYFIN');
     await adapter.markPlayed('u1', 'ep1');

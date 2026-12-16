@@ -3,7 +3,7 @@
  * 收藏 Tab 支持取消收藏淡化，长按弹出操作菜单。
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { FlashList } from '@shopify/flash-list';
 import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native';
@@ -92,15 +92,10 @@ export function PosterWallTab({ tab, libraryId, sort, onClearFilter }: PosterWal
   );
   const slice = useBrowseStore((state) => state.walls[wallKey]);
 
+  // 挂载/查询变化加载；聚焦返回不重拉，条目补丁由 itemUpdateStore 合并到 browseStore 墙缓存
   useEffect(() => {
     useBrowseStore.getState().actions.loadWallPage(wallKey, query, true);
   }, [wallKey, query]);
-
-  useFocusEffect(
-    useCallback(() => {
-      void useBrowseStore.getState().actions.refreshWall(wallKey, query);
-    }, [wallKey, query])
-  );
 
   const handleEndReached = useCallback(() => {
     const current = useBrowseStore.getState().walls[wallKey];

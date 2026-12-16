@@ -22,6 +22,7 @@ import { AppError, errorMessageOf } from '@/infra/error';
 import { audioService } from '@/service/AudioService';
 import { markService } from '@/service/MarkService';
 import { useFavoriteStore } from '@/store/favoriteStore';
+import { publishItemUpdate } from '@/store/itemUpdateStore';
 import { formatClock } from '@/util/format';
 
 /** 操作失败 Toast（文案取 ERROR_MESSAGE_MAP 唯一出处） */
@@ -79,10 +80,12 @@ export function SongRow({
     favoritePendingRef.current = true;
     const next = !favorite;
     setFavoriteOverride(song.id, next);
+    publishItemUpdate({ itemId: song.id, userData: { favorite: next } });
     void markService
       .setFavorite(song.id, next)
       .catch((err: unknown) => {
         setFavoriteOverride(song.id, !next);
+        publishItemUpdate({ itemId: song.id, userData: { favorite: !next } });
         toastError(err);
       })
       .finally(() => {

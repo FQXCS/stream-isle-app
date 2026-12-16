@@ -26,6 +26,7 @@ import { t } from '@/i18n';
 import { enqueueOnReportFailure, offlineProgressService } from '@/service/OfflineProgressService';
 import { getActiveAdapter } from '@/service/adapterProvider';
 import { useAccountStore } from '@/store/accountStore';
+import { publishItemUpdate } from '@/store/itemUpdateStore';
 import { usePlayerStore } from '@/store/playerStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { shouldForceMarkPlayed, type PlaybackEndReason } from '@/util/resume';
@@ -263,6 +264,13 @@ export class PlaybackService {
         // 吞错仅记日志；残留会话由服务器播放会话超时回收
         console.warn('[PlaybackService] 停止转码会话失败（幂等忽略）');
       }
+    }
+    // 回写已加载列表：按单条 itemId 查最新 UserData（覆盖长按直接播放/直播及退出收尾时序竞争）
+    try {
+      const userData = await adapter.getItemUserData(requireUserId(), session.itemId);
+      publishItemUpdate({ itemId: session.itemId, userData });
+    } catch {
+      // 查询失败静默：下拉刷新/再次进入详情兜底
     }
   }
 

@@ -43,6 +43,7 @@ import { itemActionService } from '@/service/ItemActionService';
 import { markService } from '@/service/MarkService';
 import { playbackService } from '@/service/PlaybackService';
 import { useDownloadStore } from '@/store/downloadStore';
+import { publishItemUpdate, publishItemUpdates } from '@/store/itemUpdateStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { getResumePositionMs, toResumeSource, type ResumeSource } from '@/util/resume';
 import { formatClock, formatRuntime } from '@/util/format';
@@ -181,6 +182,8 @@ export function ItemDetailScreen() {
           return;
         }
         setEpisodes(list);
+        // 回写库页列表：当前季集条目 UserData 原地合并（不整页重拉）
+        publishItemUpdates(list.map((episode) => ({ itemId: episode.id, userData: episode.userData })));
         // loading 置位在 await 之后（置 true 在季切换事件处理器/首季回填前）
         setEpisodesLoading(false);
       } catch (err) {
@@ -200,6 +203,8 @@ export function ItemDetailScreen() {
     try {
       const loaded = await detailService.loadDetail(itemId);
       setDetail(loaded);
+      // 回写库页列表：主条目最新 UserData（播放返回/标记已看后的角标与进度）
+      publishItemUpdate({ itemId: loaded.id, userData: loaded.userData });
       setError(null);
       if (loaded.type === 'Series') {
         const seasonList = await detailService.loadSeasons(loaded.id);
@@ -313,6 +318,7 @@ export function ItemDetailScreen() {
         // 标记成功后刷新 UserData（图标态/集列表勾随之变化）
         const refreshed = await detailService.loadDetail(detail.id);
         setDetail(refreshed);
+        publishItemUpdate({ itemId: refreshed.id, userData: refreshed.userData });
         if (refreshed.type === 'Series' && seriesId !== undefined) {
           await loadEpisodes(seriesId, selectedSeasonIdRef.current);
         }
@@ -380,6 +386,7 @@ export function ItemDetailScreen() {
             void itemActionService
               .deleteItem(detail.id)
               .then(() => {
+                publishItemUpdate({ itemId: detail.id, removed: true });
                 showToast(tr('item.deleted'));
                 navigation.goBack();
               })
@@ -461,11 +468,13 @@ export function ItemDetailScreen() {
     setMarkingFavorite(true);
     // 立即翻转 UI（M4 §4.4 乐观更新规则）
     setDetail({ ...detail, userData: { ...detail.userData, favorite: nextFavorite } });
+    publishItemUpdate({ itemId: detail.id, userData: { favorite: nextFavorite } });
     try {
       await markService.setFavorite(detail.id, nextFavorite);
     } catch (err) {
       // 失败回滚 + Toast（M4 §4.4）
       setDetail({ ...detail, userData: { ...detail.userData, favorite: previous } });
+      publishItemUpdate({ itemId: detail.id, userData: { favorite: previous } });
       toastError(err);
     } finally {
       setMarkingFavorite(false);
@@ -483,6 +492,7 @@ export function ItemDetailScreen() {
             : item
         )
       );
+      publishItemUpdate({ itemId: episode.id, userData: { played } });
     };
     patch(nextPlayed);
     try {

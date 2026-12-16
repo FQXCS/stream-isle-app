@@ -4,7 +4,7 @@
  * 父容器可为库 id（「图片」段 = 全部图片，Recursive=true）或相册 id；排序由库页排序菜单传入。
  * 点击任意格 → PhotoViewer 路由，携带当前已加载片段与 initialIndex（后续页由查看器续载）。
  */
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Image } from 'expo-image';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -97,9 +97,15 @@ export function PhotoGridScreen({ parentId, title, sort, emptyTitle }: PhotoGrid
     [parentId, sortBy, sortOrder]
   );
 
-  // 聚焦与排序变化：重置拉第一页（M2 详情页同口径：页面局部 state + useFocusEffect，M5 §4.7）
+  // 聚焦加载守卫：仅挂载首次聚焦或排序/容器变化（fetchPage 变化）时拉第 0 页；
+  // 从查看器返回（同一 fetchPage）不重拉、不卸载列表，保留滚动位置
+  const loadedFetchPageRef = useRef<typeof fetchPage | null>(null);
   useFocusEffect(
     useCallback(() => {
+      if (loadedFetchPageRef.current === fetchPage) {
+        return;
+      }
+      loadedFetchPageRef.current = fetchPage;
       setLoading(true);
       void fetchPage(0);
     }, [fetchPage])

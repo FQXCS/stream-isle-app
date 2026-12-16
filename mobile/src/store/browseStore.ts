@@ -7,6 +7,7 @@ import { create } from 'zustand';
 import type { AppErrorCode } from '@/infra/error';
 import type { ItemQuery, MediaLibrary, MediaLibraryItem, Paged } from '@/adapter/model';
 import { fetchLibraries, fetchWallPage } from '@/service/BrowseService';
+import { applyItemUpdateToList, type ItemUpdate } from '@/util/itemUpdate';
 
 /** 海报墙分片状态机 */
 export type WallStatusEnum = 'IDLE' | 'LOADING' | 'LOADING_MORE' | 'READY' | 'DONE' | 'ERROR';
@@ -91,10 +92,10 @@ interface BrowseActions {
    */
   loadWallPage(key: string, query: ItemQuery, reset: boolean): Promise<void>;
   /**
-   * 静默重拉已加载范围（库页聚焦刷新：详情页返回后已看/进度角标即时更新）。
-   * 不进入 LOADING 态、保留滚动位置；仅 READY/DONE 态生效，失败静默保留旧数据。
+   * 原地应用条目补丁（详情/播放器返回后回写已看/收藏/进度/删除/改名）：
+   * 仅更新匹配 wallKeyPrefix 的墙分片，不触发网络请求与排序重排。
    */
-  refreshWall(key: string, query: ItemQuery): Promise<void>;
+  applyItemUpdates(updates: readonly ItemUpdate[], wallKeyPrefix: string): void;
   /** 账号切换时清理（keyPrefix = `${serverId}:${userId}`） */
   resetAllForAccount(keyPrefix: string): void;
   /** 删除服务器级联清理（M4 §4.7）：清除该 serverId（含其下所有 userId）的浏览缓存 */
@@ -195,37 +196,32 @@ export const useBrowseStore = create<BrowseState>()((set, get) => ({
       }
     },
 
-    refreshWall: async (key: string, query: ItemQuery) => {
-      const existing = get().walls[key];
-      // 首屏加载/翻页在途时跳过，避免与 loadWallPage 互相覆盖
-      if (existing === undefined || (existing.status !== 'READY' && existing.status !== 'DONE')) {
+    applyItemUpdates: (updates: readonly ItemUpdate[], wallKeyPrefix: string) => {
+      if (updates.length === 0) {
         return;
       }
-      // 覆盖已加载范围（至少一页），刷新后可直接接续翻页
-      const limit = Math.max(existing.items.length, query.limit);
-      try {
-        const page = await fetchWallPage({ ...query, startIndex: 0, limit });
-        set((state) => {
-          const current = state.walls[key];
-          if (current === undefined) {
-            return state;
+      set((state) => {
+        let changed = false;
+        const walls: Record<string, WallSlice> = {};
+        Object.entries(state.walls).forEach(([key, slice]) => {
+          if (!key.startsWith(wallKeyPrefix)) {
+            walls[key] = slice;
+            return;
           }
-          return {
-            walls: {
-              ...state.walls,
-              [key]: {
-                ...current,
-                items: page.items,
-                total: page.total,
-                startIndex: 0,
-                status: page.items.length >= page.total ? 'DONE' : 'READY',
-              },
-            },
+          const result = applyItemUpdateToList(slice.items, updates);
+          if (!result.changed) {
+            walls[key] = slice;
+            return;
+          }
+          changed = true;
+          walls[key] = {
+            ...slice,
+            items: result.itemList,
+            total: Math.max(0, slice.total - result.removedCount),
           };
         });
-      } catch {
-        // 静默失败：聚焦刷新不打扰页面，保留缓存
-      }
+        return changed ? { walls } : state;
+      });
     },
 
     resetAllForAccount: (keyPrefix: string) => {
