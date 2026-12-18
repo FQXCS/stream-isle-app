@@ -33,6 +33,7 @@ import { useAccountStore } from '@/store/accountStore';
 import { useBrowseStore, wallKeyOf } from '@/store/browseStore';
 import type { LibrarySortState } from '@/store/libraryViewStore';
 import { visibleFolderItems } from '@/util/library';
+import { useOrientationResetEpoch } from '@/util/useOrientationResetEpoch';
 
 type FolderNavigation = NativeStackNavigationProp<RootStackParamList>;
 
@@ -199,6 +200,8 @@ function PosterFolderBrowser({
   const serverId = active?.serverId ?? '';
   const userId = active?.userId ?? '';
   const miniPlayerPadding = useMiniPlayerPadding();
+  // 播放页横屏返回后重挂单元格，修复点击错位到上一行（见 hook 注释）
+  const cellEpoch = useOrientationResetEpoch();
   const [refreshing, setRefreshing] = useState(false);
   const [longPressItem, setLongPressItem] = useState<MediaLibraryItem | null>(null);
   const [longPressAnchor, setLongPressAnchor] = useState<AnchorRect | null>(null);
@@ -301,6 +304,7 @@ function PosterFolderBrowser({
         renderItem={({ item }: { item: MediaLibraryItem }) =>
           item.type === 'Folder' ? (
             <Pressable
+              key={`${cellEpoch}:${item.id}`}
               style={styles.gridCell}
               onPress={() =>
                 openFolder({ libraryId, libraryType, sort, tabId, item, kind: 'folder' })
@@ -310,6 +314,7 @@ function PosterFolderBrowser({
             </Pressable>
           ) : (
             <WallGridCell
+              key={`${cellEpoch}:${item.id}`}
               item={item}
               dimmed={false}
               onPress={() => navigateMediaItem(navigation, item)}
