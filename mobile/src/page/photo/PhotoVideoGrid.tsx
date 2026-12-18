@@ -19,6 +19,7 @@ import { AppError } from '@/infra/error';
 import { useT } from '@/i18n';
 import { usePagedLoad } from '@/page/library/components/usePagedLoad';
 import { WallGridCell } from '@/page/library/components/WallGridCell';
+import { useOrientationResetEpoch } from '@/util/useOrientationResetEpoch';
 
 interface PhotoVideoGridProps {
   loadPage: (page: number) => Promise<{ items: MediaLibraryItem[]; total: number }>;
@@ -31,6 +32,8 @@ export function PhotoVideoGrid({ loadPage, onPressItem, emptyTitle }: PhotoVideo
   const tr = useT();
   const styles = createStyles(t);
   const miniPlayerPadding = useMiniPlayerPadding();
+  // 播放页横屏返回后重挂单元格，修复点击错位到上一行（见 hook 注释）
+  const cellEpoch = useOrientationResetEpoch();
   const state = usePagedLoad<MediaLibraryItem>(loadPage);
   const { patchItem, removeItem } = state;
   /** 长按菜单：目标条目 + 锚点（null=关闭） */
@@ -96,6 +99,7 @@ export function PhotoVideoGrid({ loadPage, onPressItem, emptyTitle }: PhotoVideo
         keyExtractor={(item) => item.id}
         renderItem={({ item }: { item: MediaLibraryItem }) => (
           <WallGridCell
+            key={`${cellEpoch}:${item.id}`}
             item={item}
             dimmed={false}
             onPress={() => onPressItem(item)}

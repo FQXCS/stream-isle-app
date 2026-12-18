@@ -30,6 +30,7 @@ import { markService } from '@/service/MarkService';
 import { useAccountStore } from '@/store/accountStore';
 import { useBrowseStore, wallKeyOf } from '@/store/browseStore';
 import type { LibrarySortState } from '@/store/libraryViewStore';
+import { useOrientationResetEpoch } from '@/util/useOrientationResetEpoch';
 
 type WallNavigation = NativeStackNavigationProp<RootStackParamList>;
 
@@ -67,6 +68,8 @@ export function PosterWallTab({ tab, libraryId, sort, onClearFilter }: PosterWal
   const serverId = active?.serverId ?? '';
   const userId = active?.userId ?? '';
   const miniPlayerPadding = useMiniPlayerPadding();
+  // 播放页横屏返回后重挂单元格，修复点击错位到上一行（见 hook 注释）
+  const cellEpoch = useOrientationResetEpoch();
   const [refreshing, setRefreshing] = useState(false);
   const [longPressItem, setLongPressItem] = useState<MediaLibraryItem | null>(null);
   const [longPressAnchor, setLongPressAnchor] = useState<AnchorRect | null>(null);
@@ -198,6 +201,7 @@ export function PosterWallTab({ tab, libraryId, sort, onClearFilter }: PosterWal
             </View>
           ) : (
             <WallGridCell
+              key={`${cellEpoch}:${item.id}`}
               item={item}
               dimmed={favoriteViewActive && !item.userData.favorite}
               onPress={() => navigateTabItem(navigation, tab.tap, item)}
