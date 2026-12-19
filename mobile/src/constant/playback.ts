@@ -25,8 +25,23 @@ export type VideoAspectKey = 'default' | 'stretch' | 'fill' | '16:9' | '4:3';
 /** 宽高比选项固定顺序（参考图口径） */
 export const VIDEO_ASPECT_LIST: readonly VideoAspectKey[] = ['default', 'stretch', 'fill', '16:9', '4:3'];
 
-/** 水平 seek 灵敏度：全屏宽拖动对应的最大秒数 */
+/**
+ * 歌词区拖动 seek 灵敏度：区域全宽拖动对应的最大秒数（NowPlaying SeekDragArea 专用；
+ * 视频播放页改由 settingsStore.seekSensitivitySeconds 档位驱动）
+ */
 export const SEEK_FULL_WIDTH_SECONDS = 90;
+
+/** 滑动灵敏度步长（秒，设置抽屉视频页步进器；60–600 共 10 档） */
+export const SEEK_SENSITIVITY_STEP_SECONDS = 60;
+
+/** 滑动灵敏度最低档（秒，满屏宽拖动对应秒数下限；到档后 − 置灰） */
+export const SEEK_SENSITIVITY_MIN_SECONDS = 60;
+
+/** 滑动灵敏度最高档（秒，满屏宽拖动对应秒数上限；到档后 + 置灰） */
+export const SEEK_SENSITIVITY_MAX_SECONDS = 600;
+
+/** 滑动灵敏度默认档（秒；点数值框恢复值；视频播放页 GestureLayer 消费） */
+export const DEFAULT_SEEK_SENSITIVITY_SECONDS = 120;
 
 /** 片尾保护阈值（毫秒）：seek 目标距结尾不足该值视为「拖到片尾」，按自然播完收尾。
  *  直接 seek 到精确时长会触发 ExoPlayer 重置媒体源（重新请求文件头）并从 0 播放，

@@ -9,6 +9,7 @@ import { mmkv } from '@/infra/storage';
 import { DEFAULT_ACCENT_SCHEME, ACCENT_SCHEME_LIST } from '@/constant/theme';
 import { translateFor } from '@/i18n/translate';
 import { DEFAULT_BUFFER_TIER } from '@/constant/buffer';
+import { DEFAULT_SEEK_SENSITIVITY_SECONDS } from '@/constant/playback';
 import { DEFAULT_CUSTOM_BUFFER } from '@/util/buffer';
 import { useSettingsStore } from '@/store/settingsStore';
 
@@ -369,6 +370,53 @@ describe('settingsStore（GitHub 加速设置，应用内更新 §4.7）', () =>
     state = useSettingsStore.getState();
     expect(state.githubProxyEnabled).toBe(true);
     expect(state.githubProxyCustomSite).toBe('');
+  });
+});
+
+describe('settingsStore（播放页滑动灵敏度）', () => {
+  beforeEach(() => {
+    mmkv.clearAll();
+    useSettingsStore.setState({ seekSensitivitySeconds: DEFAULT_SEEK_SENSITIVITY_SECONDS });
+  });
+
+  it('默认 120 秒（视频页横向拖动满屏宽对应的秒数）', () => {
+    expect(DEFAULT_SEEK_SENSITIVITY_SECONDS).toBe(120);
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(120);
+  });
+
+  it('setSeekSensitivity：写入并持久化到快照；越界值 clamp 到 60–600，非法值回退默认', () => {
+    const { setSeekSensitivity } = useSettingsStore.getState().actions;
+    setSeekSensitivity(600);
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(600);
+    expect(mmkv.getString(SETTINGS_STORE_KEY) ?? '').toContain('"seekSensitivitySeconds":600');
+
+    setSeekSensitivity(0);
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(60);
+    setSeekSensitivity(9999);
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(600);
+    setSeekSensitivity(Number.NaN);
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(120);
+  });
+
+  it('旧快照缺字段 / 非法值 → 回灌为 120；越界值 clamp', async () => {
+    mmkv.set(SETTINGS_STORE_KEY, JSON.stringify({ state: { themeMode: 'dark' }, version: 1 }));
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(120);
+    expect(useSettingsStore.getState().themeMode).toBe('dark');
+
+    mmkv.set(
+      SETTINGS_STORE_KEY,
+      JSON.stringify({ state: { seekSensitivitySeconds: 'fast' }, version: 1 })
+    );
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(120);
+
+    mmkv.set(
+      SETTINGS_STORE_KEY,
+      JSON.stringify({ state: { seekSensitivitySeconds: 3000 }, version: 1 })
+    );
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(600);
   });
 });
 

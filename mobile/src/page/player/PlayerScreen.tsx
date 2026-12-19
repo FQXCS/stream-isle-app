@@ -49,7 +49,6 @@ import {
   CONTROLS_AUTO_HIDE_MS,
   DEFAULT_SUBTITLE_LANGUAGE,
   SEEK_END_GUARD_MS,
-  SEEK_FULL_WIDTH_SECONDS,
 } from '@/constant/playback';
 import { useImmersiveAccent } from '@/component/useTheme';
 import { COLORS, FONT_SIZE, SPACING } from '@/constant/theme';
@@ -123,6 +122,7 @@ export function PlayerScreen() {
   const settingsMaxResolutionTier = useSettingsStore((state) => state.maxResolutionTier);
   const settingsBufferTier = useSettingsStore((state) => state.bufferTier);
   const settingsCustomBuffer = useSettingsStore((state) => state.customBuffer);
+  const settingsSeekSensitivitySeconds = useSettingsStore((state) => state.seekSensitivitySeconds);
 
   const videoRef = useRef<VideoRef>(null);
   const progressRef = useRef<ProgressService>(new ProgressService());
@@ -985,7 +985,7 @@ export function PlayerScreen() {
             seekStartMsSV={seekStartMsSV}
             seekTargetMsSV={seekTargetMsSV}
             durationMs={durationMs}
-            seekFullWidthSeconds={SEEK_FULL_WIDTH_SECONDS}
+            seekFullWidthSeconds={settingsSeekSensitivitySeconds}
             onTap={handleTap}
             onDoubleTap={handleDoubleTap}
             onGestureValueChange={handleGestureValueChange}
@@ -1048,6 +1048,10 @@ export function PlayerScreen() {
               onClose={() => setVisibleMenu('none')}
               aspect={videoAspect}
               onAspect={(aspect) => usePlayerStore.getState().setVideoAspect(aspect)}
+              seekSensitivitySeconds={settingsSeekSensitivitySeconds}
+              onSeekSensitivity={(seconds) =>
+                useSettingsStore.getState().actions.setSeekSensitivity(seconds)
+              }
               showResolution={!isLocalSession && session.playMethod === 'Transcode'}
               activeTier={activeResolutionTier}
               sourceHeight={session.sourceHeight}
