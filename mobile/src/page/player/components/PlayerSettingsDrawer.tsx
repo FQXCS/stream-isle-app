@@ -1,6 +1,6 @@
 /**
  * 播放设置抽屉（参考图口径）：右上「更多」打开右侧半透面板，顶三页签 视频/音频/字幕。
- * 视频页：屏幕宽高比五档 + 转码分辨率（仅转码会话）+ 自动跳过片头片尾开关与秒数步进；
+ * 视频页：屏幕宽高比五档 + 滑动灵敏度步进 + 转码分辨率（仅转码会话）+ 自动跳过片头片尾开关与秒数步进；
  * 音频页：音轨芯片单选；字幕页：主字幕芯片（含禁用与不可外挂置灰）。
  * 点面板外 scrim 关闭；选择芯片不关闭面板（连续调整）。
  */
@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { DelayStepper } from '@/page/player/components/DelayStepper';
+import { SeekSensitivityStepper } from '@/page/player/components/SeekSensitivityStepper';
 import { useImmersiveAccent } from '@/component/useTheme';
 import type { AudioTrack, SubtitleTrack } from '@/adapter/model';
 import type { ResolutionTierKey } from '@/constant/resolution';
@@ -23,6 +24,9 @@ interface PlayerSettingsDrawerProps {
   onClose: () => void;
   aspect: VideoAspectKey;
   onAspect: (aspect: VideoAspectKey) => void;
+  /** 滑动灵敏度（秒，视频页横向拖动满屏宽对应的最大秒数） */
+  seekSensitivitySeconds: number;
+  onSeekSensitivity: (seconds: number) => void;
   /** 转码分辨率区可见性（仅服务器转码会话） */
   showResolution: boolean;
   activeTier: ResolutionTierKey;
@@ -49,6 +53,8 @@ export function PlayerSettingsDrawer({
   onClose,
   aspect,
   onAspect,
+  seekSensitivitySeconds,
+  onSeekSensitivity,
   showResolution,
   activeTier,
   sourceHeight,
@@ -128,6 +134,14 @@ export function PlayerSettingsDrawer({
                   </Pressable>
                 ))}
               </View>
+              <View style={styles.divider} />
+              <Text style={styles.label}>{tr('player.seekSensitivity')}</Text>
+              <Text style={styles.hint}>{tr('player.seekSensitivityDesc')}</Text>
+              <SeekSensitivityStepper
+                valueSeconds={seekSensitivitySeconds}
+                onChange={onSeekSensitivity}
+                label={tr('player.seekSensitivity')}
+              />
               {showResolution && (
                 <>
                   <View style={styles.divider} />
@@ -281,6 +295,7 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   content: { paddingHorizontal: SPACING.l, paddingBottom: SPACING.xl },
   label: { color: COLORS.textSecondary, fontSize: FONT_SIZE.body, marginBottom: SPACING.m },
+  hint: { color: COLORS.textSecondary, fontSize: FONT_SIZE.body - 2, marginBottom: SPACING.m },
   optionRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: SPACING.l },
   option: { paddingVertical: SPACING.s },
   optionText: { color: COLORS.textPrimary, fontSize: FONT_SIZE.title },

@@ -6,6 +6,7 @@
  * autoDowngradeOnCellular / preferredSubtitleLang；断点续播开关 resumePlaybackEnabled。persist，key "settings-store" 不变。
  * 注意：自动降档（蜂窝）不写 maxResolutionTier——唯一落盘入口是 ResolutionMenu/设置页手动切换（M3 §4.9）。
  * GitHub 加速三项（应用内更新设计 §7.2）：默认开启 + 自动选站 + 空自定义地址；merge 时归一化。
+ * 滑动灵敏度 seekSensitivitySeconds（播放页设置抽屉视频页；60–600 十档，默认 120）：merge 时归一化。
  */
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -19,6 +20,11 @@ import type { BufferTierKey } from '@/constant/buffer';
 import { BUFFER_TIER_MAP, DEFAULT_BUFFER_TIER } from '@/constant/buffer';
 import { clampCustomBuffer, DEFAULT_CUSTOM_BUFFER, type CustomBufferSettings } from '@/util/buffer';
 import { DEFAULT_FEED_TYPES, HISTORY_TYPE_OPTIONS, RESUME_TYPE_OPTIONS } from '@/constant/browse';
+import {
+  DEFAULT_SEEK_SENSITIVITY_SECONDS,
+  SEEK_SENSITIVITY_MAX_SECONDS,
+  SEEK_SENSITIVITY_MIN_SECONDS,
+} from '@/constant/playback';
 import type { AccentSchemeEnum, ThemeModeEnum } from '@/constant/theme';
 import { DEFAULT_ACCENT_SCHEME } from '@/constant/theme';
 import { SETTINGS_STORE_KEY } from '@/constant/storage';
@@ -68,6 +74,8 @@ interface SettingsActions {
   setGithubProxySite(site: string): void;
   /** 自定义代理站地址（归一化与校验由设置页提交前完成） */
   setGithubProxyCustomSite(site: string): void;
+  /** 滑动灵敏度（秒，满屏宽拖动对应的最大秒数；clamp 到档位范围） */
+  setSeekSensitivity(seconds: number): void;
 }
 
 interface SettingsState {
@@ -107,6 +115,8 @@ interface SettingsState {
   githubProxySite: string;
   /** 自定义代理站地址（仅 githubProxySite 为 'custom' 时生效；默认空） */
   githubProxyCustomSite: string;
+  /** 滑动灵敏度（秒，视频页横向拖动满屏宽对应的最大秒数；默认 120；persist） */
+  seekSensitivitySeconds: number;
   actions: SettingsActions;
 }
 
@@ -122,6 +132,13 @@ function normalizeLanguagePreference(value: unknown): LanguagePreference {
 /** 持久化缓冲档位归一：非法/缺失值回退默认档位 */
 function normalizeBufferTier(value: unknown): BufferTierKey {
   return typeof value === 'string' && value in BUFFER_TIER_MAP ? (value as BufferTierKey) : DEFAULT_BUFFER_TIER;
+}
+
+/** 持久化滑动灵敏度归一：有限数字 clamp 到档位范围，缺失/非法值回退默认档 */
+function normalizeSeekSensitivity(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.min(SEEK_SENSITIVITY_MAX_SECONDS, Math.max(SEEK_SENSITIVITY_MIN_SECONDS, value))
+    : DEFAULT_SEEK_SENSITIVITY_SECONDS;
 }
 
 function toggleTypeInList(
@@ -160,6 +177,7 @@ export const useSettingsStore = create<SettingsState>()(
       githubProxyEnabled: true,
       githubProxySite: GITHUB_PROXY_AUTO_KEY,
       githubProxyCustomSite: '',
+      seekSensitivitySeconds: DEFAULT_SEEK_SENSITIVITY_SECONDS,
 
       actions: {
         setInsecureTlsAllowed: (baseUrl: string, allowed: boolean) => {
@@ -258,6 +276,10 @@ export const useSettingsStore = create<SettingsState>()(
         setGithubProxyCustomSite: (site: string) => {
           set({ githubProxyCustomSite: site });
         },
+
+        setSeekSensitivity: (seconds) => {
+          set({ seekSensitivitySeconds: normalizeSeekSensitivity(seconds) });
+        },
       },
     }),
     {
@@ -292,6 +314,7 @@ export const useSettingsStore = create<SettingsState>()(
         githubProxyEnabled: state.githubProxyEnabled,
         githubProxySite: state.githubProxySite,
         githubProxyCustomSite: state.githubProxyCustomSite,
+        seekSensitivitySeconds: state.seekSensitivitySeconds,
       }),
       // 兼容已落盘的旧快照（内含 "actions":{}）：回灌时始终保留当前 actions；
       // language 为新增字段，缺失/非法值统一回退跟随系统
@@ -310,6 +333,8 @@ export const useSettingsStore = create<SettingsState>()(
           githubProxySite: normalizeProxySiteKey(persisted.githubProxySite),
           githubProxyCustomSite:
             typeof persisted.githubProxyCustomSite === 'string' ? persisted.githubProxyCustomSite : '',
+          // 滑动灵敏度：缺失/非法值回退默认档，越界值 clamp 到档位范围
+          seekSensitivitySeconds: normalizeSeekSensitivity(persisted.seekSensitivitySeconds),
           actions: currentState.actions,
         };
       },

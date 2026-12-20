@@ -121,7 +121,7 @@ export function GestureLayer(props: GestureLayerProps) {
       runOnJS(onGestureEnd)();
     });
 
-  // 水平拖：拖动中仅更新预览气泡（起点 positionMs + dx/屏宽 × SEEK_FULL_WIDTH_SECONDS），松手才 seek
+  // 水平拖：拖动中仅更新预览气泡（起点 positionMs + dx/屏宽 × 满屏秒数 seekFullWidthSeconds），松手才 seek
   const horizontalPan = Gesture.Pan()
     .activeOffsetX([-AXIS_FAIL_OFFSET, AXIS_FAIL_OFFSET])
     .failOffsetY([-AXIS_FAIL_OFFSET, AXIS_FAIL_OFFSET])

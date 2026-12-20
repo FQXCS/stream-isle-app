@@ -37,6 +37,11 @@ export const enPlayer: Record<PlayerMessageKey, Message> = {
   'player.aspectDefault': 'Default',
   'player.aspectStretch': 'Stretch',
   'player.aspectFill': 'Fill',
+  'player.seekSensitivity': 'Swipe sensitivity',
+  'player.seekSensitivityDesc':
+    'Seconds sought when dragging across the full screen width; higher levels are more sensitive',
+  'player.seekSensitivityValue': 'Level {value}',
+  'player.seekSensitivityReset': '{label} {value}, tap to restore default',
   'player.primarySubtitle': 'Primary subtitles',
   'player.audioDelay': 'Audio delay',
   'player.subtitleDelay': 'Subtitle delay',
