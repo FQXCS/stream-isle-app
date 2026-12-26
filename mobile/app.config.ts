@@ -114,6 +114,22 @@ export default {
       ["react-native-video", { enableAndroidPictureInPicture: true }], // 播放页画中画（manifest supportsPictureInPicture）
       // M2：横屏锁定（Android 生效靠上方 screenOrientation: "all" → fullSensor；本 plugin 配置 iOS Info.plist）
       "expo-screen-orientation",
+      // 开屏（原生层，Android 全版本只有「纯色底 + 屏幕正中徽标」）：生成 Theme.App.SplashScreen
+      //（core-splashscreen）、各密度徽标与亮/暗底色，并在 MainActivity 注册 SplashScreenManager。
+      // 配置只能以数组形式传参：SDK 58 工具链对字符串形式的插件传入 undefined，而本插件入口遇空参
+      // 直接原样返回（不读顶层 splash 字段），实测写 "expo-splash-screen" 不生效。
+      // 底色与主题 token 的 bg 同值（src/constant/theme.ts LIGHT_TOKENS.bg / DARK_TOKENS.bg，暗色经
+      // values-night 跟随系统），JS 首帧按同色同位接管并播放入场动效（src/component/BootSplash.tsx）；
+      // imageWidth 须与 src/constant/splash.ts 的 SPLASH_LOGO_SIZE 同步（本文件无法 import src/）。
+      [
+        "expo-splash-screen",
+        {
+          image: "./assets/splash-icon.png",
+          imageWidth: 168,
+          backgroundColor: "#F5F7F8",
+          dark: { backgroundColor: "#0A1418" },
+        },
+      ],
       // M5：保存到系统相册的写权限声明（M5 文档 §4.9/§4.14）
       ["expo-media-library", { savePhotosPermission: "保存照片到相册" }],
       // 镜像遥控 R1：扫码配对相机（仅 CAMERA；recordAudioAndroid:false 关掉插件默认注入的

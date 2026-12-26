@@ -5,13 +5,16 @@
  * → OfflineProgressService.installFlushTriggers（离线补报触发器，M6 §4.5）
  * → NavigationContainer 按 gate 条件决定首栈。
  * 主题（M6 §4.6.1）：根背景与 StatusBar 图标色随主题 token；媒体沉浸页由各自页面固定深色。
+ * 开屏（「入岛」方案）：BootSplash 覆盖层贯穿引导期——原生静态帧 → JS 帧同色同位接管 → 入场动效 →
+ * 引导就绪且入场结束后淡出；引导期不挂导航（gate 依赖 accountStore rehydrate）。
  */
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useColorScheme } from 'react-native';
 
+import { BootSplash } from '@/component/BootSplash';
 import { RootNavigator } from '@/page/navigation/RootNavigator';
 import { useResolvedScheme, useTheme } from '@/component/useTheme';
 import { syncTlsBypassHosts } from '@/infra/tlsBypass';
@@ -37,8 +40,17 @@ async function waitPersistHydrated(): Promise<void> {
 
 export default function App() {
   const [bootstrapped, setBootstrapped] = useState(false);
+  const [splashDone, setSplashDone] = useState(false);
   const t = useTheme();
   const scheme = useResolvedScheme();
+  const systemScheme = useColorScheme();
+  // 开屏阶段（原生帧 + BootSplash）底色跟系统方案（见 BootSplash 注释），状态栏图标色须同步跟系统，
+  // 否则系统深色 + 应用默认亮色时开屏期间图标会与底色反相；淡出结束回到 App 主题方案
+  const splashScheme = systemScheme === 'dark' ? 'dark' : 'light';
+  const statusScheme = splashDone ? scheme : splashScheme;
+
+  // BootSplash 以引用稳定的回调通知淡出结束
+  const handleSplashDone = useCallback(() => setSplashDone(true), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,24 +80,20 @@ export default function App() {
     };
   }, []);
 
-  if (!bootstrapped) {
-    // 启动引导期最小空屏（冷启动毫秒级，无需加载动画；底色跟随主题避免闪屏）
-    return <View style={[styles.boot, { backgroundColor: t.bg }]} />;
-  }
-
   return (
     <GestureHandlerRootView style={[styles.flex, { backgroundColor: t.bg }]}>
-      {/* 图标色随方案：深色底用 light 图标、浅色底用 dark 图标（M6 §4.6.1） */}
-      <StatusBar style={scheme === 'light' ? 'dark' : 'light'} />
+      {/* 图标色随方案：深色底用 light 图标、浅色底用 dark 图标（M6 §4.6.1）；开屏期间跟系统方案 */}
+      <StatusBar style={statusScheme === 'light' ? 'dark' : 'light'} />
       {/* MiniPlayer/Toast 等组件依赖 useSafeAreaInsets，必须在导航器外层提供 Provider */}
       <SafeAreaProvider>
-        <RootNavigator />
+        {bootstrapped ? <RootNavigator /> : null}
       </SafeAreaProvider>
+      {/* 开屏层必须始终是最后一个子节点：首次渲染即挂载，淡出结束前不得换挂载位置 */}
+      {!splashDone && <BootSplash ready={bootstrapped} onDone={handleSplashDone} />}
     </GestureHandlerRootView>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  boot: { flex: 1 },
 });
