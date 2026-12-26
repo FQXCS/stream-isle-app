@@ -1,18 +1,18 @@
 /**
- * 手势浮层（M2 文档 §4.1 GestureHud）：亮度/音量百分比气泡、seek 预览时间气泡、双击播放/暂停图标闪现。
- * 拖动中显示、手势结束后由页面延迟隐藏。
+ * 手势浮层（M2 文档 §4.1 GestureHud）：亮度/音量百分比气泡、seek 预览时间气泡、双击播放/暂停图标闪现、
+ * 长按倍速提示（按住期间显示、松手后延迟隐藏）。
  */
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AppIcon, type AppIconName } from '@/component/AppIcon';
 import { COLORS, FONT_SIZE, SPACING } from '@/constant/theme';
 import { useT } from '@/i18n';
-import { formatClock } from '@/util/format';
+import { formatClock, formatPlaybackSpeed } from '@/util/format';
 
 /** HUD 状态（页面在手势回调中维护） */
 export interface HudState {
-  kind: 'brightness' | 'volume' | 'seek' | 'playPause';
-  /** brightness/volume：0..1；seek：目标位置毫秒；playPause：1=播放 0=暂停 */
+  kind: 'brightness' | 'volume' | 'seek' | 'playPause' | 'speed';
+  /** brightness/volume：0..1；seek：目标位置毫秒；playPause：1=播放 0=暂停；speed：长按倍率 */
   value: number;
   /** seek 专用：相对拖动起点的增量毫秒（正负号显示） */
   deltaMs?: number;
@@ -42,6 +42,9 @@ export function GestureHud({ hud }: GestureHudProps) {
   } else if (hud.kind === 'volume') {
     icon = 'volume';
     text = `${Math.round(hud.value * 100)}%`;
+  } else if (hud.kind === 'speed') {
+    // 长按倍速：仅倍率标签（如 3.0X 快进中），无图标
+    text = tr('player.hudLongPressSpeed', { speed: formatPlaybackSpeed(hud.value) });
   }
   return (
     <View style={styles.container} pointerEvents="none">

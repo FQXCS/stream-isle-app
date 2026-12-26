@@ -43,6 +43,18 @@ export const SEEK_SENSITIVITY_MAX_SECONDS = 600;
 /** 滑动灵敏度默认档（秒；点数值框恢复值；视频播放页 GestureLayer 消费） */
 export const DEFAULT_SEEK_SENSITIVITY_SECONDS = 120;
 
+/** 长按倍速步长（设置抽屉视频页步进器；2–5 共 4 档） */
+export const LONG_PRESS_SPEED_STEP = 1;
+
+/** 长按倍速最低档（视频播放页长按起速倍率下限；到档后 − 置灰） */
+export const LONG_PRESS_SPEED_MIN = 2;
+
+/** 长按倍速最高档（视频播放页长按起速倍率上限；到档后 + 置灰） */
+export const LONG_PRESS_SPEED_MAX = 5;
+
+/** 长按倍速默认档（点数值框恢复值；长按期间临时覆盖会话倍速，松手恢复） */
+export const DEFAULT_LONG_PRESS_SPEED = 3;
+
 /** 片尾保护阈值（毫秒）：seek 目标距结尾不足该值视为「拖到片尾」，按自然播完收尾。
  *  直接 seek 到精确时长会触发 ExoPlayer 重置媒体源（重新请求文件头）并从 0 播放，
  *  且不触发 onEnd，表现为「拖到最后从头播放」 */

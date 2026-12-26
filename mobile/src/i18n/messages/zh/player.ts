@@ -43,6 +43,11 @@ export const zhPlayer = {
   'player.seekSensitivityDesc': '横向拖动满屏宽度对应的秒数，档位越高越灵敏',
   'player.seekSensitivityValue': '{value} 档',
   'player.seekSensitivityReset': '{label} {value}，点按恢复默认',
+  'player.longPressSpeed': '长按倍速',
+  'player.longPressSpeedDesc': '长按倍速：按住快进，松手恢复原速',
+  'player.longPressSpeedReset': '{label} {value}，点按恢复默认',
+  'player.longPressSpeedDecrease': '{label}减少 {step}',
+  'player.longPressSpeedIncrease': '{label}增加 {step}',
   'player.primarySubtitle': '主字幕',
   'player.audioDelay': '音频延迟',
   'player.subtitleDelay': '字幕延时',
@@ -58,6 +63,7 @@ export const zhPlayer = {
   'player.switchFailed': '切换失败，请重新播放',
   'player.directResolutionNotice': '直连播放不受分辨率限制，设置将在下次会话生效',
   'player.hudSeek': '{delta}（{position}）',
+  'player.hudLongPressSpeed': '{speed} 快进中',
   'player.episodeTitle': '第 {index} 集 {name}',
 
   // —— 播放模式 ——

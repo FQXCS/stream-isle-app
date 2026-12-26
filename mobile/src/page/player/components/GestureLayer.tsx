@@ -1,7 +1,7 @@
 /**
  * 手势层（M2 文档 §4.12 手势表）：reanimated + gesture-handler。
- * 单击切换控制层（锁屏时仅呼出解锁）、双击切换播放/暂停；左半屏垂直拖亮度、右半屏垂直拖音量
- * （onBegin 按 x 分流）；水平拖 seek（拖动中仅更新预览气泡、松手才 seek）。
+ * 单击切换控制层（锁屏时仅呼出解锁）、双击切换播放/暂停、长按倍速快进（按住起速，松手/取消恢复）；
+ * 左半屏垂直拖亮度、右半屏垂直拖音量（onBegin 按 x 分流）；水平拖 seek（拖动中仅更新预览气泡、松手才 seek）。
  * 手势回调为 worklet：数值经组件内 shared value 传递、UI 动作经 runOnJS 回主线程。
  */
 /* eslint-disable react-hooks/immutability -- reanimated worklet 经 shared value .value 跨线程
@@ -43,6 +43,10 @@ interface GestureLayerProps {
   onSeekPreview: (positionMs: number) => void;
   /** 松手提交 seek */
   onSeekCommit: (positionMs: number) => void;
+  /** 长按起速（按住满 minDuration 触发；JS 侧判定播放态后临时覆盖倍速并显示 HUD） */
+  onLongPressStart: () => void;
+  /** 长按结束/取消（松手、位移超阈值、进后台；JS 侧恢复会话倍速） */
+  onLongPressEnd: () => void;
 }
 
 export function GestureLayer(props: GestureLayerProps) {
@@ -63,6 +67,8 @@ export function GestureLayer(props: GestureLayerProps) {
     onSeekBegin,
     onSeekPreview,
     onSeekCommit,
+    onLongPressStart,
+    onLongPressEnd,
   } = props;
 
   // 手势内部状态（worklet 专用）
@@ -147,15 +153,33 @@ export function GestureLayer(props: GestureLayerProps) {
       runOnJS(onSeekCommit)(seekTargetMsSV.value);
     });
 
+  // 长按倍速快进：按住满 500ms（手势库默认 minDuration）起速，松手/取消恢复；
+  // 位移阈值与拖动激活阈值对齐——拖动激活即取消长按（不会一次触摸既拖动又起速）；
+  // 结束用 onFinalize 而非 onEnd：松手、位移超阈值取消、进后台等路径都会回调，保证必恢复
+  const longPress = Gesture.LongPress()
+    .maxDistance(AXIS_FAIL_OFFSET)
+    .onStart(() => {
+      'worklet';
+      runOnJS(onLongPressStart)();
+    })
+    .onFinalize(() => {
+      'worklet';
+      runOnJS(onLongPressEnd)();
+    });
+
   // 互斥激活：activeOffset/failOffset 保证垂直与水平手势不同时命中（M2 §7 手势误触对策）；
-  // Race 让单击与拖动互斥——拖动激活即取消单击，单击成立即取消拖动（避免一次触摸双动作）；
+  // Race 让单击/长按与拖动互斥——拖动激活即取消单击与长按，单击/长按成立即取消拖动（避免一次触摸多动作）；
   // 控制层可见时拖动依然可用（SeekBar/按钮等实际控件在自己范围内命中，不会落到本层）；
   // 单击/双击 Exclusive（双击优先：单击须等双击判定失败后才触发，约 300ms 延迟换取无歧义共存），
-  // 再与拖动 Race；锁屏时仅保留单击（不挂双击，防误触解锁）
+  // 长按再与该组 Exclusive（长按优先：按住不动即起速，不再触发单击）后与拖动 Race；
+  // 锁屏时仅保留单击（不挂双击与长按，防误触解锁）
   const tapGroup = Gesture.Exclusive(doubleTap, tap);
   const gesture = isLocked
     ? tap
-    : Gesture.Race(tapGroup, Gesture.Exclusive(horizontalPan, verticalPan));
+    : Gesture.Race(
+        Gesture.Exclusive(longPress, tapGroup),
+        Gesture.Exclusive(horizontalPan, verticalPan)
+      );
 
   return (
     <GestureDetector gesture={gesture}>

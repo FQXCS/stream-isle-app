@@ -42,6 +42,11 @@ export const enPlayer: Record<PlayerMessageKey, Message> = {
     'Seconds sought when dragging across the full screen width; higher levels are more sensitive',
   'player.seekSensitivityValue': 'Level {value}',
   'player.seekSensitivityReset': '{label} {value}, tap to restore default',
+  'player.longPressSpeed': 'Long-press speed',
+  'player.longPressSpeedDesc': 'Long-press speed: hold to fast-forward',
+  'player.longPressSpeedReset': '{label} {value}, tap to restore default',
+  'player.longPressSpeedDecrease': 'Decrease {label} by {step}',
+  'player.longPressSpeedIncrease': 'Increase {label} by {step}',
   'player.primarySubtitle': 'Primary subtitles',
   'player.audioDelay': 'Audio delay',
   'player.subtitleDelay': 'Subtitle delay',
@@ -58,6 +63,7 @@ export const enPlayer: Record<PlayerMessageKey, Message> = {
   'player.directResolutionNotice':
     'Direct play is not limited by resolution. The setting applies to the next session',
   'player.hudSeek': '{delta} ({position})',
+  'player.hudLongPressSpeed': '{speed} fast-forwarding',
   'player.episodeTitle': 'Episode {index} · {name}',
 
   // —— Playback modes ——

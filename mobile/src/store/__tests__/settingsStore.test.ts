@@ -9,7 +9,7 @@ import { mmkv } from '@/infra/storage';
 import { DEFAULT_ACCENT_SCHEME, ACCENT_SCHEME_LIST } from '@/constant/theme';
 import { translateFor } from '@/i18n/translate';
 import { DEFAULT_BUFFER_TIER } from '@/constant/buffer';
-import { DEFAULT_SEEK_SENSITIVITY_SECONDS } from '@/constant/playback';
+import { DEFAULT_LONG_PRESS_SPEED, DEFAULT_SEEK_SENSITIVITY_SECONDS } from '@/constant/playback';
 import { DEFAULT_CUSTOM_BUFFER } from '@/util/buffer';
 import { useSettingsStore } from '@/store/settingsStore';
 
@@ -417,6 +417,53 @@ describe('settingsStore（播放页滑动灵敏度）', () => {
     );
     await useSettingsStore.persist.rehydrate();
     expect(useSettingsStore.getState().seekSensitivitySeconds).toBe(600);
+  });
+});
+
+describe('settingsStore（播放页长按倍速）', () => {
+  beforeEach(() => {
+    mmkv.clearAll();
+    useSettingsStore.setState({ longPressSpeed: DEFAULT_LONG_PRESS_SPEED });
+  });
+
+  it('默认 3 倍（视频播放页长按起速的倍率）', () => {
+    expect(DEFAULT_LONG_PRESS_SPEED).toBe(3);
+    expect(useSettingsStore.getState().longPressSpeed).toBe(3);
+  });
+
+  it('setLongPressSpeed：写入并持久化到快照；越界值 clamp 到 2–5，非法值回退默认', () => {
+    const { setLongPressSpeed } = useSettingsStore.getState().actions;
+    setLongPressSpeed(5);
+    expect(useSettingsStore.getState().longPressSpeed).toBe(5);
+    expect(mmkv.getString(SETTINGS_STORE_KEY) ?? '').toContain('"longPressSpeed":5');
+
+    setLongPressSpeed(1);
+    expect(useSettingsStore.getState().longPressSpeed).toBe(2);
+    setLongPressSpeed(9);
+    expect(useSettingsStore.getState().longPressSpeed).toBe(5);
+    setLongPressSpeed(Number.NaN);
+    expect(useSettingsStore.getState().longPressSpeed).toBe(3);
+  });
+
+  it('旧快照缺字段 / 非法值 → 回灌为 3；越界值 clamp', async () => {
+    mmkv.set(SETTINGS_STORE_KEY, JSON.stringify({ state: { themeMode: 'dark' }, version: 1 }));
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().longPressSpeed).toBe(3);
+    expect(useSettingsStore.getState().themeMode).toBe('dark');
+
+    mmkv.set(
+      SETTINGS_STORE_KEY,
+      JSON.stringify({ state: { longPressSpeed: 'fast' }, version: 1 })
+    );
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().longPressSpeed).toBe(3);
+
+    mmkv.set(
+      SETTINGS_STORE_KEY,
+      JSON.stringify({ state: { longPressSpeed: 99 }, version: 1 })
+    );
+    await useSettingsStore.persist.rehydrate();
+    expect(useSettingsStore.getState().longPressSpeed).toBe(5);
   });
 });
 

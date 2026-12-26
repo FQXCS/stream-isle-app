@@ -1,6 +1,6 @@
 /**
  * 播放设置抽屉（参考图口径）：右上「更多」打开右侧半透面板，顶三页签 视频/音频/字幕。
- * 视频页：屏幕宽高比五档 + 滑动灵敏度步进 + 转码分辨率（仅转码会话）+ 自动跳过片头片尾开关与秒数步进；
+ * 视频页：屏幕宽高比五档 + 滑动灵敏度步进 + 长按倍速步进 + 转码分辨率（仅转码会话）+ 自动跳过片头片尾开关与秒数步进；
  * 音频页：音轨芯片单选；字幕页：主字幕芯片（含禁用与不可外挂置灰）。
  * 点面板外 scrim 关闭；选择芯片不关闭面板（连续调整）。
  */
@@ -9,6 +9,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DelayStepper } from '@/page/player/components/DelayStepper';
+import { LongPressSpeedStepper } from '@/page/player/components/LongPressSpeedStepper';
 import { SeekSensitivityStepper } from '@/page/player/components/SeekSensitivityStepper';
 import { useImmersiveAccent } from '@/component/useTheme';
 import type { AudioTrack, SubtitleTrack } from '@/adapter/model';
@@ -28,6 +29,9 @@ interface PlayerSettingsDrawerProps {
   /** 滑动灵敏度（秒，视频页横向拖动满屏宽对应的最大秒数） */
   seekSensitivitySeconds: number;
   onSeekSensitivity: (seconds: number) => void;
+  /** 长按倍速（倍率，长按期间临时覆盖会话倍速，松手恢复） */
+  longPressSpeed: number;
+  onLongPressSpeed: (speed: number) => void;
   /** 转码分辨率区可见性（仅服务器转码会话） */
   showResolution: boolean;
   activeTier: ResolutionTierKey;
@@ -56,6 +60,8 @@ export function PlayerSettingsDrawer({
   onAspect,
   seekSensitivitySeconds,
   onSeekSensitivity,
+  longPressSpeed,
+  onLongPressSpeed,
   showResolution,
   activeTier,
   sourceHeight,
@@ -148,6 +154,14 @@ export function PlayerSettingsDrawer({
                 valueSeconds={seekSensitivitySeconds}
                 onChange={onSeekSensitivity}
                 label={tr('player.seekSensitivity')}
+              />
+              <View style={styles.divider} />
+              {/* 说明并入标题行（不单列提示行）：视频页内容需在一屏内可见，四行布局会把步进器顶出屏外 */}
+              <Text style={styles.label}>{tr('player.longPressSpeedDesc')}</Text>
+              <LongPressSpeedStepper
+                value={longPressSpeed}
+                onChange={onLongPressSpeed}
+                label={tr('player.longPressSpeed')}
               />
               {showResolution && (
                 <>

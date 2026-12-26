@@ -7,6 +7,7 @@
  * 注意：自动降档（蜂窝）不写 maxResolutionTier——唯一落盘入口是 ResolutionMenu/设置页手动切换（M3 §4.9）。
  * GitHub 加速三项（应用内更新设计 §7.2）：默认开启 + 自动选站 + 空自定义地址；merge 时归一化。
  * 滑动灵敏度 seekSensitivitySeconds（播放页设置抽屉视频页；60–600 十档，默认 120）：merge 时归一化。
+ * 长按倍速 longPressSpeed（播放页设置抽屉视频页；2–5 四档，默认 3）：merge 时归一化。
  */
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -21,7 +22,10 @@ import { BUFFER_TIER_MAP, DEFAULT_BUFFER_TIER } from '@/constant/buffer';
 import { clampCustomBuffer, DEFAULT_CUSTOM_BUFFER, type CustomBufferSettings } from '@/util/buffer';
 import { DEFAULT_FEED_TYPES, HISTORY_TYPE_OPTIONS, RESUME_TYPE_OPTIONS } from '@/constant/browse';
 import {
+  DEFAULT_LONG_PRESS_SPEED,
   DEFAULT_SEEK_SENSITIVITY_SECONDS,
+  LONG_PRESS_SPEED_MAX,
+  LONG_PRESS_SPEED_MIN,
   SEEK_SENSITIVITY_MAX_SECONDS,
   SEEK_SENSITIVITY_MIN_SECONDS,
 } from '@/constant/playback';
@@ -76,6 +80,8 @@ interface SettingsActions {
   setGithubProxyCustomSite(site: string): void;
   /** 滑动灵敏度（秒，满屏宽拖动对应的最大秒数；clamp 到档位范围） */
   setSeekSensitivity(seconds: number): void;
+  /** 长按倍速（视频播放页长按起速的倍率；clamp 到 2–5） */
+  setLongPressSpeed(speed: number): void;
 }
 
 interface SettingsState {
@@ -117,6 +123,8 @@ interface SettingsState {
   githubProxyCustomSite: string;
   /** 滑动灵敏度（秒，视频页横向拖动满屏宽对应的最大秒数；默认 120；persist） */
   seekSensitivitySeconds: number;
+  /** 长按倍速（视频播放页长按起速的倍率；默认 3；persist） */
+  longPressSpeed: number;
   actions: SettingsActions;
 }
 
@@ -139,6 +147,13 @@ function normalizeSeekSensitivity(value: unknown): number {
   return typeof value === 'number' && Number.isFinite(value)
     ? Math.min(SEEK_SENSITIVITY_MAX_SECONDS, Math.max(SEEK_SENSITIVITY_MIN_SECONDS, value))
     : DEFAULT_SEEK_SENSITIVITY_SECONDS;
+}
+
+/** 持久化长按倍速归一：有限数字 clamp 到档位范围，缺失/非法值回退默认档 */
+function normalizeLongPressSpeed(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.min(LONG_PRESS_SPEED_MAX, Math.max(LONG_PRESS_SPEED_MIN, value))
+    : DEFAULT_LONG_PRESS_SPEED;
 }
 
 function toggleTypeInList(
@@ -178,6 +193,7 @@ export const useSettingsStore = create<SettingsState>()(
       githubProxySite: GITHUB_PROXY_AUTO_KEY,
       githubProxyCustomSite: '',
       seekSensitivitySeconds: DEFAULT_SEEK_SENSITIVITY_SECONDS,
+      longPressSpeed: DEFAULT_LONG_PRESS_SPEED,
 
       actions: {
         setInsecureTlsAllowed: (baseUrl: string, allowed: boolean) => {
@@ -280,6 +296,10 @@ export const useSettingsStore = create<SettingsState>()(
         setSeekSensitivity: (seconds) => {
           set({ seekSensitivitySeconds: normalizeSeekSensitivity(seconds) });
         },
+
+        setLongPressSpeed: (speed) => {
+          set({ longPressSpeed: normalizeLongPressSpeed(speed) });
+        },
       },
     }),
     {
@@ -315,6 +335,7 @@ export const useSettingsStore = create<SettingsState>()(
         githubProxySite: state.githubProxySite,
         githubProxyCustomSite: state.githubProxyCustomSite,
         seekSensitivitySeconds: state.seekSensitivitySeconds,
+        longPressSpeed: state.longPressSpeed,
       }),
       // 兼容已落盘的旧快照（内含 "actions":{}）：回灌时始终保留当前 actions；
       // language 为新增字段，缺失/非法值统一回退跟随系统
@@ -335,6 +356,8 @@ export const useSettingsStore = create<SettingsState>()(
             typeof persisted.githubProxyCustomSite === 'string' ? persisted.githubProxyCustomSite : '',
           // 滑动灵敏度：缺失/非法值回退默认档，越界值 clamp 到档位范围
           seekSensitivitySeconds: normalizeSeekSensitivity(persisted.seekSensitivitySeconds),
+          // 长按倍速：缺失/非法值回退默认档，越界值 clamp 到档位范围
+          longPressSpeed: normalizeLongPressSpeed(persisted.longPressSpeed),
           actions: currentState.actions,
         };
       },

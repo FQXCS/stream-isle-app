@@ -126,6 +126,7 @@ export function PlayerScreen() {
   const settingsBufferTier = useSettingsStore((state) => state.bufferTier);
   const settingsCustomBuffer = useSettingsStore((state) => state.customBuffer);
   const settingsSeekSensitivitySeconds = useSettingsStore((state) => state.seekSensitivitySeconds);
+  const settingsLongPressSpeed = useSettingsStore((state) => state.longPressSpeed);
 
   const videoRef = useRef<VideoRef>(null);
   const progressRef = useRef<ProgressService>(new ProgressService());
@@ -136,6 +137,9 @@ export function PlayerScreen() {
   const volumeSV = useSharedValue(0.5);
   const seekStartMsSV = useSharedValue(0);
   const seekTargetMsSV = useSharedValue(0);
+  /** 长按倍速临时倍率（null=未长按，rate 回落会话倍速 playbackSpeed）；ref 镜像供长按结束回调判定 */
+  const [boostRate, setBoostRate] = useState<number | null>(null);
+  const boostRateRef = useRef<number | null>(null);
   const [hud, setHud] = useState<HudState | null>(null);
   const hudHideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** 锁屏态解锁按钮显隐（单击呼出后自动隐藏，M2 §4.12「单击仅显示解锁按钮」） */
@@ -816,6 +820,28 @@ export function PlayerScreen() {
     [seekTo, hideHudLater]
   );
 
+  // —— 长按倍速（GestureLayer）：按住起速、松手/取消恢复；仅播放中生效（暂停/加载/错误态不起速也不提示）——
+  const handleLongPressStart = useCallback(() => {
+    if (usePlayerStore.getState().status !== 'playing') {
+      return;
+    }
+    // 倍率为绝对值（不与会话倍速相乘），松手回落 playbackSpeed；按下时读最新配置
+    const speed = useSettingsStore.getState().longPressSpeed;
+    boostRateRef.current = speed;
+    setBoostRate(speed);
+    showHud({ kind: 'speed', value: speed });
+  }, [showHud]);
+
+  const handleLongPressEnd = useCallback(() => {
+    // onFinalize 在长按未触发（快速点按/拖动）时也会回调：未起速则不做任何事
+    if (boostRateRef.current === null) {
+      return;
+    }
+    boostRateRef.current = null;
+    setBoostRate(null);
+    hideHudLater();
+  }, [hideHudLater]);
+
   const isPlaying = status === 'playing';
   // 屏幕宽高比（设置抽屉视频页）：16:9/4:3 为居中定比盒内拉伸；其余全屏适配
   const videoBox = useMemo(() => {
@@ -961,7 +987,7 @@ export function PlayerScreen() {
           style={videoBox ?? StyleSheet.absoluteFill}
           resizeMode={videoResizeMode}
           paused={status !== 'playing'}
-          rate={playbackSpeed}
+          rate={boostRate ?? playbackSpeed}
           audioDelayMs={audioDelayMs}
           subtitleDelayMs={subtitleDelayMs}
           progressUpdateInterval={500}
@@ -996,6 +1022,8 @@ export function PlayerScreen() {
             onSeekBegin={handleSeekBegin}
             onSeekPreview={handleSeekPreview}
             onSeekCommit={handleSeekCommit}
+            onLongPressStart={handleLongPressStart}
+            onLongPressEnd={handleLongPressEnd}
           />
           {/* 锁屏态：单击呼出解锁按钮（M2 §4.12「锁屏时单击仅显示解锁按钮」），数秒无操作自动隐藏 */}
           {isLocked && unlockVisible && (
@@ -1054,6 +1082,10 @@ export function PlayerScreen() {
               seekSensitivitySeconds={settingsSeekSensitivitySeconds}
               onSeekSensitivity={(seconds) =>
                 useSettingsStore.getState().actions.setSeekSensitivity(seconds)
+              }
+              longPressSpeed={settingsLongPressSpeed}
+              onLongPressSpeed={(speed) =>
+                useSettingsStore.getState().actions.setLongPressSpeed(speed)
               }
               showResolution={!isLocalSession && session.playMethod === 'Transcode'}
               activeTier={activeResolutionTier}
