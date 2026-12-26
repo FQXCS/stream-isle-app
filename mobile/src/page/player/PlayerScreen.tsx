@@ -447,6 +447,27 @@ export function PlayerScreen() {
     [handleEnd]
   );
 
+  /**
+   * 长按松手后冲洗残留音频缓冲：ExoPlayer 的新播放速度要等音频处理管线排空、AudioTrack 里按旧速度
+   * 渲染的音频播完才生效——实测松手后仍按倍速推进约 0.65 秒（3 倍速下多冲近 2 秒内容）。
+   * 按播放器当前真实位置原位 seek 可强制丢弃这段残留，松手后约 0.1–0.4 秒的 seek 停顿即恢复原速。
+   * 仅在松手端调用：起速端做同样的 seek 实测会让画面卡住约 0.5 秒，而收益只是把「约 0.65 秒后才
+   * 升到倍速」提前一点，得不偿失，故起速端不做。
+   */
+  const flushResidualAudio = useCallback(() => {
+    const video = videoRef.current;
+    if (video === null) {
+      return;
+    }
+    void video.getCurrentPosition()
+      .then((seconds) => {
+        video.seek(seconds);
+      })
+      .catch(() => {
+        // 取位置失败则不冲洗，仅靠新速度随缓冲排空自然生效
+      });
+  }, []);
+
   // —— AB 循环三态按钮（设 A → 设 B → 清除）；越 B 回 A 判定在 handleProgress ——
   const handleAbLoop = useCallback(() => {
     const store = usePlayerStore.getState();
@@ -840,7 +861,8 @@ export function PlayerScreen() {
     boostRateRef.current = null;
     setBoostRate(null);
     hideHudLater();
-  }, [hideHudLater]);
+    flushResidualAudio();
+  }, [hideHudLater, flushResidualAudio]);
 
   const isPlaying = status === 'playing';
   // 屏幕宽高比（设置抽屉视频页）：16:9/4:3 为居中定比盒内拉伸；其余全屏适配
