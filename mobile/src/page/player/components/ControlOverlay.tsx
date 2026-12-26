@@ -3,9 +3,12 @@
  * 底部半透明圆角面板：进度行（圆形播放键 + 当前时长 + SeekBar + 总时长）+
  * 工具横排（旋转 / 倍速 / AB 循环 / 画中画）。字幕/音轨/分辨率收进更多菜单。
  * 无操作 CONTROLS_AUTO_HIDE_MS 自动隐藏；按钮统一 OverlayButton（RNGH Tap）。
+ * 安全区：按钮/文字按 insets 四边内缩（横屏前置摄像头挖孔在左/右、竖屏在顶、底部为导航栏），
+ * 视频本体与面板背景仍通栏铺到挖孔下。
  */
 import { useCallback, useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SeekBar } from '@/page/player/components/SeekBar';
 import { OverlayButton } from '@/page/player/components/OverlayButton';
@@ -74,6 +77,7 @@ export function ControlOverlay({
   // 控制层显隐由页面 toggleControls 驱动，本组件不持有 visible 状态
   const tr = useT();
   const { accent } = useImmersiveAccent();
+  const insets = useSafeAreaInsets();
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -113,10 +117,20 @@ export function ControlOverlay({
             { label: 'B', positionMs: abLoop.bMs },
           ];
 
+  // 横向安全区内缩：RN edge-to-edge 下窗口 cutout mode=ALWAYS，横屏时挖孔落在左/右边缘，
+  // 内容会画到挖孔下——顶栏与底部面板共用，只内缩按钮/文字，面板背景保持通栏
+  const safeHorizontal = {
+    paddingLeft: insets.left + SPACING.l,
+    paddingRight: insets.right + SPACING.l,
+  };
+
   return (
     <View style={styles.container} pointerEvents="box-none">
       {/* 顶栏：左返回+标题；右横排 锁屏/截图/更多（参考图口径） */}
-      <View style={styles.topBar} pointerEvents="box-none">
+      <View
+        style={[styles.topBar, safeHorizontal, { paddingTop: insets.top + SPACING.l }]}
+        pointerEvents="box-none"
+      >
         <OverlayButton
           icon="arrowLeft"
           label={tr('nav.back')}
@@ -153,7 +167,10 @@ export function ControlOverlay({
       {/* 中部留白：点击穿透到手势层（单击切换控制层/拖动 seek/亮度音量） */}
       <View style={styles.flexSpacer} pointerEvents="none" />
       {/* 底部半透明圆角面板：进度行 + 工具横排 */}
-      <View style={styles.panel} pointerEvents="box-none">
+      <View
+        style={[styles.panel, safeHorizontal, { paddingBottom: insets.bottom + SPACING.m }]}
+        pointerEvents="box-none"
+      >
         <View style={styles.playRow} pointerEvents="box-none">
           <OverlayButton
             icon={isPlaying ? 'pause' : 'play'}
@@ -220,12 +237,11 @@ const styles = StyleSheet.create({
   container: {
     position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
   },
+  // topBar / panel 的四边内边距在渲染处与安全区叠加，这里只留固定值
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.m,
-    paddingHorizontal: SPACING.l,
-    paddingTop: SPACING.l,
   },
   topActions: {
     flexDirection: 'row',
@@ -237,9 +253,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(16,16,20,0.72)',
     borderTopLeftRadius: PANEL_RADIUS,
     borderTopRightRadius: PANEL_RADIUS,
-    paddingHorizontal: SPACING.l,
     paddingTop: SPACING.m,
-    paddingBottom: SPACING.m,
     gap: SPACING.s,
   },
   playRow: {

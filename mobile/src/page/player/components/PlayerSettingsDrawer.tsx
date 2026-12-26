@@ -6,6 +6,7 @@
  */
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DelayStepper } from '@/page/player/components/DelayStepper';
 import { SeekSensitivityStepper } from '@/page/player/components/SeekSensitivityStepper';
@@ -77,6 +78,9 @@ export function PlayerSettingsDrawer({
   const [tab, setTab] = useState<DrawerTab>('video');
   const { width: screenWidth } = useWindowDimensions();
   const panelWidth = Math.min(640, Math.max(320, Math.round(screenWidth * 0.42)));
+  // 安全区：抽屉贴右边缘，右侧（横屏时前置摄像头挖孔可能落在右边缘）与上下随 insets 内缩；
+  // 左边缘在屏幕中部，不叠加 insets.left
+  const insets = useSafeAreaInsets();
 
   const aspectLabel = (key: VideoAspectKey): string => {
     if (key === 'default') {
@@ -103,8 +107,8 @@ export function PlayerSettingsDrawer({
   return (
     <View style={styles.root} pointerEvents="box-none">
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={tr('player.collapse')} />
-      <View style={[styles.panel, { width: panelWidth }]}>
-        <View style={styles.tabs}>
+      <View style={[styles.panel, { width: panelWidth, paddingRight: insets.right }]}>
+        <View style={[styles.tabs, { paddingTop: insets.top + SPACING.l }]}>
           {tabList.map((item) => (
             <Pressable
               key={item.key}
@@ -116,7 +120,10 @@ export function PlayerSettingsDrawer({
             </Pressable>
           ))}
         </View>
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + SPACING.xl }]}
+        >
           {tab === 'video' && (
             <>
               <Text style={styles.label}>{tr('player.aspectTitle')}</Text>
@@ -287,13 +294,12 @@ const styles = StyleSheet.create({
   tabs: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    paddingTop: SPACING.l,
     paddingBottom: SPACING.m,
   },
   tab: { paddingHorizontal: SPACING.m, paddingVertical: SPACING.s },
   tabText: { color: COLORS.textPrimary, fontSize: FONT_SIZE.title, fontWeight: '600' },
   scroll: { flex: 1 },
-  content: { paddingHorizontal: SPACING.l, paddingBottom: SPACING.xl },
+  content: { paddingHorizontal: SPACING.l },
   label: { color: COLORS.textSecondary, fontSize: FONT_SIZE.body, marginBottom: SPACING.m },
   hint: { color: COLORS.textSecondary, fontSize: FONT_SIZE.body - 2, marginBottom: SPACING.m },
   optionRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: SPACING.l },

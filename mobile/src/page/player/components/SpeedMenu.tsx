@@ -4,6 +4,7 @@
  * 沉浸页固定深色口径：COLORS token + 沉浸 accent，不随浅/深主题。
  */
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS, FONT_SIZE, SPACING } from '@/constant/theme';
 import { PLAYBACK_SPEED_LIST } from '@/constant/playback';
@@ -26,13 +27,16 @@ export function SpeedMenu({ current, onSelect, onClose }: SpeedMenuProps) {
   const tr = useT();
   const { accent } = useImmersiveAccent();
   const { height: windowHeight } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  // 底部面板已按 insets.bottom 内缩，菜单底边同步叠加才不会压住面板的进度行
+  const bottomOffset = PANEL_BOTTOM_OFFSET + insets.bottom;
   // 限高：横屏高度不足时顶部不出屏，档位列表改为内部滚动
-  const maxHeight = Math.max(200, windowHeight - PANEL_BOTTOM_OFFSET - PANEL_TOP_MARGIN);
+  const maxHeight = Math.max(200, windowHeight - bottomOffset - PANEL_TOP_MARGIN);
   return (
     <View style={styles.root} pointerEvents="box-none">
       {/* 全屏透明遮罩：点击面板外关闭 */}
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel={tr('player.collapse')} />
-      <View style={[styles.panel, { maxHeight }]}>
+      <View style={[styles.panel, { maxHeight, right: insets.right + SPACING.l, bottom: bottomOffset }]}>
         <Text style={styles.header}>{tr('player.speedMenu')}</Text>
         <ScrollView contentContainerStyle={styles.list}>
           {PLAYBACK_SPEED_LIST.map((speed) => {
@@ -62,8 +66,6 @@ const styles = StyleSheet.create({
   backdrop: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   panel: {
     position: 'absolute',
-    right: SPACING.l,
-    bottom: PANEL_BOTTOM_OFFSET,
     width: 200,
     backgroundColor: 'rgba(15,20,26,0.95)',
     borderRadius: COLORS.posterRadius,

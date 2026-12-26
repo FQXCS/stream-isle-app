@@ -29,6 +29,7 @@ import Video, {
   TextTrackType,
   type VideoRef,
 } from 'react-native-video';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import NetInfo from '@react-native-community/netinfo';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import { StatusBar } from 'expo-status-bar';
@@ -101,6 +102,8 @@ export function PlayerScreen() {
   const route = useRoute<{ key: string; name: string; params: { session: PlaybackSession } }>();
   const navigation = useNavigation<NavigationProp>();
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+  // 安全区：锁屏态解锁按钮贴左边缘，横屏时需避开前置摄像头挖孔
+  const insets = useSafeAreaInsets();
 
   // 路由会话为初始值；会话重启/重试后会话就地替换（store 驱动 Video source）
   const initialSession = route.params.session;
@@ -996,7 +999,7 @@ export function PlayerScreen() {
           />
           {/* 锁屏态：单击呼出解锁按钮（M2 §4.12「锁屏时单击仅显示解锁按钮」），数秒无操作自动隐藏 */}
           {isLocked && unlockVisible && (
-            <View style={styles.lockBar} pointerEvents="box-none">
+            <View style={[styles.lockBar, { left: insets.left + SPACING.l }]} pointerEvents="box-none">
               <Pressable
                 style={styles.unlockButton}
                 onPress={toggleLock}
@@ -1120,7 +1123,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: '50%',
     marginTop: -18,
-    left: SPACING.l,
   },
   unlockButton: {
     backgroundColor: 'rgba(0,0,0,0.6)',
